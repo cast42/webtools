@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive specimen for Helix Mono, the monospace typeface by HelixDB.">
+  <title>Helix Mono — Type Specimen</title>
+  <style>
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-ExtraLight.woff2") format("woff2"); font-style: normal; font-weight: 200; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-Light.woff2") format("woff2"); font-style: normal; font-weight: 300; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-Regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-Medium.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-SemiBold.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-Bold.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-ExtraLightItalic.woff2") format("woff2"); font-style: italic; font-weight: 200; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-LightItalic.woff2") format("woff2"); font-style: italic; font-weight: 300; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-Italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-MediumItalic.woff2") format("woff2"); font-style: italic; font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-SemiBoldItalic.woff2") format("woff2"); font-style: italic; font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("./assets/helix-mono-codex-sol/HelixMono-BoldItalic.woff2") format("woff2"); font-style: italic; font-weight: 700; font-display: swap; }
+
+    :root {
+      color-scheme: light;
+      --paper: #f6f5ef;
+      --white: #fffefa;
+      --ink: #1c1d2b;
+      --muted: #51546a;
+      --line: #b8bac9;
+      --blue: #233de4;
+      --lime: #e3fa87;
+      --mono: "Helix Mono", ui-monospace, Menlo, Consolas, monospace;
+      --ui: system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-synthesis: none;
+    }
+
+    h1, h2, h3, p, figure, dl, dd, pre { margin: 0; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    button, input, textarea, select { font: inherit; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    ::selection { background: var(--lime); color: var(--ink); }
+
+    .wrap { width: min(1320px, 100% - clamp(2rem, 8vw, 8rem)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      z-index: 2;
+      inset: .75rem auto auto .75rem;
+      padding: .75rem;
+      background: var(--white);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: none; }
+
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 74px;
+      gap: 1rem;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      justify-self: start;
+      gap: .65rem;
+      color: var(--ink);
+      font-size: .8125rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mark {
+      display: grid;
+      grid-template-columns: repeat(2, 6px);
+      grid-template-rows: repeat(2, 6px);
+      gap: 3px;
+      transform: rotate(-12deg);
+    }
+
+    .mark i { background: var(--blue); }
+    .mark i:nth-child(2) { background: transparent; border: 1px solid var(--blue); }
+
+    .nav { display: flex; gap: clamp(.75rem, 2.4vw, 2rem); }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--muted);
+      font-size: .8125rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav a:hover, .wordmark:hover { color: var(--blue); text-decoration: underline; }
+
+    .download {
+      display: inline-flex;
+      align-items: center;
+      justify-self: end;
+      gap: .65rem;
+      min-height: 44px;
+      padding-inline: .85rem;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      font-size: .8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .download:hover { background: var(--blue); color: var(--white); }
+    .download span { font-family: var(--ui); }
+
+    .hero { margin-top: clamp(1.25rem, 3vw, 2.5rem); }
+    .hero-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .hero-title {
+      display: grid;
+      align-content: space-between;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      min-height: clamp(350px, 34vw, 462px);
+      padding: clamp(1.3rem, 3.35vw, 3rem);
+    }
+
+    .micro {
+      font-size: .75rem;
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      flex: none;
+      width: .58rem;
+      height: .58rem;
+      background: var(--lime);
+    }
+
+    h1 {
+      font-size: clamp(5rem, 11.2vw, 10.5rem);
+      font-weight: 700;
+      line-height: .86;
+      letter-spacing: -.035em;
+    }
+
+    h1 span { display: block; }
+    h1 .period { color: var(--lime); font-style: normal; }
+
+    .hero-art {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-width: 0;
+      border-left: 1px solid #ffffff5e;
+      padding: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .glyph-grid {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 150px;
+      background-image:
+        linear-gradient(#ffffff26 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff26 1px, transparent 1px);
+      background-size: 25% 25%;
+      border-right: 1px solid #ffffff26;
+      border-bottom: 1px solid #ffffff26;
+    }
+
+    .glyph-grid::before, .glyph-grid::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      width: 13px;
+      height: 13px;
+      border-color: var(--lime);
+      border-style: solid;
+    }
+
+    .glyph-grid::before { inset: 0 auto auto 0; border-width: 1px 0 0 1px; }
+    .glyph-grid::after { inset: auto 0 0 auto; border-width: 0 1px 1px 0; }
+
+    .hero-glyphs {
+      color: var(--lime);
+      font-size: clamp(6.75rem, 14.5vw, 13.5rem);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .hero-art figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .2rem .75rem;
+      margin-top: .85rem;
+    }
+    .hero-art figcaption span:first-child { text-transform: none; }
+
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .65rem 2rem;
+      padding-block: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-caption p:first-child { font-size: clamp(.9rem, 1.5vw, 1.125rem); line-height: 1.55; }
+    .hero-caption .micro { color: var(--blue); white-space: nowrap; }
+
+    .section { margin-top: clamp(3.5rem, 7vw, 6.6rem); }
+    .hero + .section { margin-top: clamp(2.75rem, 5vw, 4.25rem); }
+    .section-heading { margin-bottom: 1.25rem; }
+    .section-heading p { margin-top: .45rem; color: var(--muted); font: 1rem/1.55 var(--ui); }
+    h2 { font-size: clamp(2rem, 4.3vw, 3.8rem); line-height: 1.05; letter-spacing: -.075em; font-weight: 600; }
+    h3 { font-size: 1rem; line-height: 1.45; font-weight: 600; }
+
+    .tester { border: 1px solid var(--line); background: var(--white); }
+    .tester-toolbar {
+      display: grid;
+      grid-template-columns: minmax(9rem, 1.25fr) minmax(8rem, 1.15fr) minmax(8.5rem, 1fr) auto auto;
+      gap: .85rem 1.35rem;
+      align-items: end;
+      padding: 1rem clamp(1rem, 2.2vw, 1.6rem);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .control { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .35rem; }
+    .control-label { display: flex; gap: .45rem; justify-content: space-between; color: var(--muted); }
+    .control-label output { color: var(--blue); white-space: nowrap; letter-spacing: 0; }
+    .control select, .reset {
+      min-height: 44px;
+      max-width: 100%;
+      border: 1px solid #777b92;
+      border-radius: 0;
+      background: var(--white);
+      color: var(--ink);
+      padding: .42rem .6rem;
+      cursor: pointer;
+      font-size: .875rem;
+    }
+
+    .control input[type="range"] { min-width: 0; width: 100%; margin: 0; height: 44px; cursor: pointer; }
+    .control select { width: 100%; min-width: 0; }
+    .control input, .style-control input { accent-color: var(--blue); }
+    .style-control {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      gap: .5rem;
+      padding-inline: .28rem;
+      font-size: .875rem;
+      cursor: pointer;
+    }
+    .style-control input { width: 1.1rem; height: 1.1rem; margin: 0; cursor: pointer; }
+    .reset { color: var(--blue); font-weight: 600; min-width: 4.6rem; }
+    .reset:hover { border-color: var(--blue); }
+
+    #specimen {
+      display: block;
+      width: 100%;
+      min-height: clamp(12rem, 19vw, 17rem);
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      padding: clamp(1rem, 3.35vw, 2.65rem);
+      resize: vertical;
+      background: var(--white);
+      color: var(--ink);
+      font: var(--test-style, normal) var(--test-weight, 400) var(--test-size, 54px)/1.25 var(--mono);
+      font-synthesis: none;
+      tab-size: 2;
+    }
+
+    #specimen.is-autosizing { resize: none; }
+    #specimen:focus-visible { outline-offset: -4px; }
+    #specimen::placeholder { color: var(--muted); }
+
+    .weight-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border-top: 1px solid var(--line);
+    }
+    .weight-table th, .weight-table td {
+      padding: clamp(.65rem, 1.45vw, 1.15rem) clamp(.3rem, 2vw, 1.5rem);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .weight-table th:first-child { width: 22%; padding-left: 0; }
+    .weight-table thead th { color: var(--muted); }
+    .weight-table tbody th { font-size: .85rem; font-weight: 500; }
+    .weight-table tbody th span { margin-right: .65rem; color: var(--blue); }
+    .weight-table td {
+      font-size: clamp(1.12rem, 4.2vw, 3.2rem);
+      font-weight: var(--weight);
+      line-height: 1.1;
+    }
+    .weight-table td:last-child { font-style: italic; }
+
+    .characters {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .chart { border: 1px solid var(--line); background: var(--white); }
+    .chart-row {
+      display: grid;
+      grid-template-columns: 7.15rem 1fr;
+      align-items: baseline;
+      gap: .55rem 1rem;
+      padding: clamp(1rem, 2vw, 1.6rem);
+    }
+    .chart-row + .chart-row { border-top: 1px solid var(--line); }
+    .chart-row dt { color: var(--muted); }
+    .chart-row dd { font-size: clamp(1.25rem, 2.4vw, 2.05rem); line-height: 1.3; overflow-wrap: anywhere; }
+
+    .lookalikes {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: .75rem;
+      padding: clamp(1.15rem, 2.75vw, 2.1rem);
+      background: var(--lime);
+    }
+    .lookalikes h3 { font-size: 1.2rem; letter-spacing: -.04em; }
+    .glyph-pair { display: grid; grid-template-rows: repeat(3, 1fr); }
+    .glyph-pair > div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .65rem;
+      border-top: 1px solid #929f5e;
+      padding-block: .35rem;
+    }
+    .glyph-pair .glyph { font-size: clamp(2.35rem, 4.1vw, 3.65rem); line-height: 1; white-space: nowrap; }
+    .glyph-pair .glyph-label { font-size: .75rem; text-align: right; }
+
+    .examples {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .example-code {
+      background: #1c2040;
+      color: #fbfbff;
+    }
+    .example-code h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: .75rem;
+      border-bottom: 1px solid #545978;
+      padding: .85rem clamp(1rem, 2.4vw, 1.7rem);
+    }
+    .example-code h3 span { color: #bfc3eb; }
+    .example-code pre {
+      padding: clamp(1rem, 2.4vw, 1.7rem);
+      font: 400 clamp(.875rem, 1.35vw, 1.05rem)/1.75 var(--mono);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    code { font-family: var(--mono); }
+    .code-keyword { color: #c5c2ff; }
+    .code-name { color: var(--lime); }
+    .code-literal { color: #ffcb9c; }
+
+    .example-interface { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); background: var(--white); }
+    .example-interface dl { display: grid; }
+    .example-interface h3, .example-interface dl > div {
+      padding: .85rem clamp(1rem, 2.4vw, 1.7rem);
+    }
+    .example-interface dl > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .35rem .85rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      font-size: .875rem;
+    }
+    .example-interface dt { color: var(--muted); }
+    .example-interface dd { font-weight: 600; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .07rem .4rem;
+      background: var(--lime);
+    }
+    .status::before { content: ""; width: .45rem; height: .45rem; background: currentColor; border-radius: 50%; }
+
+    .example-prose {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(5rem, .25fr) minmax(0, 1fr);
+      gap: .55rem 1.25rem;
+      padding: clamp(1rem, 2.4vw, 1.7rem);
+      border: 1px solid var(--line);
+    }
+    .example-prose p { max-width: 65ch; font-size: clamp(1rem, 1.7vw, 1.375rem); line-height: 1.65; }
+
+    .footer {
+      margin-top: clamp(3.5rem, 7vw, 6.6rem);
+      border-top: 1px solid var(--line);
+      background: #eaeaf1;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: minmax(0, .65fr) minmax(0, 1fr);
+      gap: 2rem clamp(2rem, 5vw, 5rem);
+      padding-block: 2.2rem 2.75rem;
+    }
+    .footer p { font: .875rem/1.55 var(--ui); color: var(--muted); }
+    .footer h2 { margin-bottom: .65rem; font-size: 1.05rem; letter-spacing: -.025em; }
+    .footer p + p { margin-top: .55rem; }
+    .generation dl {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem 1.1rem;
+      margin-bottom: .8rem;
+    }
+    .generation dl > div { border-top: 1px solid var(--line); padding-top: .4rem; }
+    .generation dt { color: var(--muted); font-size: .75rem; }
+    .generation dd { margin-top: .15rem; font-size: .8125rem; overflow-wrap: anywhere; }
+
+    @media (max-width: 960px) {
+      .chart-row { grid-template-columns: 1fr; }
+      .tester-toolbar { gap: .75rem; }
+      .weight-table tbody th span { display: block; margin: 0; }
+      .glyph-pair .glyph-label { font-size: .68rem; }
+    }
+
+    @media (max-width: 720px) {
+      .masthead-inner { grid-template-columns: 1fr auto; gap: .15rem .8rem; padding-top: .65rem; }
+      .nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; gap: 0 clamp(.55rem, 3vw, 1.4rem); }
+      .nav a { font-size: .75rem; }
+      .hero-panel, .characters, .examples, .footer-inner { grid-template-columns: minmax(0, 1fr); }
+      .hero-title { min-height: 0; }
+      h1 { font-size: clamp(4.45rem, 15.5vw, 7rem); }
+      .hero-art { border-left: 0; border-top: 1px solid #ffffff5e; }
+      .glyph-grid { min-height: clamp(115px, 28vw, 165px); }
+      .hero-glyphs { font-size: clamp(5.7rem, 20vw, 8rem); }
+      .hero-caption { align-items: start; flex-direction: column; }
+      .tester-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .control-size { grid-column: 1 / -1; }
+      .control select { font-size: .8125rem; }
+      .tester-toolbar .reset { justify-self: end; }
+      #specimen { --test-size: 30px; }
+      .weight-table th:first-child { width: 30%; }
+      .weight-table tbody th { font-size: .75rem; }
+      .example-prose { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Helix Mono
+      </a>
+      <nav class="nav" aria-label="Specimen sections">
+        <a href="#tester">Type tester</a>
+        <a href="#weights">Weights</a>
+        <a href="#characters">Characters</a>
+        <a href="#in-use">In use</a>
+      </nav>
+      <a class="download" href="https://github.com/HelixDB/helix-mono/releases/latest/download/HelixMono-1.0.zip">Get the font <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-panel">
+        <div class="hero-title">
+          <p class="hero-kicker micro">A typeface by HelixDB</p>
+          <h1 id="title"><span>Helix</span> <span>Mono<em class="period" aria-hidden="true">.</em></span></h1>
+        </div>
+        <figure class="hero-art">
+          <div class="glyph-grid" aria-hidden="true"><span class="hero-glyphs">Qq</span></div>
+          <figcaption class="micro"><span>Q / q</span><span>Regular · 400</span></figcaption>
+        </figure>
+      </div>
+      <div class="hero-caption">
+        <p>A monospace typeface for code, data, and interfaces.</p>
+        <p class="micro">6 weights / 12 styles</p>
+      </div>
+    </section>
+
+    <section class="section" id="tester" aria-labelledby="tester-title">
+      <div class="section-heading">
+        <h2 id="tester-title">Type tester</h2>
+        <p id="tester-help">Edit the specimen or choose a sample to see Helix Mono in context.</p>
+      </div>
+      <div class="tester">
+        <div class="tester-toolbar">
+          <div class="control control-size">
+            <div class="control-label micro">
+              <label for="size">Font size</label>
+              <output for="size" id="size-value" aria-hidden="true">54 px</output>
+            </div>
+            <input id="size" type="range" min="14" max="120" value="54" aria-valuetext="54 pixels">
+          </div>
+          <label class="control" for="sample">
+            <span class="control-label micro">Sample</span>
+            <select id="sample">
+              <option value="display">Display</option>
+              <option value="prose">Prose</option>
+              <option value="code">Code</option>
+              <option value="glyphs">Glyphs</option>
+              <option value="custom" disabled>Custom</option>
+            </select>
+          </label>
+          <label class="control" for="weight">
+            <span class="control-label micro">Weight</span>
+            <select id="weight">
+              <option value="200">ExtraLight</option>
+              <option value="300">Light</option>
+              <option value="400" selected>Regular</option>
+              <option value="500">Medium</option>
+              <option value="600">SemiBold</option>
+              <option value="700">Bold</option>
+            </select>
+          </label>
+          <label class="style-control" for="italic"><input type="checkbox" id="italic"> Italic</label>
+          <button class="reset" id="reset" type="button">Reset</button>
+        </div>
+        <textarea id="specimen" aria-label="Editable specimen" aria-describedby="tester-help" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type here…">Every character
+has its place.</textarea>
+      </div>
+    </section>
+
+    <section class="section" id="weights" aria-labelledby="weights-title">
+      <div class="section-heading"><h2 id="weights-title">Weights</h2></div>
+      <table class="weight-table" aria-labelledby="weights-title">
+        <thead>
+          <tr><th class="micro" scope="col">Weight</th><th class="micro" scope="col">Upright</th><th class="micro" scope="col">Italic</th></tr>
+        </thead>
+        <tbody>
+          <tr style="--weight: 200"><th scope="row"><span>200</span>ExtraLight</th><td>Query 01</td><td>Query 01</td></tr>
+          <tr style="--weight: 300"><th scope="row"><span>300</span>Light</th><td>Query 01</td><td>Query 01</td></tr>
+          <tr style="--weight: 400"><th scope="row"><span>400</span>Regular</th><td>Query 01</td><td>Query 01</td></tr>
+          <tr style="--weight: 500"><th scope="row"><span>500</span>Medium</th><td>Query 01</td><td>Query 01</td></tr>
+          <tr style="--weight: 600"><th scope="row"><span>600</span>SemiBold</th><td>Query 01</td><td>Query 01</td></tr>
+          <tr style="--weight: 700"><th scope="row"><span>700</span>Bold</th><td>Query 01</td><td>Query 01</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="characters" aria-labelledby="characters-title">
+      <div class="section-heading"><h2 id="characters-title">Character set</h2></div>
+      <div class="characters">
+        <dl class="chart">
+          <div class="chart-row"><dt class="micro">Uppercase</dt><dd>ABCDEF GHIJKL MNOPQR STUVW XYZ</dd></div>
+          <div class="chart-row"><dt class="micro">Lowercase</dt><dd>abcdef ghijkl mnopqr stuvw xyz</dd></div>
+          <div class="chart-row"><dt class="micro">Numerals</dt><dd>01234 56789</dd></div>
+          <div class="chart-row"><dt class="micro">Punctuation</dt><dd>!?.,:; ()[]{} &lt;&gt; +−= /\ |~ @#&amp;%</dd></div>
+        </dl>
+        <div class="lookalikes">
+          <h3>Look-alikes</h3>
+          <div class="glyph-pair">
+            <div><span class="glyph" aria-hidden="true">0O</span><span class="glyph-label">Zero / capital O</span></div>
+            <div><span class="glyph" aria-hidden="true">1Il</span><span class="glyph-label">One / capital I / lowercase L</span></div>
+            <div><span class="glyph" aria-hidden="true">5S</span><span class="glyph-label">Five / capital S</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="in-use" aria-labelledby="use-title">
+      <div class="section-heading"><h2 id="use-title">In use</h2></div>
+      <div class="examples">
+        <article class="example-code">
+          <h3>Code <span class="micro">neighbors.js</span></h3>
+          <pre><code><span class="code-keyword">function</span> <span class="code-name">neighbors</span>(edges, node) {
+  <span class="code-keyword">return</span> edges
+    .filter(([from]) =&gt; from === node)
+    .map(([, to]) =&gt; to);
+}
+
+<span class="code-keyword">const</span> links = [
+  [<span class="code-literal">"A"</span>, <span class="code-literal">"B"</span>], [<span class="code-literal">"A"</span>, <span class="code-literal">"C"</span>],
+];
+neighbors(links, <span class="code-literal">"A"</span>); <span class="code-literal">// ["B", "C"]</span></code></pre>
+        </article>
+        <article class="example-interface">
+          <h3>Interface labels</h3>
+          <dl>
+            <div><dt>Dataset</dt><dd>atlas_01</dd></div>
+            <div><dt>Records</dt><dd>12,804</dd></div>
+            <div><dt>Query time</dt><dd>08.42 ms</dd></div>
+            <div><dt>Last sync</dt><dd>09:41 UTC</dd></div>
+            <div><dt>Status</dt><dd class="status">Ready</dd></div>
+          </dl>
+        </article>
+        <article class="example-prose">
+          <h3>Prose</h3>
+          <p>By dawn the tide had erased the tracks. What remained was a line of white shells along the bank, each set a little apart. She opened her notebook and wrote, <em>Start where the river turns.</em></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <section class="credits" aria-labelledby="credits-title">
+        <h2 id="credits-title">About the font</h2>
+        <p>Helix Mono 1.0 by HelixDB, based on JetBrains Mono NL 2.304. Copyright 2020 The JetBrains Mono Project Authors.</p>
+        <p><a href="https://github.com/HelixDB/helix-mono">Upstream repository</a> · <a href="./assets/helix-mono-codex-sol/OFL.txt">SIL Open Font License 1.1</a></p>
+      </section>
+      <section class="generation" aria-labelledby="generation-title">
+        <h2 id="generation-title">Generation details</h2>
+        <dl>
+          <div><dt>Framework</dt><dd>Codex</dd></div>
+          <div><dt>Model</dt><dd>GPT-6.2 Sol</dd></div>
+          <div><dt>Reasoning setting</dt><dd>xHigh</dd></div>
+          <div><dt>Wall-clock time</dt><dd id="generation-duration">11 min 4 sec</dd></div>
+          <div><dt>Input tokens</dt><dd id="generation-input">2,829,329</dd></div>
+          <div><dt>Output tokens</dt><dd id="generation-output">30,225</dd></div>
+          <div><dt>Cached input tokens</dt><dd id="generation-cached">2,752,128</dd></div>
+          <div><dt>Cache-write input tokens</dt><dd id="generation-cache-write">0</dd></div>
+          <div><dt>Reasoning output tokens</dt><dd id="generation-reasoning">8,741</dd></div>
+          <div><dt>Model switches</dt><dd>None observed</dd></div>
+          <div><dt>Subagents</dt><dd>None</dd></div>
+        </dl>
+        <p id="generation-clock"><time datetime="2026-11-28T10:17:43+01:00">28 Nov 2026, 10:17:43</time> to <time datetime="2026-11-28T10:28:47+01:00">10:28:47</time> CET (Europe/Brussels). Elapsed time covers source review, implementation, and local browser verification.</p>
+        <p>Token counts filled post-run by the coordinator from the final total_token_usage in the Codex session log (whole session, incl. final report). Cached input is part of input, and reasoning output is part of output. Not included: Codex’s separate automatic guardian reviewer thread (codex-auto-review, low): 290,202 input / 1,014 output.</p>
+      </section>
+    </div>
+  </footer>
+
+  <script>
+    const specimen = document.querySelector("#specimen");
+    const sample = document.querySelector("#sample");
+    const size = document.querySelector("#size");
+    const sizeValue = document.querySelector("#size-value");
+    const weight = document.querySelector("#weight");
+    const italic = document.querySelector("#italic");
+    const reset = document.querySelector("#reset");
+    const tester = specimen.parentElement;
+    const samples = {
+      display: specimen.defaultValue,
+      prose: "By dawn the tide had erased the tracks. What remained was a line of white shells along the bank.",
+      code: 'const links = [["A", "B"], ["A", "C"]];\nneighbors(links, "A"); // ["B", "C"]',
+      glyphs: "0 O   1 I l   5 S\n& @ Q g r V M\n0123456789  {}[] <>"
+    };
+
+    function fitSpecimen() {
+      specimen.style.height = "auto";
+      specimen.style.height = `${specimen.scrollHeight}px`;
+    }
+
+    function applyTypography() {
+      specimen.style.setProperty("--test-size", `${size.value}px`);
+      specimen.style.setProperty("--test-weight", weight.value);
+      specimen.style.setProperty("--test-style", italic.checked ? "italic" : "normal");
+      sizeValue.value = `${size.value} px`;
+      size.setAttribute("aria-valuetext", `${size.value} pixels`);
+      fitSpecimen();
+    }
+
+    function resetTester() {
+      sample.value = "display";
+      specimen.value = samples.display;
+      size.value = matchMedia("(max-width: 720px)").matches ? 30 : 54;
+      weight.value = "400";
+      italic.checked = false;
+      applyTypography();
+    }
+
+    sample.addEventListener("change", () => {
+      specimen.value = samples[sample.value];
+      fitSpecimen();
+    });
+    specimen.addEventListener("input", () => {
+      sample.value = "custom";
+      fitSpecimen();
+    });
+    size.addEventListener("input", applyTypography);
+    weight.addEventListener("change", applyTypography);
+    italic.addEventListener("change", applyTypography);
+    reset.addEventListener("click", resetTester);
+
+    specimen.classList.add("is-autosizing");
+    let testerWidth;
+    new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width;
+      if (width !== testerWidth) {
+        testerWidth = width;
+        fitSpecimen();
+      }
+    }).observe(tester);
+    document.fonts.addEventListener("loadingdone", fitSpecimen);
+    resetTester();
+  </script>
+</body>
+</html>

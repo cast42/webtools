@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAAMElEQVR4nGMQFZOkCmIY4gbd/FUBRyPRIDyKhp9BxIiMGjRsDRp8CZIkNCIMohABAMYT1VR6RDPEAAAAAElFTkSuQmCC">
+  <meta name="theme-color" content="#151619">
+  <meta name="description" content="An interactive specimen for Helix Mono by HelixDB. Set your own text, inspect individual glyphs, and compare all twelve styles.">
+  <title>Helix Mono — Typeface specimen</title>
+  <style>
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-ExtraLight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-ExtraLightItalic.woff2") format("woff2"); font-weight: 200; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-codex-astra/HelixMono-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+    :root {
+      color-scheme: dark;
+      --bg: #151619;
+      --panel: #1d1e22;
+      --ink: #f0efe9;
+      --muted: #b2b2ba;
+      --line: #404147;
+      --acid: #d9fa78;
+      --blue: #3446e8;
+      --mono: "Helix Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 var(--mono); font-synthesis: none; }
+    input, button, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { color: var(--acid); }
+    button, select, input[type="range"] { cursor: pointer; }
+    button { border: 0; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 3px solid var(--acid); outline-offset: 4px; }
+    ::selection { color: #17181a; background: var(--acid); }
+    .wrap { width: min(100% - clamp(32px, 7.8vw, 128px), 1440px); margin-inline: auto; }
+    h1, h2, h3, p, figure, pre, dl, dd { margin: 0; }
+    h2 { font-weight: 500; font-size: clamp(27px, 2.65vw, 40px); letter-spacing: -.065em; line-height: 1.12; }
+    .eyebrow { font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .skip { position: absolute; z-index: 5; top: -100px; left: 20px; padding: 8px 16px; background: var(--acid); color: #111; }
+    .skip:focus { top: 12px; color: #111; }
+    .mast { min-height: 78px; display: flex; align-items: center; gap: 38px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 19px; font-weight: 700; letter-spacing: -.07em; white-space: nowrap; }
+    .brand-mark { display: inline-grid; grid-template-columns: repeat(3, 5px); gap: 2px; align-items: center; width: 24px; height: 27px; transform: skewY(-17deg); }
+    .brand-mark i { display: block; width: 5px; height: 21px; background: var(--acid); }
+    .brand-mark i:nth-child(2) { height: 8px; }
+    nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 40px); margin-left: auto; }
+    nav a { color: #cccbd0; font-size: 12px; text-decoration: none; padding-block: 8px; }
+    .source { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #55565d; padding: 7px 12px; border-radius: 4px; font-size: 12px; text-decoration: none; }
+    .source:hover { border-color: var(--acid); }
+    .hero { background: var(--blue); position: relative; isolation: isolate; overflow: hidden; border-radius: 6px; color: #fffef4; }
+    .hero::before {
+      content: ""; position: absolute; z-index: -1; inset: 0;
+      background-image: linear-gradient(#f0efff0c 1px, transparent 1px), linear-gradient(90deg, #f0efff0c 1px, transparent 1px);
+      background-size: 40px 40px; mask-image: linear-gradient(100deg, #0004, black 68%);
+    }
+    .hero-main { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .hero-copy { position: relative; z-index: 1; padding: clamp(29px, 2.9vw, 48px) 0 clamp(26px, 2.6vw, 43px) clamp(26px, 3.5vw, 58px); }
+    .hero-kicker { display: flex; align-items: center; gap: 10px; font-size: 11px; }
+    .hero-kicker::before { content: ""; width: 8px; height: 8px; background: var(--acid); }
+    h1 { margin: clamp(20px, 2.1vw, 34px) 0 19px -.055em; font-size: clamp(90px, 8.8vw, 143px); line-height: .87; letter-spacing: -.075em; font-weight: 600; }
+    h1 span { display: block; }
+    .cursor { display: inline-block; width: .46em; height: .105em; background: var(--acid); margin-left: .085em; }
+    .hero-desc { max-width: 41ch; font-size: clamp(13px, 1.1vw, 16px); line-height: 1.55; }
+    .plot { position: relative; min-width: 0; margin: 20px 20px 20px 0; }
+    .plot canvas { position: absolute; width: 100%; height: 100%; display: block; }
+    .fig-label { position: absolute; right: 17px; bottom: 0; font-size: 10px; letter-spacing: .09em; color: #ebeaff; }
+    .cross { position: absolute; width: 11px; height: 11px; color: #d7ddffab; }
+    .cross::before, .cross::after { content: ""; position: absolute; background: currentColor; }
+    .cross::before { width: 100%; height: 1px; top: 5px; }
+    .cross::after { height: 100%; width: 1px; left: 5px; }
+    .tl { top: 3px; left: 0; } .tr { top: 3px; right: 0; } .bl { bottom: 1px; left: 0; } .br { bottom: 1px; right: 0; }
+    .hero-specs { position: relative; display: flex; gap: clamp(24px, 4.3vw, 80px); align-items: center; padding: 12px clamp(26px, 3.5vw, 58px); border-top: 1px solid #b1bcff5e; background: #16249e38; }
+    .hero-specs div { display: flex; align-items: baseline; gap: 10px; }
+    .hero-specs dt { color: #d9ddff; font-size: 10px; text-transform: uppercase; letter-spacing: .07em; }
+    .hero-specs dd { font-size: 12px; }
+    .section { margin-top: clamp(40px, 4.15vw, 70px); }
+    .heading-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+    .section-heading { display: flex; align-items: center; gap: 13px; }
+    .section-heading::before { content: ""; width: 7px; height: 19px; background: var(--acid); transform: skew(-15deg); }
+    .subtle { color: var(--muted); }
+    .reset { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 4px 0 4px 10px; background: none; color: var(--muted); font-size: 12px; }
+    .reset:hover { color: var(--ink); }
+    .reset-icon { font-size: 18px; line-height: 1; }
+    .panel { border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+    .toolbar { display: grid; grid-template-columns: 1.05fr 1fr 1.4fr auto; align-items: end; column-gap: clamp(16px, 3.1vw, 50px); padding: 16px 24px 18px; border-bottom: 1px solid var(--line); }
+    .field { min-width: 0; }
+    .label { display: block; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 6px; }
+    .selectbox { position: relative; }
+    .selectbox::after { content: ""; position: absolute; right: 14px; top: calc(50% - 4px); width: 6px; height: 6px; border: solid #ccc; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+    select, .style-toggle { height: 36px; border: 1px solid #55565d; border-radius: 3px; background-color: #28292d; font-size: 13px; }
+    select { appearance: none; width: 100%; padding: 0 28px 0 11px; }
+    .range-line { display: flex; align-items: center; height: 36px; gap: 14px; }
+    input[type="range"] { appearance: none; min-width: 0; width: 100%; height: 24px; background: transparent; margin: 0; accent-color: var(--acid); }
+    input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 1px; background: linear-gradient(to right, var(--acid) var(--fill, 40%), #5c5d65 var(--fill, 40%)); }
+    input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--acid); margin-top: -5.5px; }
+    input[type="range"]::-moz-range-track { height: 3px; background: #5c5d65; }
+    input[type="range"]::-moz-range-progress { height: 3px; background: var(--acid); }
+    input[type="range"]::-moz-range-thumb { border: 0; background: var(--acid); width: 14px; height: 14px; }
+    .range-line output { min-width: 5ch; text-align: right; white-space: nowrap; font-size: 13px; }
+    .style-toggle { padding: 0 13px; display: flex; align-items: center; gap: 10px; }
+    .style-toggle i { font-family: var(--mono); font-weight: 600; }
+    .switch { width: 24px; height: 13px; border: 1px solid #93939d; border-radius: 8px; display: grid; align-items: center; padding: 2px; }
+    .switch::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c8c8cd; }
+    .style-toggle[aria-pressed="true"] .switch { background: var(--acid); border-color: var(--acid); }
+    .style-toggle[aria-pressed="true"] .switch::after { justify-self: end; background: #252729; }
+    .editor { padding: clamp(24px, 2.8vw, 44px); background: #1a1b1f; }
+    #specimen { display: block; width: 100%; min-height: 2.6em; max-height: max(60vh, 180px); background: transparent; color: var(--ink); border: 0; padding: 0; border-radius: 1px; resize: none; font-size: 48px; letter-spacing: -.045em; line-height: 1.28; caret-color: var(--acid); }
+    #specimen:focus-visible { outline-offset: 8px; }
+    #specimen::placeholder { color: #adadb5; }
+    .editor-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 24px; border-top: 1px solid #35363b; color: var(--muted); font-size: 11px; }
+    .edit-hint { display: flex; align-items: center; gap: 8px; }
+    .pen { width: 11px; height: 4px; border: 1px solid currentColor; border-right: 3px solid currentColor; transform: rotate(-45deg); }
+    .glyph-panel { display: grid; grid-template-columns: minmax(220px, .82fr) minmax(0, 2fr); overflow: hidden; }
+    .glyph-proof { min-width: 0; position: relative; min-height: 252px; padding: 18px; display: grid; place-items: center; background-color: #dfe0d8; color: #23242a; background-image: linear-gradient(0deg, transparent calc(25% - 1px), #a5a7a0 25%, transparent calc(25% + 1px), transparent calc(73% - 1px), #a5a7a0 73%, transparent calc(73% + 1px)), linear-gradient(90deg, #22242a0e 1px, transparent 1px); background-size: auto, 25% 100%; }
+    #big-glyph { font-size: clamp(112px, 12vw, 176px); font-weight: 400; line-height: 1; }
+    .glyph-proof figcaption { position: absolute; bottom: 11px; left: 15px; font-size: 11px; letter-spacing: .05em; }
+    .glyph-choices { padding: clamp(18px, 2vw, 32px); }
+    .category-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .category-bar button { min-height: 32px; background: transparent; color: var(--muted); padding: 4px 11px; font-size: 12px; border-radius: 2px; }
+    .category-bar button[aria-pressed="true"] { background: var(--acid); color: #22241e; }
+    .category-bar button:hover, .glyph-button:hover { box-shadow: inset 0 0 0 1px var(--acid); }
+    .glyph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(37px, 1fr)); gap: 4px; }
+    .glyph-button { padding: 3px; min-height: 34px; background: #292a30; border: 1px solid #48494f; border-radius: 2px; color: #e8e8e8; font-size: 17px; }
+    .glyph-button[aria-pressed="true"] { border-color: var(--acid); color: var(--acid); background: #33362f; }
+    .confusables { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 30px; padding: 15px 0 0; }
+    .confusables span:first-child { color: var(--muted); font-size: 12px; }
+    .confusables samp { font: 400 18px/1.4 var(--mono); }
+    .weight-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .weight-table thead { color: var(--muted); background: var(--panel); }
+    .weight-table th, .weight-table td { border-block-end: 1px solid var(--line); }
+    .weight-table thead th { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .09em; padding: 10px 18px; }
+    .weight-table tbody th { width: 24%; font-size: 13px; font-weight: 400; padding: 15px 18px; }
+    .weight-table tbody th span { color: var(--muted); margin-right: 18px; }
+    .weight-table td { font-size: clamp(19px, 2.65vw, 40px); letter-spacing: -.055em; line-height: 1.35; padding: 10px 18px; font-weight: inherit; }
+    .weight-table td:last-child { font-style: italic; }
+    .examples { display: grid; grid-template-columns: 1fr 1fr; }
+    .examples article { padding: clamp(20px, 2.5vw, 38px); min-width: 0; }
+    .examples article + article { border-left: 1px solid var(--line); }
+    .example-label { font-size: 11px; letter-spacing: .08em; color: var(--acid); font-weight: 500; text-transform: uppercase; }
+    .reading { max-width: 43ch; margin-top: 18px; font-size: clamp(16px, 1.36vw, 21px); line-height: 1.55; }
+    .readout { display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px dashed #53545b; padding-top: 12px; margin-top: 20px; }
+    .readout div { display: flex; gap: 8px; align-items: baseline; }
+    .readout dt { font-size: 10px; text-transform: uppercase; color: var(--muted); }
+    .readout dd { font-size: 13px; }
+    pre { margin-top: 18px; font-size: clamp(12px, 1.05vw, 16px); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    code { font-family: var(--mono); }
+    .kw { color: #b8b6ff; } .fn { color: var(--acid); } .num { color: #ffbd8c; }
+    .credits { margin-top: clamp(44px, 4vw, 68px); padding-block: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .credits p { max-width: 88ch; }
+    .credits a { color: var(--ink); }
+    .credits a:hover { color: var(--acid); }
+    .run { border-top: 1px solid var(--line); padding: 21px 0 34px; }
+    .run h2 { font-size: 16px; letter-spacing: -.035em; }
+    .run dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px 18px; margin: 16px 0; }
+    .run dt { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .run dd, .run p { font-size: 12px; }
+    .run p { margin-top: 5px; color: var(--muted); }
+    @media (max-width: 820px) {
+      .mast { gap: 20px; min-height: 65px; }
+      nav { gap: 18px; }
+      .toolbar { grid-template-columns: 1fr 1fr; gap: 14px 24px; padding-inline: 18px; }
+      .style-toggle { width: 100%; justify-content: space-between; }
+      .hero-specs { justify-content: space-between; gap: 14px; }
+      .hero-specs div { flex-direction: column; gap: 2px; }
+      .hero-main { grid-template-columns: 1fr .95fr; }
+      .glyph-panel { grid-template-columns: .7fr 1.5fr; }
+      .weight-table td { padding-inline: 10px; }
+      .weight-table tbody th span { margin-right: 8px; }
+      .run dl { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .mast { min-height: 60px; flex-wrap: wrap; row-gap: 0; justify-content: space-between; padding-top: 12px; }
+      .brand { font-size: 17px; gap: 7px; }
+      .source { margin-left: auto; padding: 5px 10px; }
+      nav { order: 1; width: 100%; justify-content: space-between; padding-block: 3px 5px; margin: 0; }
+      nav a { font-size: 11px; }
+      .hero-main { display: block; position: relative; }
+      .hero-copy { padding: 24px 20px 21px; }
+      .hero-kicker { font-size: 9px; }
+      h1 { font-size: clamp(54px, 16.3vw, 92px); margin-top: 25px; margin-bottom: 18px; }
+      .hero-desc { max-width: 32ch; font-size: 12px; }
+      .plot { position: absolute; width: 46%; height: 64%; right: 5px; top: 15%; margin: 0; }
+      .fig-label, .plot .cross { display: none; }
+      .hero-specs { padding: 10px 20px; }
+      .hero-specs dt { font-size: 9px; }
+      .hero-specs dd { font-size: 11px; }
+      .section { margin-top: 35px; }
+      .heading-row { margin-bottom: 14px; }
+      .toolbar { grid-template-columns: 1fr 1fr; gap: 12px 18px; padding: 15px; }
+      .field select, .style-toggle { height: 38px; }
+      .editor { padding: 23px 16px; }
+      #specimen { font-size: 29px; }
+      .editor-foot { padding-inline: 15px; font-size: 10px; }
+      .glyph-panel { display: block; }
+      .glyph-proof { min-height: 167px; }
+      .glyph-grid { grid-template-columns: repeat(auto-fill, minmax(32px, 1fr)); }
+      .glyph-choices { padding: 15px; }
+      .category-bar { gap: 2px; }
+      .category-bar button { padding-inline: 8px; }
+      .confusables { gap: 6px 16px; }
+      .confusables span:first-child { width: 100%; }
+      .weight-table thead th, .weight-table tbody th, .weight-table td { padding-inline: 5px; }
+      .weight-table tbody th { font-size: 11px; }
+      .weight-table tbody th span { display: block; }
+      .weight-table td { font-size: clamp(14px, 3.6vw, 22px); }
+      .examples { grid-template-columns: 1fr; }
+      .examples article + article { border: 0; border-top: 1px solid var(--line); }
+      .run dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 365px) {
+      .hero-copy { padding-inline: 15px; }
+      .hero-specs { padding-inline: 15px; gap: 6px; }
+      .hero-specs dd { font-size: 10px; white-space: nowrap; }
+      select { font-size: 11px; padding-inline: 7px 20px; }
+      .selectbox::after { right: 9px; }
+      .plot { width: 40%; }
+      .range-line { gap: 6px; }
+      .hero-specs div { gap: 0; }
+    }
+    @media (forced-colors: active) {
+      .glyph-button[aria-pressed="true"], .category-bar button[aria-pressed="true"], .style-toggle[aria-pressed="true"] { outline: 2px solid Highlight; }
+      .style-toggle[aria-pressed="true"] .switch::after { background: Highlight; }
+      .brand-mark i, .section-heading::before, .cursor { background: CanvasText; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#tester" class="skip">Skip to type tester</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Helix Mono</a>
+    <nav aria-label="Specimen sections">
+      <a href="#tester">Type tester</a><a href="#glyphs">Glyphs</a><a href="#weights">Weights</a><a href="#in-use">In use</a>
+    </nav>
+    <a class="source" href="https://github.com/HelixDB/helix-mono">Font source <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="family-name">
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker">Typeface specimen</p>
+          <h1 id="family-name">Helix <span>Mono<i class="cursor" aria-hidden="true"></i></span></h1>
+          <p class="hero-desc">A monospaced typeface by HelixDB for code, data, and interfaces.</p>
+        </div>
+        <figure class="plot" aria-label="A twisted helix drawn from Helix Mono characters">
+          <canvas id="helix-art" aria-hidden="true"></canvas>
+          <i class="cross tl" aria-hidden="true"></i><i class="cross tr" aria-hidden="true"></i>
+          <i class="cross bl" aria-hidden="true"></i><i class="cross br" aria-hidden="true"></i>
+          <figcaption class="fig-label">FIG. 01 / ASCII HELIX</figcaption>
+        </figure>
+      </div>
+      <dl class="hero-specs">
+        <div><dt>Weights</dt><dd>200–700</dd></div>
+        <div><dt>Styles</dt><dd>6 roman + 6 italic</dd></div>
+        <div><dt>License</dt><dd>SIL OFL 1.1</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="tester" aria-labelledby="tester-heading">
+      <div class="heading-row">
+        <h2 class="section-heading" id="tester-heading">Type tester</h2>
+        <button class="reset" id="reset" type="button"><span class="reset-icon" aria-hidden="true">↺</span> Reset</button>
+      </div>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="field"><label class="label" for="sample">Sample</label><div class="selectbox">
+            <select id="sample"><option value="pangram">Pangram</option><option value="prose">Prose</option><option value="numbers">Numerals</option><option value="marks">Punctuation</option><option value="custom">Custom text</option></select>
+          </div></div>
+          <div class="field"><label class="label" for="weight">Weight</label><div class="selectbox">
+            <select id="weight"><option value="200">200 · ExtraLight</option><option value="300">300 · Light</option><option value="400" selected>400 · Regular</option><option value="500">500 · Medium</option><option value="600">600 · SemiBold</option><option value="700">700 · Bold</option></select>
+          </div></div>
+          <div class="field"><label class="label" for="size">Size</label><div class="range-line">
+            <input type="range" id="size" min="16" max="96" step="1" value="48"><output id="size-value" for="size">48 px</output>
+          </div></div>
+          <div class="field"><span class="label">Style</span><button id="italic" type="button" aria-pressed="false" class="style-toggle"><i>Italic</i><span aria-hidden="true" class="switch"></span></button></div>
+        </div>
+        <div class="editor">
+          <textarea id="specimen" rows="2" aria-label="Editable type specimen" aria-describedby="edit-hint" spellcheck="false" placeholder="Type a specimen…">Sphinx of black quartz,
+judge my vow.</textarea>
+        </div>
+        <div class="editor-foot"><span id="edit-hint" class="edit-hint"><i class="pen" aria-hidden="true"></i> Edit the text above</span><span id="count">37 characters</span></div>
+        <span id="tester-status" role="status" class="sr-only"></span>
+      </div>
+    </section>
+
+    <section class="section" id="glyphs" aria-labelledby="glyph-heading">
+      <div class="heading-row"><h2 class="section-heading" id="glyph-heading">Glyph inspector</h2></div>
+      <div class="panel glyph-panel">
+        <figure class="glyph-proof" aria-live="polite" aria-atomic="true"><span id="big-glyph">Q</span><figcaption id="unicode">U+0051</figcaption></figure>
+        <div class="glyph-choices">
+          <div class="category-bar" role="group" aria-label="Glyph categories">
+            <button type="button" data-category="letters" aria-pressed="true">Letters</button>
+            <button type="button" data-category="numbers" aria-pressed="false">Numbers</button>
+            <button type="button" data-category="marks" aria-pressed="false">Punctuation</button>
+          </div>
+          <div class="glyph-grid" role="group" aria-label="Select a glyph. Use the arrow keys to explore." id="glyph-grid"></div>
+        </div>
+      </div>
+      <div class="confusables"><span>Look-alikes</span><samp>0 O o</samp><samp>1 I l |</samp><samp>5 S</samp><samp>8 B</samp><samp>rn m</samp></div>
+    </section>
+
+    <section class="section" id="weights" aria-labelledby="weight-heading">
+      <div class="heading-row"><h2 class="section-heading" id="weight-heading">Weight comparison</h2></div>
+      <table class="weight-table" aria-labelledby="weight-heading">
+        <thead><tr><th scope="col">Weight</th><th scope="col">Roman</th><th scope="col">Italic</th></tr></thead>
+        <tbody>
+          <tr style="font-weight:200"><th scope="row"><span>200</span>ExtraLight</th><td>Helix 0123</td><td>Helix 0123</td></tr>
+          <tr style="font-weight:300"><th scope="row"><span>300</span>Light</th><td>Helix 0123</td><td>Helix 0123</td></tr>
+          <tr style="font-weight:400"><th scope="row"><span>400</span>Regular</th><td>Helix 0123</td><td>Helix 0123</td></tr>
+          <tr style="font-weight:500"><th scope="row"><span>500</span>Medium</th><td>Helix 0123</td><td>Helix 0123</td></tr>
+          <tr style="font-weight:600"><th scope="row"><span>600</span>SemiBold</th><td>Helix 0123</td><td>Helix 0123</td></tr>
+          <tr style="font-weight:700"><th scope="row"><span>700</span>Bold</th><td>Helix 0123</td><td>Helix 0123</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="in-use" aria-labelledby="use-heading">
+      <div class="heading-row"><h2 class="section-heading" id="use-heading">In use</h2></div>
+      <div class="panel examples">
+        <article><h3 class="example-label">Field notes</h3>
+          <p class="reading">Follow the tail of the Q. It clears the counter, leaving the white space inside the letter open. Beside it, the square end of the r makes a small, abrupt stop.</p>
+          <dl class="readout"><div><dt>Family</dt><dd>Helix Mono</dd></div><div><dt>Weight</dt><dd>400</dd></div><div><dt>Style</dt><dd>Roman</dd></div></dl>
+        </article>
+        <article><h3 class="example-label">helix.js</h3>
+          <pre><code><span class="kw">function</span> <span class="fn">helix</span>(t, radius = <span class="num">1</span>) {
+  <span class="kw">const</span> angle = <span class="num">2</span> * Math.PI * t;
+  <span class="kw">return</span> {
+    x: radius * Math.cos(angle),
+    y: radius * Math.sin(angle),
+    z: t
+  };
+}</code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="credits"><p>Helix Mono by <a href="https://github.com/HelixDB/helix-mono">HelixDB</a>, based on JetBrains Mono NL 2.304. Copyright 2020 The JetBrains Mono Project Authors. Distributed under the <a href="assets/helix-mono-codex-astra/OFL.txt">SIL Open Font License 1.1</a>.</p></div>
+    <section class="run" aria-labelledby="run-heading">
+      <h2 id="run-heading">Generation details</h2>
+      <dl>
+        <div><dt>Framework</dt><dd>Codex</dd></div>
+        <div><dt>Actual model</dt><dd>gpt-6.2-astra</dd></div>
+        <div><dt>Reasoning setting</dt><dd>xhigh</dd></div>
+        <div><dt>Wall-clock time</dt><dd id="elapsed-time">11 min 15 s</dd></div>
+        <div><dt>Input tokens</dt><dd data-usage="input_tokens">2,178,340</dd></div>
+        <div><dt>Cached input</dt><dd data-usage="cached_input_tokens">2,139,776</dd></div>
+        <div><dt>Cache-write input</dt><dd data-usage="cache_write_input_tokens">0</dd></div>
+        <div><dt>Output tokens</dt><dd data-usage="output_tokens">26,791</dd></div>
+        <div><dt>Reasoning output</dt><dd data-usage="reasoning_output_tokens">6,486</dd></div>
+        <div><dt>Model switch</dt><dd>None</dd></div>
+        <div><dt>Subagents</dt><dd>None</dd></div>
+        <div><dt>Run</dt><dd>codex-astra</dd></div>
+      </dl>
+      <p id="time-window">Measured on 2026-11-28 from 08:45:28 to 08:56:43 UTC, including source review, implementation, and browser verification. Commit and reporting followed.</p>
+      <!-- Coordinator: copy matching total_token_usage fields from the completed session into data-usage elements. Keep unreported fields marked Not available. -->
+      <p>Token counts filled post-run by the coordinator from the final total_token_usage in the Codex session log (whole session, incl. final report). Cache and reasoning fields are breakdowns. Not included: Codex’s separate automatic guardian reviewer thread (codex-auto-review, low): 279,743 input / 1,042 output.</p>
+    </section>
+  </footer>
+  <script>
+    (() => {
+      const specimen = document.getElementById('specimen');
+      const sample = document.getElementById('sample');
+      const weight = document.getElementById('weight');
+      const size = document.getElementById('size');
+      const italic = document.getElementById('italic');
+      const sizeValue = document.getElementById('size-value');
+      const status = document.getElementById('tester-status');
+      const samples = {
+        pangram: specimen.defaultValue,
+        prose: 'The page holds still while the letters change. A single square of space belongs to every character.',
+        numbers: '0123456789\n08:45:28   +32.50   −0.125',
+        marks: '() [] {} <> / \\ |\n! ? . , : ; @ # $ % & *'
+      };
+      let customText = '';
+
+      function fitSpecimen() {
+        specimen.style.height = '0px';
+        specimen.style.height = specimen.scrollHeight + 'px';
+      }
+
+      function updateCount() {
+        const count = Array.from(specimen.value).length;
+        document.getElementById('count').textContent = count + (count === 1 ? ' character' : ' characters');
+        fitSpecimen();
+      }
+
+      function updateStyle() {
+        specimen.style.fontWeight = weight.value;
+        specimen.style.fontSize = size.value + 'px';
+        specimen.style.fontStyle = italic.getAttribute('aria-pressed') === 'true' ? 'italic' : 'normal';
+        sizeValue.value = size.value + ' px';
+        size.setAttribute('aria-valuetext', size.value + ' pixels');
+        size.style.setProperty('--fill', (size.value - size.min) / (size.max - size.min) * 100 + '%');
+        fitSpecimen();
+      }
+
+      function defaults() {
+        sample.value = 'pangram';
+        specimen.value = samples.pangram;
+        customText = '';
+        weight.value = '400';
+        size.value = matchMedia('(max-width: 620px)').matches ? '29' : '48';
+        italic.setAttribute('aria-pressed', 'false');
+        updateStyle();
+        updateCount();
+      }
+
+      weight.addEventListener('change', updateStyle);
+      size.addEventListener('input', updateStyle);
+      italic.addEventListener('click', () => {
+        italic.setAttribute('aria-pressed', String(italic.getAttribute('aria-pressed') === 'false'));
+        updateStyle();
+      });
+      specimen.addEventListener('input', () => {
+        sample.value = 'custom';
+        customText = specimen.value;
+        updateCount();
+      });
+      sample.addEventListener('change', () => {
+        specimen.value = sample.value === 'custom' ? customText : samples[sample.value];
+        updateCount();
+        if (sample.value === 'custom') specimen.focus();
+      });
+      document.getElementById('reset').addEventListener('click', () => {
+        defaults();
+        status.textContent = 'Type tester reset to the default pangram, Regular, ' + size.value + ' pixels.';
+      });
+      defaults();
+
+      const glyphGroups = {
+        letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+        numbers: '0123456789',
+        marks: '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
+      };
+      const categories = document.querySelectorAll('[data-category]');
+      const grid = document.getElementById('glyph-grid');
+      const bigGlyph = document.getElementById('big-glyph');
+      const unicode = document.getElementById('unicode');
+      function chooseGlyph(button) {
+        const previous = grid.querySelector('[aria-pressed="true"]');
+        if (previous) {
+          previous.setAttribute('aria-pressed', 'false');
+          previous.tabIndex = -1;
+        }
+        button.setAttribute('aria-pressed', 'true');
+        button.tabIndex = 0;
+        bigGlyph.textContent = button.textContent;
+        unicode.textContent = 'U+' + button.textContent.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+      }
+      function showCategory(name) {
+        const letters = glyphGroups[name];
+        categories.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === name)));
+        const buttons = Array.from(letters, char => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'glyph-button';
+          button.textContent = char;
+          button.setAttribute('aria-label', char + ', U+' + char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'));
+          button.setAttribute('aria-pressed', 'false');
+          button.tabIndex = -1;
+          return button;
+        });
+        grid.replaceChildren(...buttons);
+        chooseGlyph(buttons[name === 'letters' ? letters.indexOf('Q') : 0]);
+      }
+      categories.forEach(button => button.addEventListener('click', () => showCategory(button.dataset.category)));
+      grid.addEventListener('click', event => {
+        if (event.target.matches('button')) chooseGlyph(event.target);
+      });
+      grid.addEventListener('keydown', event => {
+        if (!event.target.matches('button')) return;
+        const buttons = Array.from(grid.children);
+        const index = buttons.indexOf(event.target);
+        const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+        const moves = {ArrowLeft: index - 1, ArrowRight: index + 1, ArrowUp: index - columns,
+          ArrowDown: index + columns, Home: 0, End: buttons.length - 1};
+        if (!Object.hasOwn(moves, event.key)) return;
+        event.preventDefault();
+        const next = buttons[Math.min(buttons.length - 1, Math.max(0, moves[event.key]))];
+        chooseGlyph(next);
+        next.focus();
+      });
+      showCategory('letters');
+
+      // Project two helical ribbons and their rungs onto a fixed-pitch character grid.
+      // Each cell retains its nearest surface before its character is drawn.
+      const canvas = document.getElementById('helix-art');
+      function drawHelix() {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const {width, height} = canvas.getBoundingClientRect();
+        if (!width || !height) return;
+        const pixelRatio = Math.min(devicePixelRatio || 1, 3);
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+        const scale = Math.min(width / 415, height / 314);
+        const pitch = Math.max(1.4, 2.65 * scale);
+        const rowHeight = pitch * 1.3;
+        const cols = Math.ceil(width / pitch);
+        const rows = Math.ceil(height / rowHeight);
+        const cells = new Array(rows * cols);
+        const turns = 1.35;
+        function place(t, radius, offset, phase, surface) {
+          const angle = t * Math.PI * 2 * turns + phase - 0.85;
+          const depth = Math.sin(angle) * radius;
+          const lateral = Math.cos(angle) * radius;
+          const axial = (t - 0.5) * 330 + offset - depth * .37;
+          const col = Math.floor((width / 2 + (axial * .86 + lateral * .51) * scale) / pitch);
+          const row = Math.floor((height / 2 + (-axial * .51 + lateral * .86) * scale) / rowHeight);
+          if (col < 0 || col >= cols || row < 0 || row >= rows) return;
+          const index = row * cols + col;
+          if (cells[index] && cells[index].depth >= depth) return;
+          const light = surface === 'rung' ? .33 + (depth + 72) / 420 :
+            Math.max(.18, Math.min(1, .52 + .46 * Math.sin(angle) - .17 * Math.cos(angle) + (surface === 'edge' ? .18 : 0)));
+          cells[index] = {depth, light, surface};
+        }
+        for (let step = 0; step <= 520; step++) {
+          const t = step / 520;
+          for (const phase of [0, Math.PI]) {
+            for (let offset = -14; offset <= 14; offset += 1.4) {
+              place(t, 72, offset, phase, Math.abs(offset) >= 12 ? 'edge' : 'face');
+              place(t, 64, offset, phase, 'face');
+            }
+            for (let radius = 65; radius < 72; radius += 1.5) {
+              place(t, radius, 14, phase, 'edge');
+              place(t, radius, -14, phase, 'edge');
+            }
+          }
+        }
+        for (let rung = 0; rung <= 25; rung++) {
+          for (let radius = -65; radius <= 65; radius += .8) {
+            for (let offset = -2; offset <= 2; offset++) place(rung / 25, radius, offset, 0, 'rung');
+          }
+        }
+        ctx.font = '600 ' + (pitch / .6) + 'px "Helix Mono", monospace';
+        ctx.textBaseline = 'middle';
+        const tones = ['#7885fa','#a4afff','#c4ccff','#e1e7ff','#f9ffec'];
+        const ink = ['+', '=', '*', '#', '@'];
+        cells.forEach((cell, index) => {
+          const tone = Math.min(4, Math.floor(cell.light * 5));
+          const row = Math.floor(index / cols);
+          const col = index % cols;
+          ctx.fillStyle = tones[tone];
+          ctx.fillText(ink[tone], col * pitch, (row + .5) * rowHeight);
+        });
+      }
+      new ResizeObserver(drawHelix).observe(canvas.parentElement);
+      new ResizeObserver(fitSpecimen).observe(specimen.parentElement, {box: 'border-box'});
+      document.fonts.ready.then(() => { drawHelix(); fitSpecimen(); });
+    })();
+  </script>
+</body>
+</html>
