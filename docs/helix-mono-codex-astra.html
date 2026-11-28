@@ -357,18 +357,18 @@ judge my vow.</textarea>
         <div><dt>Actual model</dt><dd>gpt-6.2-astra</dd></div>
         <div><dt>Reasoning setting</dt><dd>xhigh</dd></div>
         <div><dt>Wall-clock time</dt><dd id="elapsed-time">11 min 15 s</dd></div>
-        <div><dt>Input tokens</dt><dd data-usage="input_tokens">Not available</dd></div>
-        <div><dt>Cached input</dt><dd data-usage="cached_input_tokens">Not available</dd></div>
-        <div><dt>Cache-write input</dt><dd data-usage="cache_write_input_tokens">Not available</dd></div>
-        <div><dt>Output tokens</dt><dd data-usage="output_tokens">Not available</dd></div>
-        <div><dt>Reasoning output</dt><dd data-usage="reasoning_output_tokens">Not available</dd></div>
+        <div><dt>Input tokens</dt><dd data-usage="input_tokens">2,178,340</dd></div>
+        <div><dt>Cached input</dt><dd data-usage="cached_input_tokens">2,139,776</dd></div>
+        <div><dt>Cache-write input</dt><dd data-usage="cache_write_input_tokens">0</dd></div>
+        <div><dt>Output tokens</dt><dd data-usage="output_tokens">26,791</dd></div>
+        <div><dt>Reasoning output</dt><dd data-usage="reasoning_output_tokens">6,486</dd></div>
         <div><dt>Model switch</dt><dd>None</dd></div>
         <div><dt>Subagents</dt><dd>None</dd></div>
         <div><dt>Run</dt><dd>codex-astra</dd></div>
       </dl>
       <p id="time-window">Measured on 2026-11-28 from 08:45:28 to 08:56:43 UTC, including source review, implementation, and browser verification. Commit and reporting followed.</p>
       <!-- Coordinator: copy matching total_token_usage fields from the completed session into data-usage elements. Keep unreported fields marked Not available. -->
-      <p>Final token counts are pending the completed session report. Cache and reasoning fields are breakdowns.</p>
+      <p>Token counts filled post-run by the coordinator from the final total_token_usage in the Codex session log (whole session, incl. final report). Cache and reasoning fields are breakdowns. Not included: Codex’s separate automatic guardian reviewer thread (codex-auto-review, low): 279,743 input / 1,042 output.</p>
     </section>
   </footer>
   <script>
