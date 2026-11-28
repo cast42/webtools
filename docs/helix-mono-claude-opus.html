@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="An interactive specimen of Helix Mono, the monospace typeface by HelixDB: editable text, all six weights with italics, signature glyphs, ambiguous characters, code, numbers and the full character set.">
+<title>Helix Mono · Type Specimen</title>
+<style>
+/* ------------------------------------------------------------------
+   Helix Mono: the authentic WOFF2 files from github.com/HelixDB/helix-mono
+   (SIL Open Font License 1.1). Six weights, each with an italic.
+   ------------------------------------------------------------------ */
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-ExtraLight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-ExtraLightItalic.woff2") format("woff2"); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helix Mono"; src: url("assets/helix-mono-claude-opus/HelixMono-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #f2efe7;
+  --paper-2: #e8e4d9;
+  --card: #fbfaf6;
+  --ink: #15171a;
+  --ink-2: #33373d;
+  --muted: #5a5f66;
+  --rule: #d4cec1;
+  --rule-2: #b3ac9c;
+  --accent: #ac3809;
+  --accent-soft: rgba(172, 56, 9, .12);
+  --on-accent: #ffffff;
+  --teal: #0b6f68;
+  --focus: #1d4ed8;
+  --guide: rgba(172, 56, 9, .38);
+  --cell: rgba(21, 23, 26, .07);
+  --shadow: 0 1px 0 rgba(21, 23, 26, .04), 0 18px 40px -26px rgba(21, 23, 26, .45);
+  --code-bg: #16181c;
+  --code-ink: #e7e3da;
+  --code-line: #7d848d;
+  --mono: "Helix Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sys-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --gutter: clamp(16px, 4vw, 40px);
+  --maxw: 1240px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1113;
+    --paper-2: #171a1e;
+    --card: #15181c;
+    --ink: #ece8df;
+    --ink-2: #cdc8be;
+    --muted: #a1a7ae;
+    --rule: #2b3037;
+    --rule-2: #464d56;
+    --accent: #ff7a45;
+    --accent-soft: rgba(255, 122, 69, .14);
+    --on-accent: #1a0c05;
+    --teal: #45d0c1;
+    --focus: #8ab4ff;
+    --guide: rgba(255, 122, 69, .45);
+    --cell: rgba(236, 232, 223, .07);
+    --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 18px 40px -26px rgba(0, 0, 0, .8);
+    --code-bg: #0a0b0d;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1113;
+  --paper-2: #171a1e;
+  --card: #15181c;
+  --ink: #ece8df;
+  --ink-2: #cdc8be;
+  --muted: #a1a7ae;
+  --rule: #2b3037;
+  --rule-2: #464d56;
+  --accent: #ff7a45;
+  --accent-soft: rgba(255, 122, 69, .14);
+  --on-accent: #1a0c05;
+  --teal: #45d0c1;
+  --focus: #8ab4ff;
+  --guide: rgba(255, 122, 69, .45);
+  --cell: rgba(236, 232, 223, .07);
+  --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 18px 40px -26px rgba(0, 0, 0, .8);
+  --code-bg: #0a0b0d;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
+  font-synthesis: none; /* only real styles from the font, never faux bold/italic */
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; }
+p { margin: 0 0 1em; }
+code, kbd, pre, input, button, select, textarea { font-family: inherit; }
+button, select, input, textarea { font-size: inherit; color: inherit; }
+
+/* ---------- buttons & form atoms ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 8px 14px;
+  border: 1px solid var(--rule-2); border-radius: 9px;
+  background: var(--card); color: var(--ink);
+  font-size: 13px; font-weight: 500; line-height: 1.2; cursor: pointer;
+}
+.btn:hover { border-color: var(--ink); }
+.btn[data-primary] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn[data-primary]:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.label, legend, .ctl label { display: block; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ctl { display: grid; gap: 8px; min-width: 0; }
+.ctl-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ctl output { font-size: 13px; color: var(--ink); font-weight: 500; letter-spacing: 0; text-transform: none; }
+input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0; min-height: 28px; }
+input[type="text"], input[type="search"], select {
+  width: 100%; min-height: 42px; padding: 8px 12px;
+  background: var(--card); border: 1px solid var(--rule-2); border-radius: 9px; color: var(--ink);
+}
+input[type="text"]:hover, input[type="search"]:hover, select:hover { border-color: var(--ink); }
+.check { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; font-size: 13px; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+
+/* segmented radio groups */
+.seg { border: 0; margin: 0; padding: 0; min-width: 0; }
+.seg legend { padding: 0; margin-bottom: 8px; }
+.seg-opts { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); border: 1px solid var(--rule-2); border-radius: 10px; overflow: hidden; background: var(--card); }
+.seg-opt { position: relative; display: block; min-width: 0; }
+.seg-opt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.seg-opt span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 44px; padding: 6px 2px; border-left: 1px solid var(--rule);
+  font-size: 13px; line-height: 1.15; text-align: center; pointer-events: none;
+}
+.seg-opt:first-child span { border-left: 0; }
+.seg-opt small { font-size: 10.5px; color: var(--muted); letter-spacing: .02em; }
+.seg-opt input:hover + span { background: var(--accent-soft); }
+.seg-opt input:checked + span { background: var(--ink); color: var(--paper); }
+.seg-opt input:checked + span small { color: inherit; opacity: .8; }
+.seg-opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+/* ---------- top bar ---------- */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; padding-block: 6px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+.brand span { font-weight: 300; color: var(--muted); font-size: 13px; }
+.bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); padding: 6px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rule-2); }
+.status[data-state="ok"]::before { background: #1f9d55; box-shadow: 0 0 0 3px rgba(31, 157, 85, .18); }
+.status[data-state="partial"]::before, .status[data-state="fail"]::before { background: var(--accent); }
+.theme-btn { min-height: 36px; font-size: 12px; padding: 6px 12px; }
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(36px, 7vw, 88px) clamp(40px, 6vw, 72px); }
+.hero-grid { display: grid; gap: clamp(28px, 5vw, 64px); align-items: center; }
+@media (min-width: 880px) { .hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.eyebrow b { color: var(--accent); font-weight: 600; }
+.title { margin: 0 0 22px; font-size: clamp(4.25rem, 30vw, 11rem); line-height: .9; letter-spacing: -.035em; }
+@media (min-width: 880px) { .title { font-size: clamp(5rem, 14.5vw, 11rem); } }
+.title span { display: block; }
+.title .t1 { font-weight: 700; }
+.title .t2 { font-weight: 200; font-style: italic; color: var(--accent); }
+.lede { font-size: clamp(15px, 1.7vw, 18px); line-height: 1.55; max-width: 58ch; color: var(--ink-2); margin-bottom: 26px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 28px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.facts div { padding: 12px; border-right: 1px solid var(--rule); }
+.facts div:nth-child(odd) { padding-left: 0; }
+.facts div:nth-child(even) { border-right: 0; }
+.facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+@media (min-width: 560px) {
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .facts div:nth-child(n) { padding-left: 12px; border-right: 1px solid var(--rule); border-top: 0; }
+  .facts div:first-child { padding-left: 0; }
+  .facts div:last-child { border-right: 0; }
+}
+.facts dt { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.facts dd { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.toc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 32px; font-size: 13.5px; }
+@media (min-width: 560px) { .toc { grid-template-columns: 1fr 1fr; } }
+.toc a { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+.toc .n { color: var(--accent); font-weight: 600; min-width: 2ch; }
+.toc .dots { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--rule-2); transform: translateY(-4px); }
+.toc .pg { color: var(--muted); font-size: 12px; }
+
+/* helix figure */
+.helix-fig { margin: 0; justify-self: center; display: grid; gap: 12px; }
+.helix {
+  position: relative;
+  font-size: clamp(14px, 1.55vw, 20px);
+  line-height: 1.25;
+  width: 21ch; height: calc(22 * 1.25em);
+  background-image:
+    linear-gradient(to bottom, var(--cell) 1px, transparent 1px),
+    linear-gradient(to right, var(--cell) 1px, transparent 1px);
+  background-size: 1ch 1.25em;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  user-select: none;
+  overflow: hidden;
+}
+.hx-row { position: relative; height: 1.25em; }
+.hx-row span { position: absolute; left: 0; top: 0; white-space: pre; }
+.hx-a { color: var(--accent); }
+.hx-b { color: var(--teal); }
+.hx-rung { color: var(--muted); font-weight: 200; z-index: 2; }
+.helix-cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); max-width: calc(21 * clamp(14px, 1.55vw, 20px) * .6 + 40px); }
+.helix-cap .btn { min-height: 34px; padding: 6px 12px; font-size: 12px; }
+
+/* ---------- sections ---------- */
+.sec { padding-block: clamp(48px, 8vw, 104px); }
+.sec-head { margin-bottom: clamp(24px, 4vw, 40px); }
+.sec-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.sec-meta b { color: var(--accent); font-weight: 600; }
+.sec-title { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 40px; padding-top: 18px; }
+@media (min-width: 880px) { .sec-title { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: end; } }
+.sec h2 { margin: 0; font-size: clamp(1.75rem, 4.2vw, 3rem); line-height: 1.05; font-weight: 600; letter-spacing: -.025em; }
+.sec h2 em { font-weight: 200; color: var(--accent); }
+.sec-note { margin: 0; color: var(--muted); max-width: 64ch; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); }
+.note { font-size: 12.5px; color: var(--muted); }
+
+/* ---------- 01 playground ---------- */
+.pg { display: grid; gap: 24px; }
+@media (min-width: 900px) { .pg { grid-template-columns: 290px minmax(0, 1fr); align-items: start; } .pg-controls { position: sticky; top: 76px; } }
+.pg-controls { display: grid; gap: 20px; padding: 20px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets .btn { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+.pg-stage { display: grid; gap: 12px; min-width: 0; }
+#pg-text {
+  display: block; width: 100%; min-height: 320px; resize: vertical;
+  padding: clamp(14px, 2.4vw, 32px);
+  background: var(--card); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow);
+  white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden;
+  font-size: 72px; line-height: 1.15;
+}
+#pg-text:hover { border-color: var(--rule-2); }
+.pg-out { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pg-out code { font-size: 13px; padding: 8px 12px; background: var(--paper-2); border-radius: 8px; overflow-wrap: anywhere; }
+
+/* ---------- 02 weights ---------- */
+.wt-tools { display: grid; gap: 16px; margin-bottom: 20px; }
+@media (min-width: 720px) { .wt-tools { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+.wt-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.wt-item { display: grid; gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 760px) { .wt-item { grid-template-columns: 170px minmax(0, 1fr); align-items: baseline; } }
+.wt-meta { display: flex; gap: 12px; align-items: baseline; font-size: 13px; color: var(--muted); }
+.wt-meta b { font-size: 26px; color: var(--ink); line-height: 1; }
+.wt-samples { min-width: 0; display: grid; gap: 2px; }
+.wt-sample { margin: 0; font-size: clamp(1.25rem, 2.6vw, 2.2rem); line-height: 1.2; overflow-wrap: anywhere; }
+.wt-sample.it { color: var(--ink-2); }
+.wt-list[data-italics="off"] .wt-sample.it { display: none; }
+.stack-wrap { display: grid; gap: 24px; margin-top: 40px; }
+@media (min-width: 820px) { .stack-wrap { grid-template-columns: auto minmax(0, 1fr); align-items: center; } }
+.stack-box { position: relative; justify-self: center; font-size: clamp(9rem, 30vw, 15rem); line-height: 1; width: calc(.6em + 48px); height: calc(1.22em + 24px); padding: 12px 24px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); overflow: hidden; }
+.stack-box::before, .stack-box::after { content: ""; position: absolute; left: 12px; right: 12px; top: calc(12px + .86em); border-top: 1px dashed var(--guide); }
+.stack-box::after { top: calc(12px + .31em); }
+.stack-box span { position: absolute; left: 24px; top: 12px; color: transparent; -webkit-text-stroke: 1.25px currentColor; white-space: pre; }
+.stack-legend { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: var(--muted); }
+.stack-legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; background: currentColor; }
+
+/* ---------- 03 helix details ---------- */
+.det-tools { margin-bottom: 20px; max-width: 560px; }
+.det-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.det { padding: 16px 18px 18px; display: grid; gap: 6px; align-content: start; }
+.det-glyph {
+  font-size: clamp(4.5rem, 9vw, 6.5rem); line-height: 1; padding-bottom: .2em; margin-bottom: 6px;
+  letter-spacing: 0; white-space: nowrap;
+  background-image:
+    linear-gradient(to bottom, transparent calc(.13em - 1px), var(--guide) calc(.13em - 1px), var(--guide) .13em, transparent .13em),
+    linear-gradient(to bottom, transparent calc(.31em - 1px), var(--guide) calc(.31em - 1px), var(--guide) .31em, transparent .31em),
+    linear-gradient(to bottom, transparent calc(.86em - 1px), var(--guide) calc(.86em - 1px), var(--guide) .86em, transparent .86em);
+  border-bottom: 1px solid var(--rule);
+}
+.det h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.det p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.det .cp { font-size: 11.5px; color: var(--muted); }
+
+/* ---------- 04 confusables ---------- */
+.cf-tools { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-bottom: 20px; }
+.cf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.cf { padding: 14px 16px 16px; min-width: 0; }
+.cf h3 { margin: 0 0 10px; font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .02em; line-height: 1.45; }
+.cf-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.cf-row + .cf-row { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--rule); }
+.cf-cell { display: grid; justify-items: center; gap: 2px; min-width: 52px; padding: 6px 6px 4px; border-radius: 8px; background: var(--paper-2); }
+.cf-g { font-size: 38px; line-height: 1.15; white-space: pre; }
+.cf-cp { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.cf-row.sys .cf-g { font-family: var(--sys-mono); }
+.cf-tag { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); width: 100%; }
+.cf-grid[data-compare="off"] .cf-row.sys, .cf-grid[data-compare="off"] .cf-tag { display: none; }
+
+/* ---------- 05 prose ---------- */
+.prose-grid { display: grid; gap: clamp(28px, 5vw, 64px); }
+@media (min-width: 900px) { .prose-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.prose { font-size: 16px; line-height: 1.7; max-width: 68ch; font-weight: var(--prose-w, 400); }
+.prose h3 { font-size: 22px; font-weight: 600; margin: 0 0 14px; line-height: 1.25; }
+.prose p:first-of-type::first-letter { font-weight: 700; color: var(--accent); }
+.prose em { font-style: italic; }
+.prose strong { font-weight: 700; }
+.prose-tools { margin-bottom: 22px; max-width: 420px; }
+.pull { margin: 0; padding: 24px 0 0; border-top: 2px solid var(--ink); }
+.pull blockquote { margin: 0 0 16px; font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.15; font-weight: 300; font-style: italic; letter-spacing: -.02em; }
+.pull figcaption { font-size: 12.5px; color: var(--muted); }
+.sizes { margin-top: 32px; display: grid; gap: 14px; }
+.sizes p { margin: 0; overflow-wrap: anywhere; }
+.sizes span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+
+/* ---------- 06 interface ---------- */
+.ui-fig { margin: 0; }
+.ui { overflow: hidden; font-size: 13px; }
+.ui-top { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--rule); background: var(--paper-2); font-size: 12px; }
+.ui-dots { display: inline-flex; gap: 6px; }
+.ui-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule-2); }
+.ui-title { flex: 1; min-width: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+kbd { display: inline-block; min-width: 1.6em; padding: 1px 5px; border: 1px solid var(--rule-2); border-bottom-width: 2px; border-radius: 5px; font-size: 11px; line-height: 1.5; text-align: center; background: var(--card); color: var(--ink); }
+.ui-tabs { display: flex; gap: 2px; padding: 0 10px; border-bottom: 1px solid var(--rule); overflow: hidden; flex-wrap: wrap; }
+.ui-tab { padding: 10px 12px 9px; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 500; }
+.ui-tab.on { color: var(--ink); border-bottom-color: var(--accent); }
+.ui-count { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600; }
+.ui-body { display: grid; }
+@media (min-width: 900px) { .ui-body { grid-template-columns: minmax(0, 1fr) 300px; } .ui-side { border-left: 1px solid var(--rule); border-top: 0 !important; } }
+.ui-main { padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.ui-side { padding: 16px; border-top: 1px solid var(--rule); display: grid; gap: 14px; align-content: start; background: color-mix(in srgb, var(--paper-2) 45%, transparent); }
+.ui-lab { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 6px; display: block; }
+.ui-input { padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--paper); overflow-wrap: anywhere; }
+.ui-input .s { color: var(--teal); }
+.ui-input .num { color: var(--accent); }
+.caret { display: inline-block; width: 1px; height: 1.1em; margin-left: 1px; vertical-align: text-bottom; background: var(--ink); }
+.ui-actions, .ui-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--rule-2); border-radius: 8px; font-weight: 500; background: var(--card); }
+.ui-btn.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ui-btn.pri kbd { background: transparent; color: inherit; border-color: currentColor; }
+.ui-btn.ghost { border-style: dashed; }
+.badge { display: inline-flex; gap: 6px; padding: 3px 9px; border-radius: 99px; font-size: 11.5px; border: 1px solid var(--rule); background: var(--paper); }
+.badge.ok { color: #13703d; border-color: rgba(19, 112, 61, .35); }
+.badge.warn { color: var(--accent); border-color: var(--guide); }
+:root[data-theme="dark"] .badge.ok { color: #6fdc9b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge.ok { color: #6fdc9b; } }
+.ui-table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
+.ui-table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
+.ui-table th, .ui-table td { padding: 7px 10px; text-align: left; }
+.ui-table th { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--paper-2); }
+.ui-table td.r, .ui-table th.r { text-align: right; }
+.ui-table tbody tr + tr td { border-top: 1px solid var(--rule); }
+.ui-table tbody tr.sel td { background: var(--accent-soft); }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.meter { flex: 1; height: 6px; border-radius: 3px; background: var(--rule); position: relative; max-width: 110px; }
+.meter i { position: absolute; inset: 0 18% 0 0; border-radius: 3px; background: var(--accent); }
+.tgl { width: 34px; height: 20px; border-radius: 99px; background: var(--rule-2); position: relative; flex: none; }
+.tgl::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); }
+.tgl.on { background: var(--teal); }
+.tgl.on::after { left: 17px; }
+.stepper { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 7px; overflow: hidden; }
+.stepper span { padding: 2px 9px; }
+.stepper span + span { border-left: 1px solid var(--rule-2); }
+.menu { list-style: none; margin: 0; padding: 6px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
+.menu li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; }
+.menu li.hi { background: var(--accent-soft); }
+.menu li.danger { color: var(--accent); }
+.menu .sc { color: var(--muted); letter-spacing: .08em; }
+.toast { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: var(--paper); font-size: 12.5px; }
+.ui-status { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 7px 14px; border-top: 1px solid var(--rule); background: var(--paper-2); font-size: 11.5px; color: var(--muted); }
+.ui-status .ok { color: var(--teal); }
+.ui-fig figcaption { margin-top: 12px; }
+
+/* ---------- 07 numbers ---------- */
+.big-fig { font-size: clamp(2.6rem, 10.5vw, 9rem); line-height: 1; font-weight: 300; letter-spacing: -.01em; margin: 0 0 6px; white-space: nowrap; }
+.big-fig .z { color: var(--accent); }
+.num-grid { display: grid; gap: 16px; margin-top: 28px; }
+@media (min-width: 900px) { .num-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.num-card { padding: 18px; min-width: 0; }
+.num-card h3 { margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ledger-wrap { overflow-x: auto; }
+.ledger { border-collapse: collapse; width: 100%; font-size: clamp(12px, 1.5vw, 15px); white-space: nowrap; }
+.ledger th, .ledger td { padding: 6px 10px 6px 0; text-align: right; }
+.ledger th:first-child, .ledger td:first-child { text-align: left; }
+.ledger th { font-weight: 500; color: var(--muted); font-size: .85em; border-bottom: 1px solid var(--ink); }
+.ledger tfoot td { border-top: 1px solid var(--ink); font-weight: 600; }
+.num-side { display: grid; gap: 16px; }
+.glyph-line { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.45; margin: 0; overflow-wrap: anywhere; letter-spacing: .04em; }
+.glyph-line.items { display: flex; flex-wrap: wrap; gap: 0 1.1em; }
+.glyph-line.items span { white-space: nowrap; }
+.tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.tech li { padding: 4px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); font-size: 13.5px; }
+
+/* ---------- 08 punctuation ---------- */
+.punct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.pc { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; min-height: 92px; padding: 6px 2px 6px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.pc-g { font-size: clamp(28px, 4vw, 40px); line-height: 1.32; white-space: pre; }
+.pc-cp { font-size: 10px; color: var(--muted); letter-spacing: .02em; }
+.punct-lines { margin-top: 28px; display: grid; gap: 12px; font-size: clamp(16px, 2.2vw, 24px); line-height: 1.5; }
+.punct-lines p { margin: 0; overflow-wrap: anywhere; }
+.punct-lines .w2 { font-weight: 200; }
+.punct-lines .w7 { font-weight: 700; }
+
+/* ---------- 09 code ---------- */
+.code-tools { display: grid; gap: 16px; margin-bottom: 18px; }
+@media (min-width: 900px) { .code-tools { grid-template-columns: minmax(0, 1fr) 280px auto; align-items: end; } }
+.code-tools .checks { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.code-win { background: var(--code-bg); color: var(--code-ink); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid #000; }
+.code-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #2a2e35; font-size: 12px; color: #a9afb7; }
+.code-bar .file { color: var(--code-ink); }
+.code-bar .lang { margin-left: auto; }
+pre.code { margin: 0; padding: 16px 0; overflow-x: auto; font-size: 15px; line-height: 1.6; counter-reset: ln; tab-size: 4; }
+pre.code:focus-visible { outline-offset: -3px; }
+pre.code code { display: block; min-width: max-content; }
+pre.code.wrap code { min-width: 0; }
+.ln { display: block; padding: 0 20px 0 0; white-space: pre; }
+pre.code.wrap .ln { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 4.5ch; text-indent: -4.5ch; }
+.ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 3ch; margin-right: 1.5ch; text-align: right; color: var(--code-line); text-indent: 0; user-select: none; -webkit-user-select: none; }
+pre.code.nonum .ln::before { content: none; }
+pre.code.nonum.wrap .ln { padding-left: 2ch; text-indent: 0; }
+pre.code.nonum .ln { padding-left: 20px; }
+.t-com { color: #959ca5; }
+pre.code.itc .t-com { font-style: italic; }
+.t-str { color: #a6d98f; }
+.t-num { color: #f3c76f; }
+.t-kw { color: #ff8f61; }
+.t-mac { color: #c9a8ff; }
+.t-typ { color: #73d6c9; }
+.t-pun { color: #b9b4aa; }
+
+/* ---------- 10 character set ---------- */
+.cs { display: grid; gap: 20px; }
+@media (min-width: 960px) { .cs { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } .cs-inspect { position: sticky; top: 76px; order: 2; } }
+.cs-tools { display: grid; gap: 14px; margin-bottom: 16px; }
+@media (min-width: 680px) { .cs-tools { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 140px auto; align-items: end; } }
+.find { display: flex; gap: 8px; }
+.find input { flex: 1; min-width: 0; }
+.cs-msg { min-height: 1.6em; font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); font-size: 22px; }
+.cs-grid button {
+  appearance: none; border: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  background: transparent; color: var(--ink); padding: 0; height: 52px; min-width: 0; cursor: pointer; line-height: 1;
+  font-weight: inherit; font-style: inherit; font-size: inherit;
+}
+.cs-grid button:hover { background: var(--accent-soft); }
+.cs-grid button[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.cs-grid button:focus-visible { outline-offset: -3px; border-radius: 0; position: relative; z-index: 1; }
+.cs-inspect { padding: 18px; display: grid; gap: 12px; }
+.gi-glyph { display: grid; place-items: center; height: 200px; font-size: 140px; line-height: 1; border-radius: 10px; background: var(--paper-2); overflow: hidden; white-space: pre; }
+.gi-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 13px; }
+.gi-dl dt { color: var(--muted); }
+.gi-dl dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 959px) { .cs-inspect { grid-template-columns: 130px minmax(0, 1fr); align-items: center; } .gi-glyph { height: 130px; font-size: 92px; grid-row: span 2; } }
+
+/* ---------- 11 specs ---------- */
+.spec-grid { display: grid; gap: 24px; }
+@media (min-width: 960px) { .spec-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.spec { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.spec th, .spec td { text-align: left; vertical-align: top; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.spec th { font-weight: 500; color: var(--muted); width: 38%; padding-right: 16px; }
+.spec td { overflow-wrap: anywhere; }
+.metrics { padding: 16px; }
+.metrics svg { display: block; width: 100%; height: auto; }
+.metrics text { font-family: var(--mono); fill: var(--ink); }
+.metrics .lbl { fill: var(--muted); font-size: 21px; }
+.metrics .gl { font-size: 200px; }
+.metrics line { stroke: var(--guide); stroke-width: 2; }
+.metrics line.base { stroke: var(--ink); }
+.metrics rect.adv { fill: var(--accent-soft); }
+
+/* ---------- 12 generation details ---------- */
+.gen { padding: 18px 20px; }
+.gen-dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; font-size: 13px; }
+@media (min-width: 760px) { .gen-dl { grid-template-columns: 210px minmax(0, 1fr); } }
+.gen-dl dt { color: var(--muted); padding: 8px 0 0; }
+.gen-dl dd { margin: 0; padding: 2px 0 8px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+@media (min-width: 760px) { .gen-dl dt { padding: 8px 0; border-bottom: 1px solid var(--rule); } .gen-dl dd { padding: 8px 0; } }
+.na { color: var(--accent); font-weight: 500; }
+
+/* ---------- footer ---------- */
+.foot { border-top: 2px solid var(--ink); padding-block: 32px 48px; font-size: 13px; color: var(--ink-2); }
+.foot-grid { display: grid; gap: 20px; }
+@media (min-width: 860px) { .foot-grid { grid-template-columns: 1.4fr 1fr; } }
+.foot p { margin: 0 0 8px; max-width: 72ch; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (max-width: 520px) {
+  body { font-size: 14.5px; }
+  .brand span, .st-l { display: none; }
+  .bar .wrap { gap: 8px; }
+  .bar-right { gap: 8px; }
+  .brand { font-size: 14px; }
+  .status { font-size: 11px; padding: 6px 9px; }
+  .ui-tab { padding: 9px 8px 8px; }
+  .ui-table { font-size: 11.5px; }
+  .ui-table th, .ui-table td { padding: 7px 6px; }
+  .ledger { font-size: 11px; }
+  .ledger th, .ledger td { padding-right: 6px; }
+}
+@media (max-width: 899px) { .pg-stage { order: -1; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Helix Mono specimen, back to top">Helix Mono <span>/ type specimen</span></a>
+    <div class="bar-right">
+      <p class="status" id="font-status" role="status" data-state="loading" style="margin:0">Loading font…</p>
+      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="Colour theme: follow system. Activate to change.">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top" aria-labelledby="title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow"><b>Specimen</b><span>Monospace</span><span>v1.0</span><span>SIL OFL 1.1</span></p>
+      <h1 class="title" id="title"><span class="t1">Helix</span> <span class="t2">Mono</span></h1>
+      <p class="lede">A monospace typeface for code, data and interfaces, by <a href="https://helix-db.com">HelixDB</a>. It is JetBrains Mono NL 2.304 with HelixDB’s own glyph edits: rounded notches, a square-ended r, a mirrored g hook, a symmetric M and a lighter &amp; and @.</p>
+      <dl class="facts">
+        <div><dt>6</dt><dd>weights 200–700</dd></div>
+        <div><dt>12</dt><dd>styles with italics</dd></div>
+        <div><dt>1,363</dt><dd>mapped characters</dd></div>
+        <div><dt>0.6em</dt><dd>every advance</dd></div>
+      </dl>
+      <nav aria-label="Specimen sections">
+        <ol class="toc">
+          <li><a href="#playground"><span class="n">01</span>Playground<span class="dots"></span></a></li>
+          <li><a href="#weights"><span class="n">02</span>Weights<span class="dots"></span></a></li>
+          <li><a href="#details"><span class="n">03</span>Helix details<span class="dots"></span></a></li>
+          <li><a href="#confusables"><span class="n">04</span>Ambiguous glyphs<span class="dots"></span></a></li>
+          <li><a href="#prose"><span class="n">05</span>Prose<span class="dots"></span></a></li>
+          <li><a href="#interface"><span class="n">06</span>Interface<span class="dots"></span></a></li>
+          <li><a href="#numbers"><span class="n">07</span>Numbers<span class="dots"></span></a></li>
+          <li><a href="#punctuation"><span class="n">08</span>Punctuation<span class="dots"></span></a></li>
+          <li><a href="#code"><span class="n">09</span>Code<span class="dots"></span></a></li>
+          <li><a href="#charset"><span class="n">10</span>Character set<span class="dots"></span></a></li>
+          <li><a href="#specs"><span class="n">11</span>Specifications<span class="dots"></span></a></li>
+          <li><a href="#generation"><span class="n">12</span>Generation details<span class="dots"></span></a></li>
+        </ol>
+      </nav>
+    </div>
+    <figure class="helix-fig">
+      <div class="helix" id="helix" role="img" aria-label="A rotating double helix drawn with the letters A, T, G and C in Helix Mono. Glyphs at the back are ExtraLight and grow to Bold as they swing to the front."></div>
+      <figcaption class="helix-cap">
+        <span>Depth is weight: 200 behind, 700 in front.</span>
+        <button type="button" class="btn" id="helix-btn">Pause animation</button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== 01 PLAYGROUND ============================== -->
+<section class="sec" id="playground" aria-labelledby="h-playground">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§01</b> Editable specimen</span><span>Helix Mono</span></div>
+      <div class="sec-title">
+        <h2 id="h-playground">Playground</h2>
+        <p class="sec-note">Type anything into the panel. Each weight and italic option loads a real file from the family. The font has no ligatures or alternates, so what you type is exactly what you get.</p>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="pg-controls card" role="group" aria-label="Specimen controls">
+        <div class="ctl">
+          <div class="ctl-row"><label for="pg-size">Size</label><output id="pg-size-out" for="pg-size">72 px</output></div>
+          <input type="range" id="pg-size" min="12" max="200" step="1" value="72">
+        </div>
+        <fieldset class="seg">
+          <legend>Weight</legend>
+          <div class="seg-opts" style="--n:3">
+            <label class="seg-opt"><input type="radio" name="pg-w" value="200"><span>200<small>ExtraLight</small></span></label>
+            <label class="seg-opt"><input type="radio" name="pg-w" value="300"><span>300<small>Light</small></span></label>
+            <label class="seg-opt"><input type="radio" name="pg-w" value="400" checked><span>400<small>Regular</small></span></label>
+            <label class="seg-opt"><input type="radio" name="pg-w" value="500"><span>500<small>Medium</small></span></label>
+            <label class="seg-opt"><input type="radio" name="pg-w" value="600"><span>600<small>SemiBold</small></span></label>
+            <label class="seg-opt"><input type="radio" name="pg-w" value="700"><span>700<small>Bold</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Style</legend>
+          <div class="seg-opts" style="--n:2">
+            <label class="seg-opt"><input type="radio" name="pg-s" value="normal" checked><span>Upright</span></label>
+            <label class="seg-opt"><input type="radio" name="pg-s" value="italic"><span><i>Italic</i></span></label>
+          </div>
+        </fieldset>
+        <div class="ctl">
+          <div class="ctl-row"><label for="pg-lh">Line height</label><output id="pg-lh-out" for="pg-lh">1.15</output></div>
+          <input type="range" id="pg-lh" min="0.9" max="2" step="0.05" value="1.15">
+        </div>
+        <div class="ctl">
+          <div class="ctl-row"><label for="pg-ls">Letter spacing</label><output id="pg-ls-out" for="pg-ls">0.00 em</output></div>
+          <input type="range" id="pg-ls" min="-0.05" max="0.3" step="0.01" value="0">
+        </div>
+        <div class="ctl">
+          <span class="label" id="presets-label">Sample text</span>
+          <div class="presets" role="group" aria-labelledby="presets-label">
+            <button type="button" class="btn" data-preset="pangram">Pangram</button>
+            <button type="button" class="btn" data-preset="code">Code</button>
+            <button type="button" class="btn" data-preset="figures">Figures</button>
+            <button type="button" class="btn" data-preset="confusables">Confusables</button>
+            <button type="button" class="btn" data-preset="scripts">Greek &amp; Cyrillic</button>
+            <button type="button" class="btn" data-preset="box">Box drawing</button>
+          </div>
+        </div>
+        <button type="button" class="btn" id="pg-reset">Reset all</button>
+      </div>
+      <div class="pg-stage">
+        <label for="pg-text" class="vh">Editable specimen text</label>
+        <textarea id="pg-text" spellcheck="false" autocapitalize="off" autocomplete="off">Every glyph, 600 units.
+Square r · mirrored g · 0O 1lI</textarea>
+        <div class="pg-out">
+          <code id="pg-css">font: 400 72px/1.15 "Helix Mono";</code>
+          <button type="button" class="btn" id="pg-copy">Copy CSS</button>
+        </div>
+        <p class="vh" id="pg-live" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 WEIGHTS ============================== -->
+<section class="sec" id="weights" aria-labelledby="h-weights">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§02</b> Weight comparison</span><span>200 · 300 · 400 · 500 · 600 · 700</span></div>
+      <div class="sec-title">
+        <h2 id="h-weights">Six weights, <em>one width</em></h2>
+        <p class="sec-note">Every weight keeps the same 600-unit cell, so switching weight never reflows a line. Each italic is its upright slanted 9°, which carries every Helix edit across.</p>
+      </div>
+    </div>
+    <div class="wt-tools">
+      <div class="ctl">
+        <label for="wt-text">Comparison text</label>
+        <input type="text" id="wt-text" value="Square r, round notch &amp; quiet @ — 0O 1lI" spellcheck="false">
+      </div>
+      <label class="check"><input type="checkbox" id="wt-italic" checked> Show italics</label>
+    </div>
+    <ol class="wt-list" id="wt-list" data-italics="on"></ol>
+
+    <div class="stack-wrap">
+      <div>
+        <div class="stack-box" id="stack-box" role="img" aria-label="The letter g drawn in all six weights, outlined and stacked on one origin"></div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:18px;font-weight:600">Stacked on one origin</h3>
+        <p class="sec-note" style="margin-bottom:16px">All six uprights, outlined and drawn on top of each other. The advance and baseline stay put; only the strokes thicken. Try another character.</p>
+        <div class="ctl" style="max-width:220px">
+          <label for="stack-in">Character</label>
+          <input type="text" id="stack-in" value="g" maxlength="2" spellcheck="false" autocomplete="off">
+        </div>
+        <ul class="stack-legend" id="stack-legend"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 HELIX DETAILS ============================== -->
+<section class="sec" id="details" aria-labelledby="h-details">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§03</b> Signature glyphs</span><span>Edits over JetBrains Mono NL</span></div>
+      <div class="sec-title">
+        <h2 id="h-details">What makes it <em>Helix</em></h2>
+        <p class="sec-note">The edits HelixDB documents in its repository, shown large. Guide lines mark cap height (730), x-height (550) and baseline. Heavier weights round their notches more, so step through them.</p>
+      </div>
+    </div>
+    <fieldset class="seg det-tools">
+      <legend>Weight for these glyphs</legend>
+      <div class="seg-opts" id="det-w"></div>
+    </fieldset>
+    <div class="det-grid" id="det-grid">
+      <article class="det card"><div class="det-glyph" aria-hidden="true">r</div><h3>Square-ended r</h3><p>The arm stops flat, with no lip, and eases slightly downward toward its end.</p><span class="cp">U+0072</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">mn</div><h3>Rounded notches</h3><p>The point of every V notch where stem meets shoulder or bowl is rounded off by a small circle: a b d g h m n p q r, M and W.</p><span class="cp">U+006D U+006E</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">g</div><h3>Mirrored g hook</h3><p>The bottom-left hook is the bottom-right corner mirrored, stem thickness included, and stays clear of the bowl.</p><span class="cp">U+0067</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">MW</div><h3>Symmetric M</h3><p>M is exactly symmetric, and the inner edges of its uprights run straight up its grooves. Its notches sit level, like W’s.</p><span class="cp">U+004D U+0057</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">Q</div><h3>Q tail clears</h3><p>The tail stays clear of the left side of the counter instead of cutting into it.</p><span class="cp">U+0051</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">&amp;@</div><h3>Lighter &amp; and @</h3><p>Drawn lighter than the stems, so these dense symbols don’t look darker than the letters around them.</p><span class="cp">U+0026 U+0040</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">0O</div><h3>Dotted zero</h3><p>The 0 carries the shared dot size, capped against its counter so the Bold dot never fills it. Set next to O for contrast.</p><span class="cp">U+0030 U+004F</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">un</div><h3>u is a turned n</h3><p>The u is built as an n rotated half a turn, so the pair shares one rhythm.</p><span class="cp">U+0075 U+006E</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">tf</div><h3>Trimmed crossbars</h3><p>t and f get new cuts; the t bar’s right end is pulled in, a little less in Bold so it still reaches.</p><span class="cp">U+0074 U+0066</span></article>
+      <article class="det card"><div class="det-glyph" aria-hidden="true">y47</div><h3>And more</h3><p>The y tail stops below its crotch. k, K, 4, 7, 6 and ! are redrawn too. See the repository’s build notes for the full list.</p><span class="cp">U+0079 U+0034 U+0037</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 04 CONFUSABLES ============================== -->
+<section class="sec" id="confusables" aria-labelledby="h-confusables">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§04</b> Legibility check</span><span>Look-alike characters</span></div>
+      <div class="sec-title">
+        <h2 id="h-confusables">Ambiguous <em>glyphs</em></h2>
+        <p class="sec-note">Characters that are easy to mix up in code, logs and passwords, set side by side with their code points. The last card is a reminder that letters copied across scripts look the same on purpose, in any typeface.</p>
+      </div>
+    </div>
+    <div class="cf-tools">
+      <label class="check"><input type="checkbox" id="cf-compare"> Compare with your system’s monospace</label>
+      <span class="note">The second row uses whatever monospace your device provides.</span>
+    </div>
+    <div class="cf-grid" id="cf-grid" data-compare="off"></div>
+  </div>
+</section>
+
+<!-- ============================== 05 PROSE ============================== -->
+<section class="sec" id="prose" aria-labelledby="h-prose">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§05</b> Running text</span><span>16 px / 1.7</span></div>
+      <div class="sec-title">
+        <h2 id="h-prose">Prose in a <em>grid</em></h2>
+        <p class="sec-note">A monospace face is rarely set as long text, but docs, READMEs and terminals do it every day. Change the body weight to see how the texture shifts.</p>
+      </div>
+    </div>
+    <fieldset class="seg prose-tools">
+      <legend>Body weight</legend>
+      <div class="seg-opts" style="--n:3">
+        <label class="seg-opt"><input type="radio" name="prose-w" value="300"><span>300<small>Light</small></span></label>
+        <label class="seg-opt"><input type="radio" name="prose-w" value="400" checked><span>400<small>Regular</small></span></label>
+        <label class="seg-opt"><input type="radio" name="prose-w" value="500"><span>500<small>Medium</small></span></label>
+      </div>
+    </fieldset>
+    <div class="prose-grid">
+      <article class="prose" id="prose-body">
+        <h3>The same room for every character</h3>
+        <p>A monospaced typeface makes one promise and keeps it: <em>every</em> character gets the same room. In a novel that looks stubborn, since an i is handed as much space as an m. In a terminal, a diff or a column of prices it is the whole point. Things line up because they have no choice.</p>
+        <p>Helix Mono keeps the promise at <strong>600 units per glyph</strong> and spends its personality inside the cell. Where a stem meets a shoulder, the sharp V of the notch is rounded off. The r stops square instead of curling into a lip. The g’s lower hook is its own corner mirrored, so the letter reads as one deliberate shape.</p>
+        <p>At reading sizes those details stop announcing themselves and simply calm the texture. The italic is the upright <em>slanted nine degrees</em>, so emphasis changes the angle of a word without changing its skeleton, which helps when a comment and its code should still look like family. Bold is built from JetBrains Mono’s ExtraBold, so it stays <strong>clearly heavier</strong> than SemiBold.</p>
+      </article>
+      <div>
+        <figure class="pull">
+          <blockquote><p style="margin:0">Things line up because they have no choice.</p></blockquote>
+          <figcaption>Light Italic 300, set large</figcaption>
+        </figure>
+        <div class="sizes" aria-label="Size ladder">
+          <p style="font-size:12px"><span>12 px</span>Quick brown foxes jump over lazy dogs at 0.6 em.</p>
+          <p style="font-size:14px"><span>14 px</span>Quick brown foxes jump over lazy dogs at 0.6 em.</p>
+          <p style="font-size:18px"><span>18 px</span>Quick brown foxes jump over lazy dogs.</p>
+          <p style="font-size:24px"><span>24 px</span>Quick brown foxes jump.</p>
+          <p style="font-size:36px;line-height:1.1"><span>36 px</span>Quick brown fox.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 06 INTERFACE ============================== -->
+<section class="sec" id="interface" aria-labelledby="h-interface">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§06</b> Interface labels</span><span>11–14 px</span></div>
+      <div class="sec-title">
+        <h2 id="h-interface">Small sizes, <em>busy screens</em></h2>
+        <p class="sec-note">Tabs, buttons, badges, a results table, settings and shortcut hints, all set in Helix Mono at UI sizes. Shortcut symbols such as ⌘ ⌥ ⇧ ⏎ ⌫ come from the font itself.</p>
+      </div>
+    </div>
+    <figure class="ui-fig">
+      <div class="ui card">
+        <div class="ui-top">
+          <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ui-title">graph-console — demo.db</span>
+          <span><kbd>⌘</kbd> <kbd>K</kbd></span>
+        </div>
+        <div class="ui-tabs">
+          <span class="ui-tab">Overview</span>
+          <span class="ui-tab on">Queries</span>
+          <span class="ui-tab">Schema</span>
+          <span class="ui-tab">Logs<span class="ui-count">12</span></span>
+        </div>
+        <div class="ui-body">
+          <div class="ui-main">
+            <div>
+              <span class="ui-lab">Query</span>
+              <div class="ui-input">traverse(<span class="s">"user:0042"</span>).out(<span class="s">"follows"</span>).limit(<span class="num">25</span>)<span class="caret"></span></div>
+            </div>
+            <div class="ui-actions">
+              <span class="ui-btn pri">Run <kbd>⌥⏎</kbd></span>
+              <span class="ui-btn">Explain</span>
+              <span class="ui-btn ghost">Export CSV ↓</span>
+            </div>
+            <div class="ui-badges">
+              <span class="badge ok">● Connected</span>
+              <span class="badge warn">⚠ 2 warnings</span>
+              <span class="badge">25 rows · 4.2 ms</span>
+            </div>
+            <div class="ui-table-wrap" tabindex="0" role="region" aria-label="Results table, scrollable">
+              <table class="ui-table">
+                <thead><tr><th>id</th><th>label</th><th class="r">degree</th><th class="r">score</th><th class="r">ms</th></tr></thead>
+                <tbody>
+                  <tr><td>0x002A</td><td>user:0042</td><td class="r">128</td><td class="r">0.9731</td><td class="r">0.84</td></tr>
+                  <tr class="sel"><td>0x0101</td><td>doc:intro</td><td class="r">64</td><td class="r">0.9120</td><td class="r">1.07</td></tr>
+                  <tr><td>0x0F00</td><td>repo:core</td><td class="r">1024</td><td class="r">0.8876</td><td class="r">12.31</td></tr>
+                  <tr><td>0x1B39</td><td>tag:vector</td><td class="r">7</td><td class="r">0.8410</td><td class="r">0.42</td></tr>
+                  <tr><td>0xBEEF</td><td>user:0815</td><td class="r">512</td><td class="r">0.8002</td><td class="r">3.90</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ui-side">
+            <span class="ui-lab" style="margin:0">Settings</span>
+            <div class="set-row"><span>Similarity</span><span class="meter" aria-hidden="true"><i></i></span><span>0.82</span></div>
+            <div class="set-row"><span>Inbound edges</span><span class="tgl on" aria-hidden="true"></span></div>
+            <div class="set-row"><span>Cache results</span><span class="tgl" aria-hidden="true"></span></div>
+            <div class="set-row"><span>Max hops</span><span class="stepper"><span>−</span><span>3</span><span>+</span></span></div>
+            <ul class="menu">
+              <li><span>New query</span><span class="sc">⌘N</span></li>
+              <li class="hi"><span>Duplicate</span><span class="sc">⇧⌘D</span></li>
+              <li><span>Next tab</span><span class="sc">⌃⇥</span></li>
+              <li><span>Close tab</span><span class="sc">⌘W</span></li>
+              <li class="danger"><span>Delete</span><span class="sc">⌫</span></li>
+            </ul>
+            <div class="toast"><span>✓</span><span>Snapshot saved.<br>Press <b>Esc</b> ⎋ to dismiss.</span></div>
+          </div>
+        </div>
+        <div class="ui-status">
+          <span>&#xE0A0; main</span><span class="ok">✓ 0 errors</span><span>UTF-8</span><span>LF</span><span>Ln 12, Col 34</span><span>⏻ local</span>
+        </div>
+      </div>
+      <figcaption class="note">Static mock-up for type only: nothing in it is clickable, and the data is made up. The branch symbol in the status bar is one of the font’s Private Use glyphs (U+E0A0).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== 07 NUMBERS ============================== -->
+<section class="sec" id="numbers" aria-labelledby="h-numbers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§07</b> Figures</span><span>Light 300</span></div>
+      <div class="sec-title">
+        <h2 id="h-numbers">Numbers that <em>stack</em></h2>
+        <p class="sec-note">Every glyph, digits and separators included, sits on the same 600-unit advance, so columns align without any tabular-figures feature. The font has none, and doesn’t need one.</p>
+      </div>
+    </div>
+    <p class="big-fig" aria-label="Digits zero to nine"><span class="z">0</span>123456789</p>
+    <p class="note">The zero is dotted (highlighted), so it never reads as O.</p>
+    <div class="num-grid">
+      <div class="num-card card">
+        <h3>Right-aligned ledger</h3>
+        <div class="ledger-wrap" tabindex="0" role="region" aria-label="Ledger table, scrollable">
+          <table class="ledger">
+            <thead><tr><th scope="col">region</th><th scope="col">nodes</th><th scope="col">edges</th><th scope="col">p50 ms</th><th scope="col">p99 ms</th></tr></thead>
+            <tbody>
+              <tr><td>eu-west</td><td>1,204,551</td><td>18,330,902</td><td>0.84</td><td>12.07</td></tr>
+              <tr><td>us-east</td><td>987,310</td><td>11,004,118</td><td>1.02</td><td>9.61</td></tr>
+              <tr><td>ap-south</td><td>66,048</td><td>402,733</td><td>0.37</td><td>3.15</td></tr>
+            </tbody>
+            <tfoot><tr><td>total</td><td>2,257,909</td><td>29,737,753</td><td>—</td><td>—</td></tr></tfoot>
+          </table>
+        </div>
+        <h3 style="margin-top:22px">Technical strings</h3>
+        <ul class="tech">
+          <li>0x7FFF_FFFF</li><li>0b1010_0110</li><li>1.0e-9</li><li>3.14159265</li><li>−40 °C = −40 °F</li><li>#AC3809</li><li>192.168.0.1:8080</li><li>2026-11-28T09:40:37+01:00</li><li>v1.0.0</li><li>±0.5 mm</li><li>404</li><li>1/3 ≈ 0.333…</li>
+        </ul>
+      </div>
+      <div class="num-side">
+        <div class="num-card card"><h3>Fractions &amp; scripts</h3><p class="glyph-line items"><span>½ ¼ ¾</span><span>x² + y² = r²</span><span>H₂O</span><span>2¹⁰ = 1024</span></p></div>
+        <div class="num-card card"><h3>Currency</h3><p class="glyph-line">$ € £ ¥ ¢ ₽ ₿ ₫ ₮ ₴</p><p class="note" style="margin:8px 0 0">€1.299,00 · $1,299.00 · £42 · ¥9,800</p></div>
+        <div class="num-card card"><h3>Math</h3><p class="glyph-line">± × ÷ − ≠ ≈ ≤ ≥ ∞ √ ∑ ∏ ∫ ∂ ∆ ∇ ∈ ∉ ∩ ∪ ⊂ ⊃ ∧ ∨ ¬ ∀ ∃ ∅ ∘ ≡</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 08 PUNCTUATION ============================== -->
+<section class="sec" id="punctuation" aria-labelledby="h-punctuation">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§08</b> Punctuation &amp; symbols</span><span>Regular 400</span></div>
+      <div class="sec-title">
+        <h2 id="h-punctuation">Every mark <em>gets a cell</em></h2>
+        <p class="sec-note">Quotes, dashes, brackets and the symbols code leans on, each centred in its own 600-unit box. The code point sits under each one.</p>
+      </div>
+    </div>
+    <div class="punct-grid" id="punct-grid"></div>
+    <div class="punct-lines">
+      <p>“Double,” ‘single,’ «guillemets», „low-high“ and ‹single›.</p>
+      <p>An en dash for 9–17, an em dash—like this—and an ellipsis…</p>
+      <p class="w2">(parens) [brackets] {braces} &lt;angles&gt; ⟨chevrons⟩ · ExtraLight</p>
+      <p class="w7">~/src/core/*.rs · C:\Users\demo · ops@example.com · 50% · #tag · Bold</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 09 CODE ============================== -->
+<section class="sec" id="code" aria-labelledby="h-code">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§09</b> Code</span><span>Rust · no ligatures</span></div>
+      <div class="sec-title">
+        <h2 id="h-code">Made for <em>code</em></h2>
+        <p class="sec-note">Helix Mono is built from the NL (“no ligatures”) cut and has no substitution table, so -&gt; &gt;= &amp;&amp; and :: always show the characters you typed. Comments can use the italic.</p>
+      </div>
+    </div>
+    <div class="code-tools">
+      <div class="ctl">
+        <div class="ctl-row"><label for="code-size">Code size</label><output id="code-size-out" for="code-size">15 px</output></div>
+        <input type="range" id="code-size" min="11" max="24" step="1" value="15">
+      </div>
+      <fieldset class="seg">
+        <legend>Code weight</legend>
+        <div class="seg-opts" style="--n:3">
+          <label class="seg-opt"><input type="radio" name="code-w" value="300"><span>300<small>Light</small></span></label>
+          <label class="seg-opt"><input type="radio" name="code-w" value="400" checked><span>400<small>Regular</small></span></label>
+          <label class="seg-opt"><input type="radio" name="code-w" value="500"><span>500<small>Medium</small></span></label>
+        </div>
+      </fieldset>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="code-itc" checked> Italic comments</label>
+        <label class="check"><input type="checkbox" id="code-num" checked> Line numbers</label>
+        <label class="check"><input type="checkbox" id="code-wrap"> Wrap lines</label>
+      </div>
+    </div>
+    <div class="code-win">
+      <div class="code-bar"><span class="file">reachable.rs</span><span>UTF-8</span><span class="lang">Rust</span></div>
+<pre class="code itc" id="code-pre" tabindex="0" aria-label="Rust code example, scrollable"><code id="code-el">// Breadth-first walk over a small adjacency list.
+// Every glyph is 600 units wide, so columns line up on their own.
+use std::collections::{HashMap, HashSet, VecDeque};
+
+/// Node ids reachable from `start` in at most `max_hops` steps.
+pub fn reachable(
+    graph: &amp;HashMap&lt;u32, Vec&lt;u32&gt;&gt;,
+    start: u32,
+    max_hops: usize,
+) -&gt; Vec&lt;(u32, usize)&gt; {
+    let mut seen = HashSet::from([start]);
+    let mut queue = VecDeque::from([(start, 0)]);
+    let mut out = Vec::new();
+
+    while let Some((node, hops)) = queue.pop_front() {
+        out.push((node, hops));
+        if hops &gt;= max_hops {
+            continue;
+        }
+        for &amp;next in graph.get(&amp;node).into_iter().flatten() {
+            if seen.insert(next) {
+                queue.push_back((next, hops + 1));
+            }
+        }
+    }
+    out // [(0, 0), (1, 1), (2, 1), (4, 2)]
+}
+
+fn main() {
+    let g = HashMap::from([(0, vec![1, 2]), (1, vec![4]), (2, vec![]), (4, vec![0])]);
+    let hits = reachable(&amp;g, 0, 2);
+    assert!(hits.len() == 4 &amp;&amp; hits.iter().all(|&amp;(_, h)| h &lt;= 2));
+    println!("{} nodes within 2 hops: {hits:?}", hits.len());
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 10 CHARACTER SET ============================== -->
+<section class="sec" id="charset" aria-labelledby="h-charset">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§10</b> Character set</span><span id="cs-count">1,356 drawable characters</span></div>
+      <div class="sec-title">
+        <h2 id="h-charset">Every <em>character</em></h2>
+        <p class="sec-note">Read straight from the font’s character map: Latin, Greek, Cyrillic, box drawing, arrows, math and more. Use the arrow keys to move through the grid; the inspector follows. Seven mapped characters (spaces, a carriage return, soft hyphen, zero-width space and BOM) draw nothing and are left out.</p>
+      </div>
+    </div>
+    <div class="cs-tools">
+      <form class="ctl" id="cs-find" role="search">
+        <label for="cs-q">Find a character or code point</label>
+        <div class="find"><input type="search" id="cs-q" placeholder="ж or U+0436" spellcheck="false" autocomplete="off"><button class="btn" type="submit">Find</button></div>
+      </form>
+      <div class="ctl">
+        <label for="cs-block">Unicode block</label>
+        <select id="cs-block"></select>
+      </div>
+      <div class="ctl">
+        <label for="cs-w">Weight</label>
+        <select id="cs-w">
+          <option value="200">200 ExtraLight</option><option value="300">300 Light</option><option value="400" selected>400 Regular</option><option value="500">500 Medium</option><option value="600">600 SemiBold</option><option value="700">700 Bold</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="cs-it"> Italic</label>
+    </div>
+    <p class="cs-msg" id="cs-msg" aria-live="polite"></p>
+    <div class="cs">
+      <div class="cs-inspect card" aria-label="Glyph inspector">
+        <div class="gi-glyph" id="gi-glyph" aria-hidden="true">A</div>
+        <dl class="gi-dl">
+          <dt>Code point</dt><dd id="gi-cp">U+0041</dd>
+          <dt>Decimal</dt><dd id="gi-dec">65</dd>
+          <dt>HTML</dt><dd id="gi-html">&amp;#x41;</dd>
+          <dt>CSS / JS</dt><dd id="gi-esc">\41 · \u0041</dd>
+          <dt>Block</dt><dd id="gi-block">Basic Latin</dd>
+        </dl>
+      </div>
+      <div class="cs-grid" id="cs-grid" role="group" aria-label="Characters in the selected block"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 11 SPECS ============================== -->
+<section class="sec" id="specs" aria-labelledby="h-specs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§11</b> Specifications</span><span>Read from the font files</span></div>
+      <div class="sec-title">
+        <h2 id="h-specs">The <em>datasheet</em></h2>
+        <p class="sec-note">Values come from the WOFF2 files’ name, OS/2, hhea and post tables. Where a feature is absent, it says so.</p>
+      </div>
+    </div>
+    <div class="spec-grid">
+      <table class="spec">
+        <caption class="vh">Helix Mono font specifications</caption>
+        <tbody>
+          <tr><th scope="row">Family</th><td>Helix Mono</td></tr>
+          <tr><th scope="row">Version</th><td>1.0, based on JetBrains Mono 2.304 (NL)</td></tr>
+          <tr><th scope="row">Styles</th><td>12 static files: ExtraLight 200, Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700, each with an italic. Not a variable font.</td></tr>
+          <tr><th scope="row">Italic</th><td>Upright slanted 9° (post.italicAngle −9)</td></tr>
+          <tr><th scope="row">Units per em</th><td>1000</td></tr>
+          <tr><th scope="row">Advance width</th><td>600 for every spacing glyph (1ch = 0.6em)</td></tr>
+          <tr><th scope="row">Cap / x-height</th><td>730 / 550</td></tr>
+          <tr><th scope="row">Ascent / descent</th><td>1020 / −300, line gap 0 (typo and hhea agree)</td></tr>
+          <tr><th scope="row">Coverage</th><td>1,363 mapped characters, 1,590 glyphs per style</td></tr>
+          <tr><th scope="row">OpenType layout</th><td>None. No GSUB or GPOS tables: no ligatures, stylistic sets, alternates or kerning.</td></tr>
+          <tr><th scope="row">Files on this page</th><td>12 × WOFF2, 624,120 bytes in total, loaded from <code>assets/helix-mono-claude-opus/</code></td></tr>
+          <tr><th scope="row">Base design</th><td>Philipp Nurullin, Konstantin Bulenkov (JetBrains); Helix edits by HelixDB</td></tr>
+          <tr><th scope="row">Licence</th><td>SIL Open Font License 1.1</td></tr>
+        </tbody>
+      </table>
+      <figure class="metrics card" style="margin:0">
+        <svg viewBox="0 0 600 400" role="img" aria-labelledby="metrics-title">
+          <title id="metrics-title">Vertical metrics of Helix Mono: ascent 1020, cap height 730, x-height 550, baseline 0, descent minus 300, drawn against the letters H, x and g.</title>
+          <rect class="adv" x="24" y="56" width="120" height="264"/>
+          <line x1="0" x2="600" y1="56" y2="56"/>
+          <line x1="0" x2="600" y1="114" y2="114"/>
+          <line x1="0" x2="600" y1="150" y2="150"/>
+          <line class="base" x1="0" x2="600" y1="260" y2="260"/>
+          <line x1="0" x2="600" y1="320" y2="320"/>
+          <text class="gl" x="24" y="260">Hxg</text>
+          <text class="lbl" x="592" y="50" text-anchor="end">ascent 1020</text>
+          <text class="lbl" x="592" y="108" text-anchor="end">cap 730</text>
+          <text class="lbl" x="592" y="144" text-anchor="end">x-height 550</text>
+          <text class="lbl" x="592" y="254" text-anchor="end">baseline 0</text>
+          <text class="lbl" x="592" y="314" text-anchor="end">descent −300</text>
+          <text class="lbl" x="24" y="356">├─ 600 ─┤ one cell, shaded</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 12 GENERATION DETAILS ============================== -->
+<section class="sec" id="generation" aria-labelledby="h-generation">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-meta"><span><b>§12</b> Generation details</span><span>Run claude-opus</span></div>
+      <div class="sec-title">
+        <h2 id="h-generation">How this page <em>was made</em></h2>
+        <p class="sec-note">Only values taken from session metadata or a real clock. Anything the session did not expose is marked Not available.</p>
+      </div>
+    </div>
+    <!--
+      COORDINATOR: token counts were not exposed inside the session.
+      Replace the text of each element with a data-usage attribute using the final usage report
+      (input_tokens, output_tokens, cache_read_input_tokens + cache_creation_input_tokens, reasoning tokens if reported).
+      Keep cached tokens separate from input tokens; do not add them together.
+    -->
+    <div class="gen card">
+      <dl class="gen-dl">
+        <dt>Framework</dt><dd>Claude Code (Claude desktop app, Code tab)</dd>
+        <dt>Model</dt><dd>claude-opus-5-5 (Claude Opus 5.5), from session metadata. No model switch.</dd>
+        <dt>Reasoning setting</dt><dd>effort: xhigh, from session metadata</dd>
+        <dt>Subagents</dt><dd>None used</dd>
+        <dt>Wall-clock time</dt><dd id="gen-time">21 min 15 s: 2026-11-28 09:40:37 → 10:01:52 CET (UTC+01:00), system clock. Covers reading the repo instructions, fetching and inspecting the font, building the page and browser checks (desktop, tablet, mobile, file://). Excludes filling in this section, committing and the final report.</dd>
+        <dt>Input tokens</dt><dd><span class="na" data-usage="input_tokens">Not available</span> (placeholder; fill from final usage report)</dd>
+        <dt>Output tokens</dt><dd><span class="na" data-usage="output_tokens">Not available</span> (placeholder; fill from final usage report)</dd>
+        <dt>Cached tokens</dt><dd><span class="na" data-usage="cached_tokens">Not available</span> (placeholder; reported separately, not part of input)</dd>
+        <dt>Reasoning tokens</dt><dd><span class="na" data-usage="reasoning_tokens">Not available</span> (not exposed by this session)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong>Helix Mono</strong> by <a href="https://github.com/HelixDB/helix-mono">HelixDB</a>. Helix Mono modifications © 2026 HelixDB. Based on JetBrains Mono, © 2020 The JetBrains Mono Project Authors. JetBrains Mono is a trademark of JetBrains s.r.o.</p>
+      <p>The fonts are redistributed unmodified under the <a href="assets/helix-mono-claude-opus/OFL.txt">SIL Open Font License 1.1</a> (copy included). Source: github.com/HelixDB/helix-mono, commit 3b8e6d6.</p>
+    </div>
+    <div>
+      <p>An independent specimen page, not affiliated with HelixDB or JetBrains. Single HTML file, no build step, no external requests except the links above.</p>
+      <p><a href="#top">Back to top ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+<noscript><p class="wrap note">The interactive controls need JavaScript. Everything else is still set in Helix Mono.</p></noscript>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const root = document.documentElement;
+  const WEIGHTS = [[200, 'ExtraLight'], [300, 'Light'], [400, 'Regular'], [500, 'Medium'], [600, 'SemiBold'], [700, 'Bold']];
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+  };
+  const hex = (cp) => cp.toString(16).toUpperCase().padStart(4, '0');
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* fall through */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.append(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ---------------- theme ---------------- */
+  const themeBtn = $('#theme-btn');
+  const THEMES = ['auto', 'light', 'dark'];
+  const THEME_NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+  let theme = THEMES.includes(store.get('hm-claude-opus-theme')) ? store.get('hm-claude-opus-theme') : 'auto';
+  function applyTheme() {
+    if (theme === 'auto') delete root.dataset.theme; else root.dataset.theme = theme;
+    themeBtn.textContent = 'Theme: ' + THEME_NAMES[theme];
+    themeBtn.setAttribute('aria-label', 'Colour theme: ' + (theme === 'auto' ? 'follow system' : theme) + '. Activate to change.');
+  }
+  themeBtn.addEventListener('click', () => {
+    theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+    store.set('hm-claude-opus-theme', theme);
+    applyTheme();
+  });
+  applyTheme();
+
+  /* ---------------- font status ---------------- */
+  (async function fontStatus() {
+    const el = $('#font-status');
+    if (!document.fonts || !document.fonts.load) { el.textContent = 'Font status unavailable'; return; }
+    const jobs = [];
+    for (const [w] of WEIGHTS) for (const s of ['normal', 'italic']) {
+      jobs.push(document.fonts.load(`${s} ${w} 32px "Helix Mono"`, 'Hx0').then(
+        (faces) => faces.some((f) => f.status === 'loaded'), () => false));
+    }
+    const ok = (await Promise.all(jobs)).filter(Boolean).length;
+    el.dataset.state = ok === 12 ? 'ok' : ok ? 'partial' : 'fail';
+    el.innerHTML = ok ? `<span><span class="st-l">Helix Mono · </span>${ok}/12 styles<span class="st-l"> loaded</span></span>`
+      : 'Font did not load; fallback shown';
+    window.dispatchEvent(new Event('resize'));
+  })();
+
+  /* ---------------- hero helix ---------------- */
+  (function helix() {
+    const box = $('#helix');
+    const btn = $('#helix-btn');
+    const SEQ = 'ATGCGTACCATGGTCAAGCTAG';
+    const PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' };
+    const CX = 10, R = 8.4, STEP = 0.36, SPEED = 0.8;
+    const rows = [];
+    const frag = document.createDocumentFragment();
+    for (const base of SEQ) {
+      const row = document.createElement('div'); row.className = 'hx-row';
+      const rung = document.createElement('span'); rung.className = 'hx-rung';
+      const a = document.createElement('span'); a.className = 'hx-a'; a.textContent = base;
+      const b = document.createElement('span'); b.className = 'hx-b'; b.textContent = PAIR[base];
+      row.append(rung, a, b); frag.append(row);
+      rows.push({ rung, a, b, n: -1 });
+    }
+    box.append(frag);
+    function place(node, x, z) {
+      const k = (z + 1) / 2;
+      node.style.transform = `translateX(${x.toFixed(3)}ch)`;
+      node.style.fontWeight = WEIGHTS[Math.round(k * 5)][0];
+      node.style.opacity = (0.3 + 0.7 * k).toFixed(2);
+      node.style.zIndex = z > 0 ? 3 : 1;
+    }
+    function draw(t) {
+      rows.forEach((r, i) => {
+        const ph = t + i * STEP, s = Math.sin(ph), c = Math.cos(ph);
+        const xa = CX + R * s, xb = CX - R * s;
+        place(r.a, xa, c); place(r.b, xb, -c);
+        const lo = Math.min(xa, xb) + 1, w = Math.abs(xa - xb) - 1, n = Math.max(0, Math.floor(w));
+        if (n !== r.n) { r.rung.textContent = n ? '─'.repeat(n) : ''; r.n = n; }
+        if (n) { r.rung.style.transform = `translateX(${(lo + (w - n) / 2).toFixed(3)}ch)`; r.rung.style.opacity = (0.3 + 0.35 * Math.abs(s)).toFixed(2); }
+      });
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !reduce.matches, visible = true, t = 0.9, last = 0, raf = 0;
+    function frame(now) {
+      raf = 0;
+      if (!playing || !visible) return;
+      if (last) t += Math.min(0.05, (now - last) / 1000) * SPEED;
+      last = now; draw(t);
+      raf = requestAnimationFrame(frame);
+    }
+    function sync() {
+      btn.textContent = playing ? 'Pause animation' : 'Play animation';
+      last = 0;
+      if (playing && visible && !raf) raf = requestAnimationFrame(frame);
+    }
+    btn.addEventListener('click', () => { playing = !playing; sync(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; sync(); }).observe(box);
+    }
+    draw(t); sync();
+  })();
+
+  /* ---------------- 01 playground ---------------- */
+  (function playground() {
+    const ta = $('#pg-text'), size = $('#pg-size'), lh = $('#pg-lh'), ls = $('#pg-ls');
+    const css = $('#pg-css'), live = $('#pg-live');
+    const DEFAULT_TEXT = ta.value;
+    const DEFAULT_SIZE = window.matchMedia('(max-width: 600px)').matches ? 44 : 72;
+    size.value = DEFAULT_SIZE;
+    const PRESETS = {
+      pangram: 'Sphinx of black quartz, judge my vow.\nThe five boxing wizards jump quickly.',
+      code: 'const ok = rows.filter((r) => r.score >= 0.8 && r.id !== 0);\n// -> => != :: stay as typed',
+      figures: '0123456789\n3.14159 × 2⁸ = 804.25 ±0.01\n½ ¼ ¾ €42 £7 ¥900 $1,024',
+      confusables: 'Il1| O0o 5S 2Z 8B\n6G 9gq rn m cl d',
+      scripts: 'Ελληνικά: γρήγορη αλεπού\nКириллица: съешь же ещё этих мягких булок',
+      box: '┌──────┬──────┐\n│ node │ hops │\n├──────┼──────┤\n│ a    │    3 │\n└──────┴──────┘'
+    };
+    function grow() { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
+    function update() {
+      const w = $('input[name="pg-w"]:checked').value;
+      const st = $('input[name="pg-s"]:checked').value;
+      const px = +size.value, l = (+lh.value).toFixed(2), sp = (+ls.value).toFixed(2);
+      Object.assign(ta.style, { fontSize: px + 'px', fontWeight: w, fontStyle: st, lineHeight: l, letterSpacing: sp + 'em' });
+      $('#pg-size-out').textContent = px + ' px';
+      $('#pg-lh-out').textContent = l;
+      $('#pg-ls-out').textContent = sp + ' em';
+      size.setAttribute('aria-valuetext', px + ' pixels');
+      ls.setAttribute('aria-valuetext', sp + ' em');
+      css.textContent = `font: ${st === 'italic' ? 'italic ' : ''}${w} ${px}px/${l} "Helix Mono";` + (+sp ? ` letter-spacing: ${sp}em;` : '');
+      grow();
+    }
+    $$('.pg-controls input').forEach((el) => el.addEventListener('input', update));
+    ta.addEventListener('input', grow);
+    $$('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+      ta.value = PRESETS[b.dataset.preset]; update();
+      live.textContent = b.textContent + ' sample loaded';
+    }));
+    $('#pg-reset').addEventListener('click', () => {
+      ta.value = DEFAULT_TEXT; size.value = DEFAULT_SIZE; lh.value = 1.15; ls.value = 0;
+      $('input[name="pg-w"][value="400"]').checked = true;
+      $('input[name="pg-s"][value="normal"]').checked = true;
+      update(); live.textContent = 'Specimen reset';
+    });
+    $('#pg-copy').addEventListener('click', async (e) => {
+      const ok = await copyText(css.textContent);
+      e.currentTarget.textContent = ok ? 'Copied' : 'Copy failed';
+      live.textContent = ok ? 'CSS copied to clipboard' : 'Could not copy';
+      setTimeout(() => { e.currentTarget.textContent = 'Copy CSS'; }, 1600);
+    });
+    window.addEventListener('resize', grow);
+    update();
+  })();
+
+  /* ---------------- 02 weights ---------------- */
+  (function weights() {
+    const list = $('#wt-list'), input = $('#wt-text');
+    list.innerHTML = WEIGHTS.map(([w, n]) => `
+      <li class="wt-item">
+        <div class="wt-meta"><b style="font-weight:${w}">${w}</b><span>${n}</span></div>
+        <div class="wt-samples">
+          <p class="wt-sample" style="font-weight:${w}"></p>
+          <p class="wt-sample it" style="font-weight:${w};font-style:italic"></p>
+        </div>
+      </li>`).join('');
+    const fill = () => { const v = input.value || ' '; $$('.wt-sample', list).forEach((p) => { p.textContent = v; }); };
+    input.addEventListener('input', fill); fill();
+    $('#wt-italic').addEventListener('change', (e) => { list.dataset.italics = e.target.checked ? 'on' : 'off'; });
+
+    const box = $('#stack-box'), sin = $('#stack-in'), legend = $('#stack-legend');
+    const shade = (i) => `color-mix(in srgb, var(--accent) ${Math.round(25 + i * 15)}%, var(--teal))`;
+    box.innerHTML = WEIGHTS.map(([w], i) => `<span style="font-weight:${w};color:${shade(i)}"></span>`).join('');
+    $$('span', box).forEach((s, i) => { s.style.webkitTextStrokeColor = shade(i); s.style.color = 'transparent'; });
+    legend.innerHTML = WEIGHTS.map(([w, n], i) => `<li><i style="color:${shade(i)}"></i>${w} ${n}</li>`).join('');
+    const draw = () => {
+      const ch = [...(sin.value || 'g')][0];
+      $$('span', box).forEach((s) => { s.textContent = ch; });
+      box.setAttribute('aria-label', `The character ${ch} drawn in all six weights, outlined and stacked on one origin`);
+    };
+    sin.addEventListener('input', draw); draw();
+  })();
+
+  /* ---------------- shared: build a weight radio group ---------------- */
+  function weightRadios(container, name, initial, onChange, short) {
+    container.style.setProperty('--n', String(short ? 6 : 3));
+    container.innerHTML = WEIGHTS.map(([w, n]) => `<label class="seg-opt"><input type="radio" name="${name}" value="${w}"${w === initial ? ' checked' : ''}><span>${w}<small>${n}</small></span></label>`).join('');
+    container.addEventListener('change', (e) => onChange(e.target.value));
+    onChange(String(initial));
+  }
+
+  /* ---------------- 03 details ---------------- */
+  (function details() {
+    const grid = $('#det-grid');
+    const wide = window.matchMedia('(min-width: 640px)');
+    const opts = $('#det-w');
+    weightRadios(opts, 'det-w', 400, (w) => { grid.style.fontWeight = w; }, wide.matches);
+    const relayout = () => opts.style.setProperty('--n', wide.matches ? '6' : '3');
+    wide.addEventListener ? wide.addEventListener('change', relayout) : wide.addListener(relayout);
+  })();
+
+  /* ---------------- 04 confusables ---------------- */
+  (function confusables() {
+    const groups = [
+      ['I l 1 | !', 'capital I · small L · one · bar · exclamation'],
+      ['O 0 o Ø', 'capital O · zero · small o · O with stroke'],
+      ['S 5 s $', 'capital S · five · small s · dollar'],
+      ['Z 2 z', 'capital Z · two · small z'],
+      ['B 8 ß', 'capital B · eight · sharp s'],
+      ['G 6 b', 'capital G · six · small b'],
+      ['g 9 q', 'small g · nine · small q'],
+      ['rn m cl d vv w', 'r+n vs m · c+l vs d · v+v vs w'],
+      ["' ` ‘ ’ ´", 'apostrophe · grave · single quotes · acute'],
+      ['" “ ” ″', 'straight quote · curly quotes · double prime'],
+      ['- ‐ – — −', 'hyphen-minus · hyphen · en dash · em dash · minus'],
+      ['. , : ; ·', 'full stop · comma · colon · semicolon · middle dot'],
+      ['x × х', 'small x · multiplication sign · Cyrillic ha'],
+      ['o о ο A А Α', 'Latin · Cyrillic · Greek look-alikes, identical by design']
+    ];
+    const cell = (tok) => `<span class="cf-cell"><span class="cf-g">${esc(tok)}</span><span class="cf-cp">${[...tok].map((c) => 'U+' + hex(c.codePointAt(0))).join(' ')}</span></span>`;
+    const grid = $('#cf-grid');
+    grid.innerHTML = groups.map(([chars, names]) => {
+      const toks = chars.split(' ');
+      return `<article class="cf card"><h3>${esc(names)}</h3>
+        <div class="cf-row"><span class="cf-tag">Helix Mono</span>${toks.map(cell).join('')}</div>
+        <div class="cf-row sys" aria-hidden="true"><span class="cf-tag">System monospace</span>${toks.map(cell).join('')}</div></article>`;
+    }).join('');
+    $('#cf-compare').addEventListener('change', (e) => { grid.dataset.compare = e.target.checked ? 'on' : 'off'; });
+  })();
+
+  /* ---------------- 05 prose ---------------- */
+  $$('input[name="prose-w"]').forEach((r) => r.addEventListener('change', () => {
+    $('#prose-body').style.setProperty('--prose-w', r.value);
+  }));
+
+  /* ---------------- 08 punctuation ---------------- */
+  (function punctuation() {
+    const marks = '. , : ; … ! ? ¡ ¿ \' " ‘ ’ “ ” ‚ „ ‹ › « » - ‐ – — _ ( ) [ ] { } ⟨ ⟩ / \\ | ¦ @ # & * § ¶ † ‡ • · ′ ″ ~ ^ ` % ‰ ‼ ‽'.split(' ');
+    $('#punct-grid').innerHTML = marks.map((m) => `<div class="pc"><span class="pc-g">${esc(m)}</span><span class="pc-cp">${hex(m.codePointAt(0))}</span></div>`).join('');
+  })();
+
+  /* ---------------- 09 code ---------------- */
+  (function code() {
+    const el = $('#code-el'), pre = $('#code-pre');
+    const RX = /(\/\/[^\n]*)|("(?:\\.|[^"\\])*")|(\b\d[\d_]*(?:\.\d+)?\b)|(\b(?:use|pub|fn|let|mut|while|if|else|for|in|continue|return|match|struct|impl|as)\b)|(\b[a-z_][a-z0-9_]*!)|(\b(?:[A-Z][A-Za-z0-9_]*|u8|u16|u32|u64|usize|i32|i64|bool|str|f64)\b)|([{}()[\];,.:&|<>=!+\-*/?#]+)/g;
+    const CLS = ['', 't-com', 't-str', 't-num', 't-kw', 't-mac', 't-typ', 't-pun'];
+    function hl(line) {
+      let out = '', i = 0, m;
+      RX.lastIndex = 0;
+      while ((m = RX.exec(line))) {
+        out += esc(line.slice(i, m.index));
+        const g = m.findIndex((v, k) => k > 0 && v !== undefined);
+        out += `<span class="${CLS[g]}">${esc(m[0])}</span>`;
+        i = m.index + m[0].length;
+      }
+      return out + esc(line.slice(i));
+    }
+    el.innerHTML = el.textContent.split('\n').map((l) => `<span class="ln">${hl(l) || ' '}</span>`).join('');
+    const size = $('#code-size');
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      size.value = 13; $('#code-wrap').checked = true; pre.classList.add('wrap');
+    }
+    const upd = () => {
+      pre.style.fontSize = size.value + 'px';
+      $('#code-size-out').textContent = size.value + ' px';
+      size.setAttribute('aria-valuetext', size.value + ' pixels');
+    };
+    size.addEventListener('input', upd); upd();
+    $$('input[name="code-w"]').forEach((r) => r.addEventListener('change', () => { pre.style.fontWeight = r.value; }));
+    $('#code-itc').addEventListener('change', (e) => pre.classList.toggle('itc', e.target.checked));
+    $('#code-num').addEventListener('change', (e) => pre.classList.toggle('nonum', !e.target.checked));
+    $('#code-wrap').addEventListener('change', (e) => pre.classList.toggle('wrap', e.target.checked));
+  })();
+
+  /* ---------------- 10 character set ---------------- */
+  (function charset() {
+    // Code points read from the font's cmap (identical in all 12 styles), grouped by Unicode block.
+    const BLOCKS = [["Basic Latin","21-7e"],["Latin-1 Supplement","a1-ac,ae-ff"],["Latin Extended-A","100-131,134-17f"],["Latin Extended-B","18f-190,192,19b,1a0-1a1,1af-1b0,1cd-1ce,1d0,1d2,1d4,1d6,1d8,1da,1dc,1e6-1e7,1ea-1eb,1f4-1f5,1fc-1ff,218-21b,232-233,237"],["IPA Extensions","259"],["Spacing Modifier Letters","2b9-2ba,2bc,2c6-2c7,2c9,2d8-2dd,2f3,2f7"],["Combining Diacritical Marks","300-304,306-30c,30f,312,31b,323,325-328,336-338"],["Greek and Coptic","374-375,37e,384-38a,38c,38e-3a1,3a3-3cf,3d5-3d7"],["Cyrillic","401-40c,40e-44f,451-45c,45e-45f,490-493,49a-49b,4a2-4a3,4ae-4b1,4b6-4b7,4ba-4bb,4d8-4d9,4dc-4df,4e4-4e9,4f4-4f5"],["Gujarati","aea"],["Latin Extended Additional","1e80-1e85,1e9e,1ea0-1ef9"],["General Punctuation","2010,2013-2014,2016,2018-2022,2024,2026,2030,2032-2034,2039-203a,203c-203f,2044-2046"],["Superscripts and Subscripts","2070,2074-207a,207c,2080-2089"],["Currency Symbols","20ab-20ac,20ae,20b4,20bd,20bf"],["Letterlike Symbols","2102,210d,2113,2115-2116,2119-211a,211d,2122,2124,212e,2140"],["Number Forms","218a-218b"],["Arrows","2190-2199,219d-219e,21a0,21a2-21a3,21a5-21a7,21a9-21aa,21ad,21be,21c9,21d0-21d4,21db,21de-21df,21e5,21e7-21e8,21ea"],["Mathematical Operators","2200-220c,220e-2213,2215,2218-221a,221e,2223-2225,2227-222b,2234-2239,223c,223e,2243,2245,2247-2249,224b,224d,2254,2257,225f-2265,226a-2273,227a-227c,2282-2289,228e-2299,229b-22a5,22b4,22b8,22bb-22bd,22c2-22c4,22c6,22c8-22ca,22ce,22d0,22e2,22ee-22f1"],["Miscellaneous Technical","2302-2305,2308-230b,2318,231c-231f,2324-2326,2328,232b,2336-237a,2389-238b,2395,239b-23ad,23ce,23fb-23fe"],["Control Pictures","2400-2421,2423-2424"],["Box Drawing","2500-257f"],["Block Elements","2580-259f"],["Geometric Shapes","25a0-25a1,25aa-25ab,25b2-25cc,25ce-25cf,25d4-25d5,25e6-25eb,25ef,25f6"],["Miscellaneous Symbols","266d,266f,2687,26a0-26a1"],["Dingbats","2713,2715,2717,2736,276e-2771,2794,279c-279e"],["Misc. Mathematical Symbols-A","27c5-27c6,27dc,27e6-27eb"],["Supplemental Arrows-A","27f5-27f7"],["Supplemental Arrows-B","2916,294a"],["Misc. Mathematical Symbols-B","2987-2988"],["Supplemental Math Operators","2a00,2a05-2a06"],["Misc. Symbols and Arrows","2b58"],["Private Use Area","e0a0-e0a2,e0b0-e0b3"],["Small Form Variants","fe62"],["Halfwidth and Fullwidth Forms","ff5b,ff5d"],["Specials","fffd"],["Bamum Supplement","16910"],["Mathematical Alphanumerics","1d538-1d539,1d53b-1d53e,1d540-1d544,1d546,1d54a-1d550,1d552-1d56b"]];
+    const blocks = BLOCKS.map(([name, spec]) => {
+      const cps = [];
+      for (const part of spec.split(',')) {
+        const [a, b] = part.split('-').map((h) => parseInt(h, 16));
+        for (let c = a; c <= (b === undefined ? a : b); c++) cps.push(c);
+      }
+      return { name, cps };
+    });
+    const where = new Map();
+    blocks.forEach((b, i) => b.cps.forEach((c) => where.set(c, i)));
+    const total = where.size;
+    $('#cs-count').textContent = total.toLocaleString('en-US') + ' drawable characters';
+
+    const sel = $('#cs-block'), grid = $('#cs-grid'), msg = $('#cs-msg');
+    sel.innerHTML = blocks.map((b, i) => `<option value="${i}">${esc(b.name)} (${b.cps.length})</option>`).join('') +
+      `<option value="all">All blocks (${total.toLocaleString('en-US')})</option>`;
+    const isMark = (cp) => cp >= 0x300 && cp <= 0x36f;
+    const show = (cp) => isMark(cp) ? '\u25CC' + String.fromCodePoint(cp) : String.fromCodePoint(cp);
+    let current = 0x41;
+
+    function inspect(cp) {
+      current = cp;
+      const h = hex(cp);
+      $('#gi-glyph').textContent = show(cp);
+      $('#gi-cp').textContent = 'U+' + h;
+      $('#gi-dec').textContent = String(cp);
+      $('#gi-html').textContent = '&#x' + h + ';';
+      $('#gi-esc').textContent = '\\' + h + ' · ' + (cp > 0xffff ? '\\u{' + h + '}' : '\\u' + h);
+      $('#gi-block').textContent = blocks[where.get(cp)].name + (isMark(cp) ? ' (shown on ◌)' : '');
+      $$('button[aria-current]', grid).forEach((b) => b.removeAttribute('aria-current'));
+      const btn = grid.querySelector(`button[data-cp="${cp}"]`);
+      if (btn) btn.setAttribute('aria-current', 'true');
+    }
+    function render(which, focusCp) {
+      const cps = which === 'all' ? blocks.flatMap((b) => b.cps) : blocks[which].cps;
+      const target = cps.includes(focusCp) ? focusCp : cps[0];
+      grid.innerHTML = cps.map((cp) => `<button type="button" data-cp="${cp}" tabindex="${cp === target ? 0 : -1}" aria-label="${esc(show(cp))}, U+${hex(cp)}">${esc(show(cp))}</button>`).join('');
+      grid.setAttribute('aria-label', 'Characters: ' + (which === 'all' ? 'all blocks' : blocks[which].name));
+      inspect(target);
+    }
+    function columns(cells) {
+      const top = cells[0].offsetTop; let n = 0;
+      while (n < cells.length && cells[n].offsetTop === top) n++;
+      return Math.max(1, n);
+    }
+    function move(btn) {
+      $$('button[tabindex="0"]', grid).forEach((b) => { b.tabIndex = -1; });
+      btn.tabIndex = 0; btn.focus(); inspect(+btn.dataset.cp);
+    }
+    grid.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) move(b); });
+    grid.addEventListener('keydown', (e) => {
+      const cells = $$('button', grid), i = cells.indexOf(document.activeElement);
+      if (i < 0) return;
+      const cols = columns(cells);
+      const map = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: cells.length - 1, PageDown: i + cols * 5, PageUp: i - cols * 5 };
+      if (!(e.key in map)) return;
+      e.preventDefault();
+      move(cells[Math.max(0, Math.min(cells.length - 1, map[e.key]))]);
+    });
+    sel.addEventListener('change', () => { render(sel.value === 'all' ? 'all' : +sel.value, current); msg.textContent = ''; });
+    $('#cs-w').addEventListener('change', (e) => { grid.style.fontWeight = e.target.value; $('#gi-glyph').style.fontWeight = e.target.value; });
+    $('#cs-it').addEventListener('change', (e) => { const v = e.target.checked ? 'italic' : 'normal'; grid.style.fontStyle = v; $('#gi-glyph').style.fontStyle = v; });
+    $('#cs-find').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = $('#cs-q').value.trim();
+      if (!q) { msg.textContent = 'Type a character, or a code point such as U+0436.'; return; }
+      let cp;
+      const m = q.match(/^(?:u\+|0x|\\u)?([0-9a-f]{4,6})$/i);
+      if (m && [...q].length > 1) cp = parseInt(m[1], 16);
+      else cp = q.codePointAt(0);
+      const label = `${String.fromCodePoint(cp)} (U+${hex(cp)})`;
+      if (!where.has(cp)) { msg.textContent = `${label} is not in Helix Mono.`; return; }
+      const bi = where.get(cp);
+      if (sel.value !== 'all') sel.value = String(bi);
+      render(sel.value === 'all' ? 'all' : bi, cp);
+      const btn = grid.querySelector(`button[data-cp="${cp}"]`);
+      if (btn) move(btn);
+      msg.textContent = `${label} found in ${blocks[bi].name}.`;
+    });
+    render(0, 0x41);
+  })();
+})();
+</script>
+</body>
+</html>
