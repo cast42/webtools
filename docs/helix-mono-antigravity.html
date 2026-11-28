@@ -1,0 +1,2678 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helix Mono — Typeface Specimen</title>
+  <meta name="description" content="Interactive single-page type specimen for Helix Mono: six weights with true 9-degree italics, glyph craft inspection, disambiguation lab, prose, UI labels, and code examples.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313161b'/%3E%3Cpath d='M9 8h3.5v6.5h7V8H23v16h-3.5v-6.5h-7V24H9V8z' fill='%23f5f4ef'/%3E%3C/svg%3E">
+  <style>
+    /* =====================================================================
+       Authentic Helix Mono Font Faces (SIL Open Font License 1.1)
+       Source: https://github.com/HelixDB/helix-mono
+       Six weights (200-700), each with a matching -9 deg italic cut.
+       ===================================================================== */
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-ExtraLight.woff2") format("woff2");
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-ExtraLightItalic.woff2") format("woff2");
+      font-weight: 200;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-Light.woff2") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-LightItalic.woff2") format("woff2");
+      font-weight: 300;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-Italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-MediumItalic.woff2") format("woff2");
+      font-weight: 500;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-SemiBoldItalic.woff2") format("woff2");
+      font-weight: 600;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Helix Mono";
+      src: url("assets/helix-mono-antigravity/HelixMono-BoldItalic.woff2") format("woff2");
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    /* =====================================================================
+       Design Tokens — Studio Paper (Light) & Obsidian Terminal (Dark)
+       ===================================================================== */
+    :root {
+      --font-mono: "Helix Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --surface-subtle: #eeede7;
+      --surface-inset: #f9f8f4;
+      --border: #dad8cf;
+      --border-strong: #bebbb0;
+
+      --ink: #13161b;
+      --ink-muted: #4b525e;
+      --ink-faint: #636b78;
+
+      --accent: #1849c6;
+      --accent-soft: #e8efff;
+      --accent-ink: #ffffff;
+
+      --guide: #b43e24;
+      --guide-soft: rgba(180, 62, 36, 0.14);
+      --ok: #136f47;
+      --ok-soft: #e6f5ee;
+      --warn: #8a5200;
+      --warn-soft: #fef3dc;
+
+      /* Code syntax tokens (WCAG AA on surface-inset) */
+      --syn-kw: #1849c6;
+      --syn-fn: #7c2d12;
+      --syn-str: #136f47;
+      --syn-num: #9a3412;
+      --syn-type: #5b21b6;
+      --syn-cmt: #5c6470;
+      --syn-op: #334155;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(19, 22, 27, 0.05);
+      --focus-ring: 0 0 0 3px rgba(24, 73, 198, 0.28);
+
+      --max-w: 1180px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0f14;
+      --surface: #131821;
+      --surface-subtle: #1a212d;
+      --surface-inset: #0f141c;
+      --border: #263041;
+      --border-strong: #39465d;
+
+      --ink: #edf2f7;
+      --ink-muted: #9aa6b8;
+      --ink-faint: #818fa3;
+
+      --accent: #6da2ff;
+      --accent-soft: rgba(109, 162, 255, 0.14);
+      --accent-ink: #081224;
+
+      --guide: #f08a5d;
+      --guide-soft: rgba(240, 138, 93, 0.18);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+
+      --syn-kw: #7cb3ff;
+      --syn-fn: #f6ad55;
+      --syn-str: #6ee7b7;
+      --syn-num: #fda4af;
+      --syn-type: #c4b5fd;
+      --syn-cmt: #8b98ab;
+      --syn-op: #cbd5e1;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --focus-ring: 0 0 0 3px rgba(109, 162, 255, 0.38);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-mono);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+      font-synthesis: none;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 200;
+      padding: 0.6rem 1rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus {
+      left: 0.75rem;
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Accessible focus */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+
+    /* =====================================================================
+       Top Bar & Navigation
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 3.5rem;
+      padding-block: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .font-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 50%;
+      background: var(--warn);
+      flex-shrink: 0;
+    }
+    .font-status[data-loaded="true"] .status-dot {
+      background: var(--ok);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.42rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-ghost {
+      border-color: var(--border);
+      background: transparent;
+    }
+
+    /* =====================================================================
+       Hero — Typeface Poster & Metric Strip
+       ===================================================================== */
+    .hero {
+      padding-block: clamp(2rem, 5vw, 3.75rem) clamp(1.75rem, 4vw, 2.75rem);
+      border-bottom: 1px solid var(--border);
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .eyebrow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hero-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3.5vw, 2.5rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: clamp(1rem, 2.5vw, 1.5rem);
+      margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+    }
+
+    .hero-display {
+      margin: 0;
+      font-size: clamp(2.4rem, 8.5vw, 6.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: var(--hero-weight, 400);
+      font-style: var(--hero-style, normal);
+      overflow-wrap: break-word;
+    }
+
+    .hero-display .glyph-accent {
+      color: var(--accent);
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.4rem;
+      max-width: 68ch;
+      font-size: clamp(0.92rem, 1.6vw, 1.08rem);
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .metric-cell {
+      padding: 0.7rem 0.85rem;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .metric-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* =====================================================================
+       Section Framing
+       ===================================================================== */
+    .section {
+      padding-block: clamp(2rem, 4.5vw, 3.5rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-index {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      margin: 0.35rem 0 0;
+      max-width: 64ch;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       01. Interactive Editable Specimen
+       ===================================================================== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem 1.25rem;
+      padding: 0.95rem 1.15rem;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .control-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .control-value {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 3.4ch;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      width: 112px;
+      cursor: pointer;
+    }
+
+    select.control-select {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.38rem 0.6rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-inset);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .chip:hover {
+      background: var(--surface-subtle);
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .specimen-wrap {
+      position: relative;
+      padding: clamp(1rem, 2.5vw, 1.75rem);
+      background: var(--surface);
+    }
+
+    .specimen-wrap.show-grid {
+      background-image:
+        repeating-linear-gradient(
+          to right,
+          color-mix(in srgb, var(--accent) 14%, transparent) 0 1px,
+          transparent 1px 0.6em
+        ),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0 calc(1lh - 1px),
+          var(--guide-soft) calc(1lh - 1px) 1lh
+        );
+      background-origin: content-box;
+      background-clip: content-box;
+    }
+
+    .specimen-editor {
+      display: block;
+      width: 100%;
+      min-height: 11.5rem;
+      margin: 0;
+      padding: 0.25rem;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: var(--spec-size, 28px);
+      font-weight: var(--spec-weight, 400);
+      font-style: var(--spec-style, normal);
+      line-height: var(--spec-lh, 1.45);
+      letter-spacing: var(--spec-ls, 0em);
+      resize: vertical;
+      outline: none;
+    }
+    .specimen-editor:focus-visible {
+      outline: 2px dashed var(--accent);
+      outline-offset: 6px;
+      box-shadow: none;
+    }
+
+    .specimen-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      padding: 0.65rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-inset);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       02. Weight & Italic Comparison Waterfall
+       ===================================================================== */
+    .weight-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .text-input {
+      flex: 1 1 220px;
+      min-width: 0;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      padding: 0.42rem 0.7rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .weight-list {
+      display: grid;
+    }
+
+    .weight-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr);
+      gap: 0.75rem 1.25rem;
+      align-items: baseline;
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .weight-row:last-child {
+      border-bottom: 0;
+    }
+
+    .weight-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .weight-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .weight-code {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .weight-samples {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .weight-samples.paired {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1.25rem;
+    }
+
+    .weight-sample-line {
+      margin: 0;
+      font-size: var(--wf-size, 22px);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .weight-sample-line.is-italic {
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .style-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 500;
+      font-style: normal;
+      color: var(--ink-muted);
+      margin-bottom: 0.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* =====================================================================
+       03. Signature Helix Craft — Interactive Glyph Loupe
+       ===================================================================== */
+    .loupe-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .loupe-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 290px;
+      padding: 1.5rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .metric-guides {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .guide-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed var(--guide);
+      opacity: 0.75;
+    }
+
+    .guide-line span {
+      position: absolute;
+      right: 0.6rem;
+      top: -1.15rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--guide);
+      background: var(--surface);
+      padding: 0 0.25rem;
+    }
+
+    .guide-cap  { top: 24%; }
+    .guide-xh   { top: 38.5%; }
+    .guide-base { top: 75%; border-top-style: solid; opacity: 0.9; }
+    .guide-desc { top: 88%; }
+
+    .loupe-glyph {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(6.5rem, 15vw, 10.5rem);
+      line-height: 1;
+      font-weight: var(--loupe-weight, 400);
+      font-style: var(--loupe-style, normal);
+      padding-inline: 0.15em;
+      border-left: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+      border-right: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+      user-select: all;
+    }
+
+    .loupe-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .glyph-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 0.4rem;
+    }
+
+    .glyph-btn {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 500;
+      height: 46px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .glyph-btn:hover {
+      background: var(--surface-subtle);
+    }
+    .glyph-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .loupe-note-title {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .loupe-note-body {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .loupe-weights-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       04. Ambiguous Glyphs, Numbers & Punctuation
+       ===================================================================== */
+    .disambig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .disambig-card {
+      padding: 1rem 1.05rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .disambig-pair {
+      font-size: clamp(1.9rem, 3.5vw, 2.55rem);
+      font-weight: var(--spec-weight, 400);
+      font-style: var(--spec-style, normal);
+      letter-spacing: 0.14em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .disambig-meta {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.45rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 0.62rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .data-table th {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .num-right {
+      text-align: right;
+    }
+
+    .punct-panel {
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .punct-group-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 0.3rem;
+    }
+
+    .punct-line {
+      margin: 0;
+      font-size: 1.18rem;
+      letter-spacing: 0.18em;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    /* =====================================================================
+       05. Prose & Technical Reading
+       ===================================================================== */
+    .prose-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .prose-card {
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .prose-article {
+      max-width: 62ch;
+      font-size: var(--prose-size, 15px);
+      font-weight: var(--prose-weight, 400);
+      line-height: 1.72;
+    }
+
+    .prose-article h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25em;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .prose-article p {
+      margin: 0 0 1em;
+      color: var(--ink);
+    }
+
+    .prose-article blockquote {
+      margin: 1.15em 0;
+      padding: 0.75em 1em;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-inset);
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .prose-sidebar {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .prose-stat-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .prose-stat-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    .prose-stat-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* =====================================================================
+       06. Interface Labels & Micro-UI
+       ===================================================================== */
+    .ui-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .ui-tile {
+      padding: 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .ui-tile-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-inset);
+    }
+
+    .pill.ok {
+      background: var(--ok-soft);
+      border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+      color: var(--ok);
+    }
+    .pill.accent {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      color: var(--accent);
+    }
+    .pill.warn {
+      background: var(--warn-soft);
+      border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+      color: var(--warn);
+    }
+
+    .cmd-list {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      font-size: 0.78rem;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.14rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .kpi-box {
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-inset);
+    }
+
+    .kpi-num {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-cap {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mock-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .mock-field label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mock-field input {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .mock-hint {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       07. Code Example
+       ===================================================================== */
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.75rem 1.1rem;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.38rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .tab-btn:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .code-body {
+      background: var(--surface-inset);
+      overflow-x: auto;
+      padding: 1.15rem;
+    }
+
+    .code-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: var(--code-size, 14px);
+      font-weight: var(--code-weight, 400);
+      line-height: 1.65;
+      tab-size: 2;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 2.6ch minmax(0, 1fr);
+      gap: 1.1rem;
+    }
+
+    .ln {
+      user-select: none;
+      text-align: right;
+      color: var(--ink-faint);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .code-panel[data-italic-comments="true"] .syn-cmt {
+      font-style: italic;
+    }
+
+    .syn-kw   { color: var(--syn-kw); font-weight: 500; }
+    .syn-fn   { color: var(--syn-fn); }
+    .syn-str  { color: var(--syn-str); }
+    .syn-num  { color: var(--syn-num); }
+    .syn-type { color: var(--syn-type); }
+    .syn-cmt  { color: var(--syn-cmt); }
+    .syn-op   { color: var(--syn-op); }
+
+    .code-note {
+      padding: 0.7rem 1.1rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    /* =====================================================================
+       08. License, Attribution & Compact Generation Details
+       ===================================================================== */
+    .meta-footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .info-box {
+      padding: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .info-box h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .info-box p {
+      margin: 0 0 0.65rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .gen-dl {
+      display: grid;
+      grid-template-columns: minmax(140px, 0.9fr) minmax(0, 1.4fr);
+      gap: 0.42rem 0.9rem;
+      margin: 0;
+      font-size: 0.76rem;
+    }
+
+    .gen-dl dt {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .gen-dl dd {
+      margin: 0;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .gen-placeholder {
+      display: inline-block;
+      padding: 0.05rem 0.35rem;
+      border-radius: 3px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-weight: 500;
+    }
+
+    .site-footer {
+      padding-block: 1.5rem 2.5rem;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =====================================================================
+       Responsive Adjustments (Mobile <= 820px)
+       ===================================================================== */
+    @media (max-width: 860px) {
+      .loupe-grid,
+      .two-col,
+      .prose-layout,
+      .meta-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .weight-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.45rem;
+      }
+
+      .weight-samples.paired {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gen-dl {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.2rem;
+      }
+      .gen-dl dd {
+        margin-bottom: 0.45rem;
+      }
+      input[type="range"] {
+        width: 96px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#specimen">Skip to interactive specimen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>Helix Mono</span>
+      </a>
+
+      <nav aria-label="Specimen sections">
+        <ul class="nav-links">
+          <li><a href="#specimen">Specimen</a></li>
+          <li><a href="#weights">Weights</a></li>
+          <li><a href="#craft">Craft</a></li>
+          <li><a href="#disambiguation">Glyphs</a></li>
+          <li><a href="#prose">Prose</a></li>
+          <li><a href="#ui-labels">UI</a></li>
+          <li><a href="#code">Code</a></li>
+          <li><a href="#generation-details">Details</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="font-status" id="fontStatus" data-loaded="false" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="fontStatusText">Loading fonts...</span>
+        </span>
+        <button type="button" class="btn" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme">
+          Dark theme
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===============================================================
+         HERO
+         =============================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-tag">Type Specimen &middot; Version 1.0 &middot; SIL OFL 1.1</span>
+          <span>6 Weights (200&ndash;700) &middot; True &minus;9&deg; Italics &middot; No Ligatures</span>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-title-row">
+            <h1 class="hero-display" id="hero-heading">Helix <span class="glyph-accent">Mono</span></h1>
+            <div class="hero-controls" role="group" aria-label="Hero headline weight and style">
+              <button type="button" class="btn" data-hero-weight="200">200</button>
+              <button type="button" class="btn" data-hero-weight="300">300</button>
+              <button type="button" class="btn is-active" data-hero-weight="400" aria-pressed="true">400</button>
+              <button type="button" class="btn" data-hero-weight="500">500</button>
+              <button type="button" class="btn" data-hero-weight="600">600</button>
+              <button type="button" class="btn" data-hero-weight="700">700</button>
+              <button type="button" class="btn" id="heroItalicBtn" aria-pressed="false"><em>Italic</em></button>
+            </div>
+          </div>
+
+          <p class="hero-lead">
+            A crisp monospace typeface for <strong>code, data, and interfaces</strong> by HelixDB.
+            Built from JetBrains Mono NL 2.304 with purposeful glyph edits: rounded V&nbsp;notches,
+            a square-ended <strong>r</strong>, a mirrored <strong>g</strong> hook, a symmetric <strong>M</strong>,
+            a clear-counter <strong>Q</strong>, and lighter <strong>&amp;</strong>, <strong>@</strong>, and <strong>?</strong>.
+          </p>
+
+          <div class="metrics-strip" aria-label="Verified font metrics">
+            <div class="metric-cell">
+              <div class="metric-label">Styles</div>
+              <div class="metric-value">12 Faces</div>
+              <div class="metric-sub">200&ndash;700 + Italics</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Advance Width</div>
+              <div class="metric-value">600 / 1000</div>
+              <div class="metric-sub">Strict 0.6em cell</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">x-Height / Cap</div>
+              <div class="metric-value">550 / 730</div>
+              <div class="metric-sub">75.3% x-height ratio</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Italic Angle</div>
+              <div class="metric-value">&minus;9.00&deg;</div>
+              <div class="metric-sub">Every edit carried over</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Glyph Count</div>
+              <div class="metric-value">1,590</div>
+              <div class="metric-sub">1,363 Unicode points</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Ligatures</div>
+              <div class="metric-value">None (NL)</div>
+              <div class="metric-sub">Verbatim operators</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         01. EDITABLE SPECIMEN
+         =============================================================== -->
+    <section class="section" id="specimen" aria-labelledby="specimen-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">01 / Type Tester</div>
+            <h2 class="section-title" id="specimen-heading">Editable Specimen</h2>
+            <p class="section-desc">
+              Click directly inside the canvas and type. Adjust size, weight, true italic style, line height, and tracking; toggle the 0.6em grid to inspect monospaced alignment.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar" role="region" aria-label="Specimen typography controls">
+            <div class="control-group">
+              <label class="control-label" for="specSize">Size</label>
+              <input id="specSize" type="range" min="12" max="72" step="1" value="28">
+              <span class="control-value" id="specSizeVal">28px</span>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="specWeight">Weight</label>
+              <select id="specWeight" class="control-select">
+                <option value="200">200 ExtraLight</option>
+                <option value="300">300 Light</option>
+                <option value="400" selected>400 Regular</option>
+                <option value="500">500 Medium</option>
+                <option value="600">600 SemiBold</option>
+                <option value="700">700 Bold</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="specLh">Leading</label>
+              <input id="specLh" type="range" min="1.05" max="2.0" step="0.05" value="1.45">
+              <span class="control-value" id="specLhVal">1.45</span>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="specLs">Tracking</label>
+              <input id="specLs" type="range" min="-0.06" max="0.14" step="0.01" value="0">
+              <span class="control-value" id="specLsVal">0.00em</span>
+            </div>
+
+            <div class="control-group">
+              <button type="button" class="btn" id="specItalic" aria-pressed="false"><em>Italic (&minus;9&deg;)</em></button>
+              <button type="button" class="btn" id="specGrid" aria-pressed="false">Cell Grid</button>
+              <button type="button" class="btn btn-ghost" id="specReset">Reset</button>
+            </div>
+          </div>
+
+          <div class="preset-bar">
+            <div class="preset-chips" role="group" aria-label="Specimen text presets">
+              <button type="button" class="chip" data-preset="signature" aria-pressed="true">Helix Signature</button>
+              <button type="button" class="chip" data-preset="pangram" aria-pressed="false">Pangram</button>
+              <button type="button" class="chip" data-preset="ambiguity" aria-pressed="false">Ambiguous</button>
+              <button type="button" class="chip" data-preset="code" aria-pressed="false">Operators</button>
+              <button type="button" class="chip" data-preset="alphabet" aria-pressed="false">Full Set</button>
+            </div>
+            <span id="specStatus" class="sr-only" aria-live="polite"></span>
+          </div>
+
+          <div class="specimen-wrap" id="specimenWrap">
+            <label for="specimenEditor" class="sr-only">Editable Helix Mono specimen text</label>
+            <textarea id="specimenEditor" class="specimen-editor" spellcheck="false" rows="5">Helix Mono — M, Q, r, g, &amp;, @, 0123456789
+Quartz glyph job: vexed cwm finks!
+SELECT node_id, weight FROM graph WHERE score >= 0.985;</textarea>
+          </div>
+
+          <div class="specimen-footer">
+            <span id="specReadout">Helix Mono 400 Normal &middot; 28px / 1.45 &middot; 0.00em</span>
+            <span id="specCounts">0 chars &middot; 0 lines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         02. WEIGHT COMPARISON
+         =============================================================== -->
+    <section class="section" id="weights" aria-labelledby="weights-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">02 / Weight Spectrum</div>
+            <h2 class="section-title" id="weights-heading">Six Weights &amp; Paired Italics</h2>
+            <p class="section-desc">
+              Helix Mono calibrates its weight ramp from an airy ExtraLight (200) through an editorial Regular (400) to a bold, unmistakably distinct Bold (700) — every weight paired with a matching &minus;9&deg; italic.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="weight-controls">
+            <label class="control-label" for="wfInput">Sample</label>
+            <input id="wfInput" class="text-input" type="text" value="Magnetic Query: 0123456789 &amp; @helix_db -> ok" aria-label="Waterfall comparison text">
+            <div class="control-group">
+              <label class="control-label" for="wfSize">Size</label>
+              <input id="wfSize" type="range" min="14" max="36" step="1" value="21">
+              <span class="control-value" id="wfSizeVal">21px</span>
+            </div>
+            <div class="control-group" role="group" aria-label="Weight waterfall style display">
+              <button type="button" class="btn" id="wfModeUpright" aria-pressed="false">Upright</button>
+              <button type="button" class="btn" id="wfModeItalic" aria-pressed="false">Italic</button>
+              <button type="button" class="btn is-active" id="wfModePaired" aria-pressed="true">Paired</button>
+            </div>
+          </div>
+
+          <div class="weight-list" id="weightList">
+            <!-- Populated cleanly via HTML so it works even before/without JS, synced by JS -->
+            <div class="weight-row">
+              <div class="weight-meta">
+                <span class="weight-name">ExtraLight</span>
+                <span class="weight-code">font-weight: 200</span>
+              </div>
+              <div class="weight-samples paired">
+                <div class="wf-upright"><span class="style-tag">Upright</span><p class="weight-sample-line" style="font-weight: 200;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+                <div class="wf-italic"><span class="style-tag">Italic</span><p class="weight-sample-line is-italic" style="font-weight: 200;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+              </div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-meta">
+                <span class="weight-name">Light</span>
+                <span class="weight-code">font-weight: 300</span>
+              </div>
+              <div class="weight-samples paired">
+                <div class="wf-upright"><span class="style-tag">Upright</span><p class="weight-sample-line" style="font-weight: 300;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+                <div class="wf-italic"><span class="style-tag">Italic</span><p class="weight-sample-line is-italic" style="font-weight: 300;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+              </div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-meta">
+                <span class="weight-name">Regular</span>
+                <span class="weight-code">font-weight: 400</span>
+              </div>
+              <div class="weight-samples paired">
+                <div class="wf-upright"><span class="style-tag">Upright</span><p class="weight-sample-line" style="font-weight: 400;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+                <div class="wf-italic"><span class="style-tag">Italic</span><p class="weight-sample-line is-italic" style="font-weight: 400;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+              </div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-meta">
+                <span class="weight-name">Medium</span>
+                <span class="weight-code">font-weight: 500</span>
+              </div>
+              <div class="weight-samples paired">
+                <div class="wf-upright"><span class="style-tag">Upright</span><p class="weight-sample-line" style="font-weight: 500;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+                <div class="wf-italic"><span class="style-tag">Italic</span><p class="weight-sample-line is-italic" style="font-weight: 500;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+              </div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-meta">
+                <span class="weight-name">SemiBold</span>
+                <span class="weight-code">font-weight: 600</span>
+              </div>
+              <div class="weight-samples paired">
+                <div class="wf-upright"><span class="style-tag">Upright</span><p class="weight-sample-line" style="font-weight: 600;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+                <div class="wf-italic"><span class="style-tag">Italic</span><p class="weight-sample-line is-italic" style="font-weight: 600;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+              </div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-meta">
+                <span class="weight-name">Bold</span>
+                <span class="weight-code">font-weight: 700</span>
+              </div>
+              <div class="weight-samples paired">
+                <div class="wf-upright"><span class="style-tag">Upright</span><p class="weight-sample-line" style="font-weight: 700;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+                <div class="wf-italic"><span class="style-tag">Italic</span><p class="weight-sample-line is-italic" style="font-weight: 700;">Magnetic Query: 0123456789 &amp; @helix_db -&gt; ok</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         03. SIGNATURE HELIX GLYPH CRAFT LOUPE
+         =============================================================== -->
+    <section class="section" id="craft" aria-labelledby="craft-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">03 / Anatomy &amp; Edits</div>
+            <h2 class="section-title" id="craft-heading">Signature Glyph Craft</h2>
+            <p class="section-desc">
+              Inspect the documented glyph revisions that distinguish Helix Mono from upstream JetBrains Mono NL. Vertical dashes frame the strict 600-unit advance cell.
+            </p>
+          </div>
+        </div>
+
+        <div class="loupe-grid">
+          <div class="loupe-stage" aria-live="polite">
+            <div class="metric-guides" aria-hidden="true">
+              <div class="guide-line guide-cap"><span>Cap 730</span></div>
+              <div class="guide-line guide-xh"><span>x-height 550</span></div>
+              <div class="guide-line guide-base"><span>Baseline 0</span></div>
+              <div class="guide-line guide-desc"><span>Desc &minus;300</span></div>
+            </div>
+            <div class="loupe-glyph" id="loupeGlyph">M</div>
+          </div>
+
+          <div class="loupe-panel">
+            <div>
+              <div class="control-label" style="margin-bottom: 0.5rem;">Select an edited glyph</div>
+              <div class="glyph-picker" role="group" aria-label="Helix Mono edited glyphs">
+                <button type="button" class="glyph-btn" data-glyph="M" aria-pressed="true">M</button>
+                <button type="button" class="glyph-btn" data-glyph="Q" aria-pressed="false">Q</button>
+                <button type="button" class="glyph-btn" data-glyph="r" aria-pressed="false">r</button>
+                <button type="button" class="glyph-btn" data-glyph="g" aria-pressed="false">g</button>
+                <button type="button" class="glyph-btn" data-glyph="m" aria-pressed="false">m</button>
+                <button type="button" class="glyph-btn" data-glyph="W" aria-pressed="false">W</button>
+                <button type="button" class="glyph-btn" data-glyph="0" aria-pressed="false">0</button>
+                <button type="button" class="glyph-btn" data-glyph="&amp;" aria-pressed="false">&amp;</button>
+                <button type="button" class="glyph-btn" data-glyph="@" aria-pressed="false">@</button>
+                <button type="button" class="glyph-btn" data-glyph="?" aria-pressed="false">?</button>
+                <button type="button" class="glyph-btn" data-glyph="t" aria-pressed="false">t</button>
+                <button type="button" class="glyph-btn" data-glyph="y" aria-pressed="false">y</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="loupe-note-title" id="loupeTitle">Uppercase M — Exact Symmetry</h3>
+              <p class="loupe-note-body" id="loupeDesc">
+                Drawn strictly symmetric with straight inner vertical uprights running directly into its grooves, and matching rounded V notches kept level at the same depth.
+              </p>
+            </div>
+
+            <div class="loupe-weights-row" role="group" aria-label="Loupe weight and italic">
+              <button type="button" class="btn" data-loupe-w="200">200</button>
+              <button type="button" class="btn" data-loupe-w="300">300</button>
+              <button type="button" class="btn is-active" data-loupe-w="400" aria-pressed="true">400</button>
+              <button type="button" class="btn" data-loupe-w="500">500</button>
+              <button type="button" class="btn" data-loupe-w="600">600</button>
+              <button type="button" class="btn" data-loupe-w="700">700</button>
+              <button type="button" class="btn" id="loupeItalicBtn" aria-pressed="false"><em>Italic</em></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         04. AMBIGUOUS GLYPHS, NUMBERS & PUNCTUATION
+         =============================================================== -->
+    <section class="section" id="disambiguation" aria-labelledby="disambig-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">04 / Disambiguation &amp; Data</div>
+            <h2 class="section-title" id="disambig-heading">Ambiguous Glyphs, Numbers &amp; Punctuation</h2>
+            <p class="section-desc">
+              In hashes, IDs, credentials, and telemetry logs, lookalike characters must separate instantly. Cards below inherit the specimen weight and italic controls above.
+            </p>
+          </div>
+        </div>
+
+        <div class="disambig-grid" aria-label="Ambiguous character comparisons">
+          <article class="disambig-card">
+            <div class="disambig-pair">0 O o</div>
+            <div class="disambig-meta">Proportioned dotted zero vs. tall cap O and open lowercase o.</div>
+          </article>
+          <article class="disambig-card">
+            <div class="disambig-pair">1 l I |</div>
+            <div class="disambig-meta">Flagged one, hooked lower l, slab-serif cap I, and full-height pipe.</div>
+          </article>
+          <article class="disambig-card">
+            <div class="disambig-pair">2 Z z</div>
+            <div class="disambig-meta">Curved neck on numeral 2 separates cleanly from crisp diagonals on Z/z.</div>
+          </article>
+          <article class="disambig-card">
+            <div class="disambig-pair">5 S s $</div>
+            <div class="disambig-meta">Flat top bar on 5 contrasts against S-curves and barred currency $.</div>
+          </article>
+          <article class="disambig-card">
+            <div class="disambig-pair">8 B &amp;</div>
+            <div class="disambig-meta">Symmetric 8, flat-spined B, and lighter-stroke &amp; stay distinct.</div>
+          </article>
+          <article class="disambig-card">
+            <div class="disambig-pair">rn m cl d</div>
+            <div class="disambig-meta">Fixed 600-unit advance prevents double-letter collisions.</div>
+          </article>
+          <article class="disambig-card">
+            <div class="disambig-pair">` ' " &laquo;&raquo;</div>
+            <div class="disambig-meta">Angled backtick, straight quotes, and guillemets read cleanly at small sizes.</div>
+          </article>
+          <article class="disambig-card">
+            <div class="disambig-pair">- &ndash; &mdash; _ ~</div>
+            <div class="disambig-meta">Hyphen, en/em dashes, baseline underscore, and centered tilde.</div>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="table-scroll" tabindex="0" aria-label="Monospace numeric alignment ledger">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Node ID</th>
+                    <th scope="col">Timestamp (UTC)</th>
+                    <th scope="col" class="num-right">P99 ms</th>
+                    <th scope="col" class="num-right">Delta</th>
+                    <th scope="col" class="num-right">Checksum</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>hx-eu-01</td>
+                    <td>2026-11-28T09:14:02Z</td>
+                    <td class="num-right">1.084</td>
+                    <td class="num-right">&minus;0.14%</td>
+                    <td class="num-right">0x7a8a_f019</td>
+                  </tr>
+                  <tr>
+                    <td>hx-eu-02</td>
+                    <td>2026-11-28T09:14:18Z</td>
+                    <td class="num-right">12.409</td>
+                    <td class="num-right">+0.82%</td>
+                    <td class="num-right">0x9f5d_1d56</td>
+                  </tr>
+                  <tr>
+                    <td>hx-us-07</td>
+                    <td>2026-11-28T09:15:00Z</td>
+                    <td class="num-right">0.792</td>
+                    <td class="num-right">&minus;2.05%</td>
+                    <td class="num-right">0x1c8c_4def</td>
+                  </tr>
+                  <tr>
+                    <td>hx-ap-11</td>
+                    <td>2026-11-28T09:15:44Z</td>
+                    <td class="num-right">104.600</td>
+                    <td class="num-right">+4.11%</td>
+                    <td class="num-right">0xda75_3a40</td>
+                  </tr>
+                  <tr>
+                    <td><strong>TOTAL/AVG</strong></td>
+                    <td><strong>4 active shards</strong></td>
+                    <td class="num-right"><strong>29.721</strong></td>
+                    <td class="num-right"><strong>+0.68%</strong></td>
+                    <td class="num-right"><strong>SHA-256 OK</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card punct-panel">
+            <div>
+              <h3 class="punct-group-title">Numerals &amp; Brackets</h3>
+              <p class="punct-line">0123456789 () [] {} &lt;&gt;</p>
+            </div>
+            <div>
+              <h3 class="punct-group-title">Punctuation &amp; Symbols</h3>
+              <p class="punct-line">.,:;!? @#$%&amp;*+=/\^_|~</p>
+            </div>
+            <div>
+              <h3 class="punct-group-title">Math &amp; Arrows (Verified in cmap)</h3>
+              <p class="punct-line">&plusmn;&times;&divide;&ne;&le;&ge;&infin;&sum;&prod;&radic;&part;&Delta; &larr;&rarr;&uarr;&darr;&harr;&rArr;&lArr;</p>
+            </div>
+            <div>
+              <h3 class="punct-group-title">Currency &amp; Editorial Marks</h3>
+              <p class="punct-line">&euro;&pound;&yen;&sect;&deg;&hellip;&mdash;&ndash;&laquo;&raquo;</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         05. PROSE SPECIMEN
+         =============================================================== -->
+    <section class="section" id="prose" aria-labelledby="prose-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">05 / Long-Form Legibility</div>
+            <h2 class="section-title" id="prose-heading">Prose &amp; Technical Writing</h2>
+            <p class="section-desc">
+              Monospace faces often feel cramped in paragraphs. Helix Mono's lighter Regular cut, tall 550-unit x-height, and softened V-notch joins maintain an even typographic texture across extended reading.
+            </p>
+          </div>
+          <div class="control-group" role="group" aria-label="Prose reading controls">
+            <button type="button" class="btn" data-prose-w="300" aria-pressed="false">300 Light</button>
+            <button type="button" class="btn is-active" data-prose-w="400" aria-pressed="true">400 Regular</button>
+            <button type="button" class="btn" data-prose-s="14" aria-pressed="false">14px</button>
+            <button type="button" class="btn is-active" data-prose-s="15" aria-pressed="true">15px</button>
+            <button type="button" class="btn" data-prose-s="17" aria-pressed="false">17px</button>
+          </div>
+        </div>
+
+        <div class="prose-layout">
+          <div class="card prose-card">
+            <article class="prose-article" id="proseArticle">
+              <h3>On Rhythm in Fixed-Width Letterforms</h3>
+              <p>
+                Every glyph in a monospace grid shares the exact same horizontal room &mdash; an <strong>m</strong>
+                and an <strong>i</strong> negotiate the same 600-unit stage. When a typeface handles that constraint
+                well, technical prose stops feeling mechanical and begins to read like a clean laboratory notebook.
+              </p>
+              <blockquote>
+                &ldquo;Because Regular is calibrated slightly lighter and punctuation marks such as &amp;, @, and ?
+                avoid excess ink density, paragraphs maintain a calm grey value without dark hotspots.&rdquo;
+              </blockquote>
+              <p>
+                Notice how <em>true &minus;9&deg; italics</em> introduce emphasis without disturbing column rhythm:
+                each slanted cut preserves Helix Mono's rounded notches, square-ended <em>r</em>, and open <em>Q</em>
+                counter. For release notes, RFCs, architectural decision records, and inline documentation, both
+                upright and italic voices converse effortlessly at 14px&ndash;17px.
+              </p>
+            </article>
+          </div>
+
+          <aside class="card prose-sidebar" aria-label="Reading ergonomics summary">
+            <div class="ui-tile-label">Typography Notes</div>
+            <ul class="prose-stat-list">
+              <li><span>Measure</span><strong>62 ch</strong></li>
+              <li><span>Line height</span><strong>1.72</strong></li>
+              <li><span>x-height</span><strong>550 / 1000 UPM</strong></li>
+              <li><span>Asc / Desc</span><strong>+1020 / &minus;300</strong></li>
+              <li><span>Italic slant</span><strong>&minus;9.00&deg;</strong></li>
+              <li><span>Weight range</span><strong>200 &rarr; 700</strong></li>
+            </ul>
+            <p style="margin: 0; font-size: 0.78rem; color: var(--ink-muted);">
+              Try switching between <strong>300 Light</strong> and <strong>400 Regular</strong> above to compare paragraph color in light and dark themes.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         06. INTERFACE LABELS
+         =============================================================== -->
+    <section class="section" id="ui-labels" aria-labelledby="ui-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">06 / Interface System</div>
+            <h2 class="section-title" id="ui-heading">Interface Labels &amp; Controls</h2>
+            <p class="section-desc">
+              Designed equally for developer dashboards, inspector panes, status bars, and dense instrumentation where labels, numbers, and keycaps sit side by side.
+            </p>
+          </div>
+        </div>
+
+        <div class="ui-grid">
+          <div class="ui-tile">
+            <div class="ui-tile-label">Status Badges &amp; Tags</div>
+            <div class="badge-row">
+              <span class="pill ok">&#9679; HEALTHY &middot; 99.98%</span>
+              <span class="pill accent">INDEX: HNSW-32</span>
+              <span class="pill warn">LAG: 14ms</span>
+              <span class="pill">v1.0.0-nl</span>
+              <span class="pill">UTF-8</span>
+              <span class="pill">READONLY</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-cap">Vectors / sec</div>
+                <div class="kpi-num">48,920</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-cap">Cache Hit</div>
+                <div class="kpi-num">97.4%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-tile">
+            <div class="ui-tile-label">Command Palette &amp; Shortcuts</div>
+            <div class="cmd-list">
+              <div class="cmd-row">
+                <span>Inspect Graph Schema</span>
+                <span><kbd>Cmd</kbd> + <kbd>K</kbd></span>
+              </div>
+              <div class="cmd-row">
+                <span>Run Active Query</span>
+                <span><kbd>Cmd</kbd> + <kbd>Enter</kbd></span>
+              </div>
+              <div class="cmd-row">
+                <span>Toggle Metric Guides</span>
+                <span><kbd>Shift</kbd> + <kbd>G</kbd></span>
+              </div>
+              <div class="cmd-row">
+                <span>Export Snapshot JSON</span>
+                <span><kbd>Alt</kbd> + <kbd>E</kbd></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-tile">
+            <div class="ui-tile-label">Form Fields &amp; Validation Labels</div>
+            <div class="mock-field">
+              <label for="mockEndpoint">CLUSTER ENDPOINT</label>
+              <input id="mockEndpoint" type="text" value="https://eu-west-1.helix-db.local:6969" readonly>
+              <span class="mock-hint">TLS 1.3 verified &middot; latency 4.2ms</span>
+            </div>
+            <div class="mock-field">
+              <label for="mockToken">API KEY PREFIX</label>
+              <input id="mockToken" type="text" value="hx_live_0O1lI_94a8f2c0" readonly>
+              <span class="mock-hint">Dotted zero and serif I prevent transcription errors.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         07. CODE EXAMPLE
+         =============================================================== -->
+    <section class="section" id="code" aria-labelledby="code-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">07 / Code Specimen</div>
+            <h2 class="section-title" id="code-heading">Code Readability (No Ligatures)</h2>
+            <p class="section-desc">
+              Derived from JetBrains Mono NL, Helix Mono renders every operator verbatim &mdash; <code>!==</code>, <code>=&gt;</code>, <code>::</code>, <code>-&gt;</code>, <code>&lt;=</code>, <code>&amp;&amp;</code> &mdash; with zero ambiguous glyph merging and optional true italic comments.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="code-header">
+            <div class="tab-list" role="tablist" aria-label="Code specimen languages">
+              <button type="button" class="tab-btn" role="tab" id="tab-rust" aria-selected="true" aria-controls="panel-rust">Rust</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-ts" aria-selected="false" aria-controls="panel-ts" tabindex="-1">TypeScript</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-sql" aria-selected="false" aria-controls="panel-sql" tabindex="-1">Query / SQL</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-css" aria-selected="false" aria-controls="panel-css" tabindex="-1">CSS @font-face</button>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="codeSize">Size</label>
+              <input id="codeSize" type="range" min="12" max="20" step="1" value="14">
+              <span class="control-value" id="codeSizeVal">14px</span>
+              <button type="button" class="btn is-active" id="codeItalicCmt" aria-pressed="true"><em>Italic comments</em></button>
+            </div>
+          </div>
+
+          <div class="code-body">
+            <!-- Rust -->
+            <div class="code-panel" id="panel-rust" role="tabpanel" aria-labelledby="tab-rust" data-italic-comments="true">
+<pre class="code-pre"><code><span class="code-line"><span class="ln">1</span><span><span class="syn-cmt">// Traverse neighbors and rank edges by cosine similarity (&gt;= threshold)</span></span></span>
+<span class="code-line"><span class="ln">2</span><span><span class="syn-kw">pub fn</span> <span class="syn-fn">rank_neighbors</span>&lt;<span class="syn-type">T</span>: <span class="syn-type">AsRef</span>&lt;[f32]&gt;&gt;(query: <span class="syn-op">&amp;</span><span class="syn-type">T</span>, edges: <span class="syn-op">&amp;</span>[<span class="syn-type">Edge</span>], min_score: f32) <span class="syn-op">-&gt;</span> <span class="syn-type">Vec</span>&lt;(<span class="syn-type">u64</span>, f32)&gt; {</span></span>
+<span class="code-line"><span class="ln">3</span><span>    <span class="syn-kw">let</span> q = query.<span class="syn-fn">as_ref</span>();</span></span>
+<span class="code-line"><span class="ln">4</span><span>    <span class="syn-kw">let mut</span> hits: <span class="syn-type">Vec</span>&lt;_&gt; = edges</span></span>
+<span class="code-line"><span class="ln">5</span><span>        .<span class="syn-fn">iter</span>()</span></span>
+<span class="code-line"><span class="ln">6</span><span>        .<span class="syn-fn">filter_map</span>(|edge| {</span></span>
+<span class="code-line"><span class="ln">7</span><span>            <span class="syn-kw">let</span> score = <span class="syn-fn">cosine_sim</span>(q, <span class="syn-op">&amp;</span>edge.vector);</span></span>
+<span class="code-line"><span class="ln">8</span><span>            (score <span class="syn-op">&gt;=</span> min_score <span class="syn-op">&amp;&amp;</span> edge.id <span class="syn-op">!=</span> <span class="syn-num">0</span>).<span class="syn-fn">then_some</span>((edge.id, score))</span></span>
+<span class="code-line"><span class="ln">9</span><span>        })</span></span>
+<span class="code-line"><span class="ln">10</span><span>        .<span class="syn-fn">collect</span>();</span></span>
+<span class="code-line"><span class="ln">11</span><span></span></span>
+<span class="code-line"><span class="ln">12</span><span>    hits.<span class="syn-fn">sort_by</span>(|a, b| b.<span class="syn-num">1</span>.<span class="syn-fn">total_cmp</span>(<span class="syn-op">&amp;</span>a.<span class="syn-num">1</span>)); <span class="syn-cmt">// deterministic descending order</span></span></span>
+<span class="code-line"><span class="ln">13</span><span>    hits</span></span>
+<span class="code-line"><span class="ln">14</span><span>}</span></span></code></pre>
+            </div>
+
+            <!-- TypeScript -->
+            <div class="code-panel" id="panel-ts" role="tabpanel" aria-labelledby="tab-ts" data-italic-comments="true" hidden>
+<pre class="code-pre"><code><span class="code-line"><span class="ln">1</span><span><span class="syn-cmt">/** Format strict fixed-width glyph telemetry without external dependencies. */</span></span></span>
+<span class="code-line"><span class="ln">2</span><span><span class="syn-kw">export interface</span> <span class="syn-type">FontMetrics</span> {</span></span>
+<span class="code-line"><span class="ln">3</span><span>  readonly upm: <span class="syn-type">number</span>;</span></span>
+<span class="code-line"><span class="ln">4</span><span>  readonly advance: <span class="syn-type">number</span>;</span></span>
+<span class="code-line"><span class="ln">5</span><span>  readonly italicAngle: <span class="syn-type">number</span>;</span></span>
+<span class="code-line"><span class="ln">6</span><span>}</span></span>
+<span class="code-line"><span class="ln">7</span><span></span></span>
+<span class="code-line"><span class="ln">8</span><span><span class="syn-kw">export const</span> <span class="syn-fn">formatCellRatio</span> = (m: <span class="syn-type">FontMetrics</span>): <span class="syn-type">string</span> <span class="syn-op">=&gt;</span> {</span></span>
+<span class="code-line"><span class="ln">9</span><span>  <span class="syn-kw">if</span> (m.upm <span class="syn-op">===</span> <span class="syn-num">0</span> <span class="syn-op">||</span> m.advance <span class="syn-op">&lt;=</span> <span class="syn-num">0</span>) <span class="syn-kw">throw new</span> <span class="syn-type">RangeError</span>(<span class="syn-str">"Invalid UPM"</span>);</span></span>
+<span class="code-line"><span class="ln">10</span><span>  <span class="syn-kw">const</span> ratio = (m.advance / m.upm).<span class="syn-fn">toFixed</span>(<span class="syn-num">2</span>);</span></span>
+<span class="code-line"><span class="ln">11</span><span>  <span class="syn-kw">return</span> <span class="syn-str">`Helix Mono @ ${ratio}em (${m.italicAngle}deg)`</span>;</span></span>
+<span class="code-line"><span class="ln">12</span><span>};</span></span></code></pre>
+            </div>
+
+            <!-- SQL -->
+            <div class="code-panel" id="panel-sql" role="tabpanel" aria-labelledby="tab-sql" data-italic-comments="true" hidden>
+<pre class="code-pre"><code><span class="code-line"><span class="ln">1</span><span><span class="syn-cmt">-- Aggregate shard latency percentiles over the last 15 minutes</span></span></span>
+<span class="code-line"><span class="ln">2</span><span><span class="syn-kw">SELECT</span></span></span>
+<span class="code-line"><span class="ln">3</span><span>  shard_id,</span></span>
+<span class="code-line"><span class="ln">4</span><span>  <span class="syn-fn">COUNT</span>(<span class="syn-op">*</span>)                                       <span class="syn-kw">AS</span> queries,</span></span>
+<span class="code-line"><span class="ln">5</span><span>  <span class="syn-fn">ROUND</span>(<span class="syn-fn">PERCENTILE_CONT</span>(<span class="syn-num">0.99</span>) <span class="syn-kw">WITHIN GROUP</span> (<span class="syn-kw">ORDER BY</span> latency_ms), <span class="syn-num">3</span>) <span class="syn-kw">AS</span> p99_ms</span></span>
+<span class="code-line"><span class="ln">6</span><span><span class="syn-kw">FROM</span> query_telemetry</span></span>
+<span class="code-line"><span class="ln">7</span><span><span class="syn-kw">WHERE</span> recorded_at <span class="syn-op">&gt;=</span> <span class="syn-fn">NOW</span>() <span class="syn-op">-</span> <span class="syn-kw">INTERVAL</span> <span class="syn-str">'15 minutes'</span></span></span>
+<span class="code-line"><span class="ln">8</span><span>  <span class="syn-kw">AND</span> status_code <span class="syn-op">&lt;&gt;</span> <span class="syn-num">500</span></span></span>
+<span class="code-line"><span class="ln">9</span><span><span class="syn-kw">GROUP BY</span> shard_id</span></span>
+<span class="code-line"><span class="ln">10</span><span><span class="syn-kw">ORDER BY</span> p99_ms <span class="syn-kw">DESC</span>;</span></span></code></pre>
+            </div>
+
+            <!-- CSS -->
+            <div class="code-panel" id="panel-css" role="tabpanel" aria-labelledby="tab-css" data-italic-comments="true" hidden>
+<pre class="code-pre"><code><span class="code-line"><span class="ln">1</span><span><span class="syn-cmt">/* Load authentic local Helix Mono WOFF2 faces with relative paths */</span></span></span>
+<span class="code-line"><span class="ln">2</span><span><span class="syn-kw">@font-face</span> {</span></span>
+<span class="code-line"><span class="ln">3</span><span>  <span class="syn-type">font-family</span>: <span class="syn-str">"Helix Mono"</span>;</span></span>
+<span class="code-line"><span class="ln">4</span><span>  <span class="syn-type">src</span>: <span class="syn-fn">url</span>(<span class="syn-str">"assets/helix-mono-antigravity/HelixMono-Regular.woff2"</span>) <span class="syn-fn">format</span>(<span class="syn-str">"woff2"</span>);</span></span>
+<span class="code-line"><span class="ln">5</span><span>  <span class="syn-type">font-weight</span>: <span class="syn-num">400</span>;</span></span>
+<span class="code-line"><span class="ln">6</span><span>  <span class="syn-type">font-style</span>: normal;</span></span>
+<span class="code-line"><span class="ln">7</span><span>  <span class="syn-type">font-display</span>: swap;</span></span>
+<span class="code-line"><span class="ln">8</span><span>}</span></span>
+<span class="code-line"><span class="ln">9</span><span></span></span>
+<span class="code-line"><span class="ln">10</span><span><span class="syn-fn">code</span>, <span class="syn-fn">pre</span> {</span></span>
+<span class="code-line"><span class="ln">11</span><span>  <span class="syn-type">font-family</span>: <span class="syn-str">"Helix Mono"</span>, ui-monospace, monospace;</span></span>
+<span class="code-line"><span class="ln">12</span><span>  <span class="syn-type">font-synthesis</span>: none; <span class="syn-cmt">/* always use real 200-700 &amp; -9 deg italic files */</span></span></span>
+<span class="code-line"><span class="ln">13</span><span>}</span></span></code></pre>
+            </div>
+          </div>
+
+          <div class="code-note">
+            <span>Operators stay literal: <code>!== === =&gt; -&gt; :: &lt;= &gt;= &lt;&gt; &amp;&amp; || ??</code></span>
+            <span>Tab navigation supported via Left / Right arrow keys</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         08. LICENSE, ATTRIBUTION & GENERATION DETAILS
+         =============================================================== -->
+    <section class="section" id="generation-details" aria-labelledby="meta-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">08 / Colophon &amp; Provenance</div>
+            <h2 class="section-title" id="meta-heading">License, Attribution &amp; Generation Details</h2>
+          </div>
+        </div>
+
+        <div class="meta-footer-grid">
+          <div class="info-box">
+            <h2>Font Attribution &amp; License</h2>
+            <p>
+              <strong>Helix Mono</strong> (Version 1.0) by
+              <a href="https://helix-db.com" rel="noopener noreferrer">HelixDB</a>, sourced from
+              <a href="https://github.com/HelixDB/helix-mono" rel="noopener noreferrer">github.com/HelixDB/helix-mono</a>.
+              Helix Mono modifications copyright 2026 HelixDB.
+            </p>
+            <p>
+              Based on <strong>JetBrains Mono NL 2.304</strong>, Copyright 2020 The JetBrains Mono Project Authors
+              (<a href="https://github.com/JetBrains/JetBrainsMono" rel="noopener noreferrer">github.com/JetBrains/JetBrainsMono</a>),
+              designed by Philipp Nurullin and Konstantin Bulenkov.
+            </p>
+            <p>
+              Distributed under the <strong>SIL Open Font License, Version 1.1</strong>.
+              Read the full license bundled alongside the local font assets in
+              <a href="assets/helix-mono-antigravity/OFL.txt">assets/helix-mono-antigravity/OFL.txt</a>.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h2>Generation Details</h2>
+            <dl class="gen-dl">
+              <dt>Framework</dt>
+              <dd>Antigravity</dd>
+
+              <dt>Actual model</dt>
+              <dd>Gemini 4 Neon</dd>
+
+              <dt>Reasoning setting</dt>
+              <dd>High</dd>
+
+              <dt>Model switch</dt>
+              <dd>None on main agent (browser verification subagent ran on Flash)</dd>
+
+              <dt>Subagents used</dt>
+              <dd>Yes &mdash; <code>browser</code> subagent (Flash) for desktop &amp; mobile verification</dd>
+
+              <dt>Start time</dt>
+              <dd>2026-11-28T10:18:58+01:00 (CET)</dd>
+
+              <dt>End time</dt>
+              <dd id="genEndTime">2026-11-28T10:32:35+01:00 (CET)</dd>
+
+              <dt>Wall-clock time</dt>
+              <dd id="genElapsed">13m 37s (817s)</dd>
+
+              <dt>Elapsed includes</dt>
+              <dd>Repository inspection, authentic font fetch &amp; binary metadata audit, page implementation, and local desktop/mobile browser verification (recorded prior to final timestamp update and commit).</dd>
+
+              <dt>Input tokens</dt>
+              <dd><span class="gen-placeholder">Not available &mdash; fill from post-session usage report</span></dd>
+
+              <dt>Output tokens</dt>
+              <dd><span class="gen-placeholder">Not available &mdash; fill from post-session usage report</span></dd>
+
+              <dt>Cached tokens</dt>
+              <dd><span class="gen-placeholder">Not available &mdash; fill separately from post-session usage report</span></dd>
+
+              <dt>Reasoning tokens</dt>
+              <dd><span class="gen-placeholder">Not available &mdash; fill separately from post-session usage report</span></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Helix Mono Typeface Specimen &middot; Self-contained HTML with local WOFF2 assets &middot; Works via local HTTP server or direct <code>file://</code> open.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         Theme toggle (Studio Paper / Obsidian Terminal)
+         ------------------------------------------------------------------- */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        themeToggle.textContent = isDark ? "Light theme" : "Dark theme";
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      /* -------------------------------------------------------------------
+         Font loading verification via document.fonts
+         ------------------------------------------------------------------- */
+      const fontStatus = document.getElementById("fontStatus");
+      const fontStatusText = document.getElementById("fontStatusText");
+
+      async function verifyFonts() {
+        if (!document.fonts || !document.fonts.ready) {
+          fontStatusText.textContent = "Helix Mono (local)";
+          return;
+        }
+        try {
+          // Proactively trigger load of all 12 authentic weights/styles
+          const weights = [200, 300, 400, 500, 600, 700];
+          const styles = ["normal", "italic"];
+          await Promise.allSettled(
+            weights.flatMap((w) =>
+              styles.map((s) => document.fonts.load(`${s} ${w} 16px "Helix Mono"`))
+            )
+          );
+          await document.fonts.ready;
+          let loadedCount = 0;
+          document.fonts.forEach((face) => {
+            if (face.family.replace(/["']/g, "") === "Helix Mono" && face.status === "loaded") {
+              loadedCount += 1;
+            }
+          });
+          if (loadedCount > 0) {
+            fontStatus.setAttribute("data-loaded", "true");
+            fontStatusText.textContent = `Helix Mono · ${loadedCount}/12 loaded`;
+          } else {
+            fontStatusText.textContent = "Fallback font active";
+          }
+        } catch (_err) {
+          fontStatusText.textContent = "Font check unavailable";
+        }
+      }
+      verifyFonts();
+
+      /* -------------------------------------------------------------------
+         Hero headline weight & italic toggles
+         ------------------------------------------------------------------- */
+      const heroWeightBtns = Array.from(document.querySelectorAll("[data-hero-weight]"));
+      const heroItalicBtn = document.getElementById("heroItalicBtn");
+
+      heroWeightBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const w = btn.getAttribute("data-hero-weight");
+          root.style.setProperty("--hero-weight", w);
+          heroWeightBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+        });
+      });
+
+      heroItalicBtn.addEventListener("click", () => {
+        const next = heroItalicBtn.getAttribute("aria-pressed") !== "true";
+        heroItalicBtn.setAttribute("aria-pressed", String(next));
+        root.style.setProperty("--hero-style", next ? "italic" : "normal");
+      });
+
+      /* -------------------------------------------------------------------
+         01. Editable Specimen controls & presets
+         ------------------------------------------------------------------- */
+      const PRESETS = {
+        signature:
+          "Helix Mono \u2014 M, Q, r, g, &, @, 0123456789\nQuartz glyph job: vexed cwm finks!\nSELECT node_id, weight FROM graph WHERE score >= 0.985;",
+        pangram:
+          "Pack my box with five dozen liquor jugs.\nThe quick brown fox jumps over 13 lazy dogs.\nSPHINX OF BLACK QUARTZ, JUDGE MY VOW! (0123456789)",
+        ambiguity:
+          "0 O o   1 l I | !   2 Z z   5 S s $   8 B &\nrn vs m   cl vs d   vv vs w   ` ' \" \u00ab\u00bb   - \u2013 \u2014 _ ~",
+        code:
+          "const ok = a !== b && (x <= y || y >= 0) ? fn(a => a::id) : null;\nmatch status { Ok(v) => v -> sink, Err(e) => panic!(\"{e:?}\") }",
+        alphabet:
+          "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789  !@#$%^&*()_+-=[]{}|;:'\",.<>?/~`"
+      };
+
+      const WEIGHT_NAMES = {
+        200: "ExtraLight",
+        300: "Light",
+        400: "Regular",
+        500: "Medium",
+        600: "SemiBold",
+        700: "Bold"
+      };
+
+      const specSize = document.getElementById("specSize");
+      const specSizeVal = document.getElementById("specSizeVal");
+      const specWeight = document.getElementById("specWeight");
+      const specLh = document.getElementById("specLh");
+      const specLhVal = document.getElementById("specLhVal");
+      const specLs = document.getElementById("specLs");
+      const specLsVal = document.getElementById("specLsVal");
+      const specItalic = document.getElementById("specItalic");
+      const specGrid = document.getElementById("specGrid");
+      const specReset = document.getElementById("specReset");
+      const specimenWrap = document.getElementById("specimenWrap");
+      const specimenEditor = document.getElementById("specimenEditor");
+      const specReadout = document.getElementById("specReadout");
+      const specCounts = document.getElementById("specCounts");
+      const specStatus = document.getElementById("specStatus");
+      const presetChips = Array.from(document.querySelectorAll("[data-preset]"));
+
+      function updateSpecimen() {
+        const size = Number(specSize.value);
+        const weight = specWeight.value;
+        const lh = Number(specLh.value).toFixed(2);
+        const ls = Number(specLs.value).toFixed(2);
+        const isItalic = specItalic.getAttribute("aria-pressed") === "true";
+
+        root.style.setProperty("--spec-size", `${size}px`);
+        root.style.setProperty("--spec-weight", weight);
+        root.style.setProperty("--spec-lh", lh);
+        root.style.setProperty("--spec-ls", `${ls}em`);
+        root.style.setProperty("--spec-style", isItalic ? "italic" : "normal");
+
+        specSizeVal.textContent = `${size}px`;
+        specLhVal.textContent = lh;
+        specLsVal.textContent = `${ls}em`;
+        specReadout.textContent = `Helix Mono ${weight} ${WEIGHT_NAMES[weight] || ""} ${isItalic ? "Italic" : "Upright"} \u00b7 ${size}px / ${lh} \u00b7 ${ls}em`;
+      }
+
+      function updateCounts() {
+        const val = specimenEditor.value;
+        const lines = val.length === 0 ? 0 : val.split(/\r\n|\r|\n/).length;
+        specCounts.textContent = `${val.length} chars \u00b7 ${lines} ${lines === 1 ? "line" : "lines"}`;
+      }
+
+      specSize.addEventListener("input", updateSpecimen);
+      specWeight.addEventListener("change", updateSpecimen);
+      specLh.addEventListener("input", updateSpecimen);
+      specLs.addEventListener("input", updateSpecimen);
+
+      specItalic.addEventListener("click", () => {
+        const next = specItalic.getAttribute("aria-pressed") !== "true";
+        specItalic.setAttribute("aria-pressed", String(next));
+        updateSpecimen();
+      });
+
+      specGrid.addEventListener("click", () => {
+        const next = specGrid.getAttribute("aria-pressed") !== "true";
+        specGrid.setAttribute("aria-pressed", String(next));
+        specimenWrap.classList.toggle("show-grid", next);
+      });
+
+      presetChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const key = chip.getAttribute("data-preset");
+          if (PRESETS[key]) {
+            specimenEditor.value = PRESETS[key];
+            updateCounts();
+            presetChips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+            specStatus.textContent = `Loaded ${chip.textContent} preset`;
+          }
+        });
+      });
+
+      specimenEditor.addEventListener("input", () => {
+        updateCounts();
+        presetChips.forEach((c) => c.setAttribute("aria-pressed", "false"));
+      });
+
+      specReset.addEventListener("click", () => {
+        specSize.value = "28";
+        specWeight.value = "400";
+        specLh.value = "1.45";
+        specLs.value = "0";
+        specItalic.setAttribute("aria-pressed", "false");
+        specGrid.setAttribute("aria-pressed", "false");
+        specimenWrap.classList.remove("show-grid");
+        specimenEditor.value = PRESETS.signature;
+        presetChips.forEach((c) => c.setAttribute("aria-pressed", String(c.getAttribute("data-preset") === "signature")));
+        updateSpecimen();
+        updateCounts();
+        specStatus.textContent = "Specimen controls reset to defaults";
+      });
+
+      updateSpecimen();
+      updateCounts();
+
+      /* -------------------------------------------------------------------
+         02. Weight Waterfall Controls
+         ------------------------------------------------------------------- */
+      const wfInput = document.getElementById("wfInput");
+      const wfSize = document.getElementById("wfSize");
+      const wfSizeVal = document.getElementById("wfSizeVal");
+      const wfLines = Array.from(document.querySelectorAll(".weight-sample-line"));
+      const wfSampleGroups = Array.from(document.querySelectorAll(".weight-samples"));
+      const wfUprightBlocks = Array.from(document.querySelectorAll(".wf-upright"));
+      const wfItalicBlocks = Array.from(document.querySelectorAll(".wf-italic"));
+      const wfModeBtns = {
+        upright: document.getElementById("wfModeUpright"),
+        italic: document.getElementById("wfModeItalic"),
+        paired: document.getElementById("wfModePaired")
+      };
+
+      wfInput.addEventListener("input", () => {
+        const text = wfInput.value || "\u00a0";
+        wfLines.forEach((el) => { el.textContent = text; });
+      });
+
+      wfSize.addEventListener("input", () => {
+        const px = `${wfSize.value}px`;
+        root.style.setProperty("--wf-size", px);
+        wfSizeVal.textContent = px;
+      });
+
+      function setWaterfallMode(mode) {
+        Object.entries(wfModeBtns).forEach(([k, btn]) => {
+          const active = k === mode;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+        wfSampleGroups.forEach((g) => g.classList.toggle("paired", mode === "paired"));
+        wfUprightBlocks.forEach((el) => { el.hidden = mode === "italic"; });
+        wfItalicBlocks.forEach((el) => { el.hidden = mode === "upright"; });
+      }
+
+      wfModeBtns.upright.addEventListener("click", () => setWaterfallMode("upright"));
+      wfModeBtns.italic.addEventListener("click", () => setWaterfallMode("italic"));
+      wfModeBtns.paired.addEventListener("click", () => setWaterfallMode("paired"));
+
+      /* -------------------------------------------------------------------
+         03. Signature Glyph Craft Loupe
+         ------------------------------------------------------------------- */
+      const GLYPH_NOTES = {
+        M: {
+          title: "Uppercase M \u2014 Exact Symmetry",
+          desc: "Drawn strictly symmetric with straight inner vertical uprights running directly into its grooves, and matching rounded V notches kept level at the same depth."
+        },
+        Q: {
+          title: "Uppercase Q \u2014 Clear Counter Tail",
+          desc: "The tail clears the left interior edge of the counter so the bowl stays open and legible even at small UI sizes and bold weights."
+        },
+        r: {
+          title: "Lowercase r \u2014 Square-Ended Arm",
+          desc: "Replaces the traditional terminal lip with a clean square end whose arm eases gently downward in one smooth curve, paired with a rounded inner notch."
+        },
+        g: {
+          title: "Lowercase g \u2014 Mirrored Hook",
+          desc: "The bottom-left hook mirrors its bottom-right corner geometry, stem thickness included, staying clearly separated from the bowl above."
+        },
+        m: {
+          title: "Lowercase m \u2014 Level Rounded Notches",
+          desc: "Both V-notch junctions are rounded off by a small tangent circle proportional to stem width and matched to the exact same depth so both arches stay level."
+        },
+        W: {
+          title: "Uppercase W \u2014 Balanced V Notches",
+          desc: "Inner V vertices share the proportional rounding treatment used across m, n, and M, keeping heavier weights crisp without sharp ink traps."
+        },
+        "0": {
+          title: "Numeral 0 \u2014 Proportioned Center Dot",
+          desc: "Uses the family's shared dot geometry capped relative to the interior counter width, preventing Bold's center dot from clogging its counter."
+        },
+        "&": {
+          title: "Ampersand & \u2014 Calibrated Lightness",
+          desc: "Redrawn with lighter stroke density relative to vertical stems so complex crossings never appear darker than neighboring letters."
+        },
+        "@": {
+          title: "At Sign @ \u2014 Open Counter & Ring",
+          desc: "Maintains lighter stroke weight and a minimum counter aperture around its inner a; ExtraLight widens the ring gap for airy clarity."
+        },
+        "?": {
+          title: "Question Mark ? \u2014 Matched Optical Weight",
+          desc: "Lightened in proportion to its source weight so interrogation marks blend smoothly into prose and code expressions."
+        },
+        t: {
+          title: "Lowercase t \u2014 Trimmed Crossbar",
+          desc: "The right side of the crossbar is subtly trimmed proportional to stem width (less so in Bold), creating cleaner spacing beside following glyphs."
+        },
+        y: {
+          title: "Lowercase y \u2014 Controlled Descender Foot",
+          desc: "The descending tail finishes cleanly below its crotch rather than over-extending, keeping multi-line code compact and balanced."
+        }
+      };
+
+      const loupeGlyph = document.getElementById("loupeGlyph");
+      const loupeTitle = document.getElementById("loupeTitle");
+      const loupeDesc = document.getElementById("loupeDesc");
+      const glyphBtns = Array.from(document.querySelectorAll("[data-glyph]"));
+      const loupeWeightBtns = Array.from(document.querySelectorAll("[data-loupe-w]"));
+      const loupeItalicBtn = document.getElementById("loupeItalicBtn");
+
+      glyphBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ch = btn.getAttribute("data-glyph");
+          const info = GLYPH_NOTES[ch];
+          if (!info) return;
+          loupeGlyph.textContent = ch;
+          loupeTitle.textContent = info.title;
+          loupeDesc.textContent = info.desc;
+          glyphBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      loupeWeightBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          root.style.setProperty("--loupe-weight", btn.getAttribute("data-loupe-w"));
+          loupeWeightBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+        });
+      });
+
+      loupeItalicBtn.addEventListener("click", () => {
+        const next = loupeItalicBtn.getAttribute("aria-pressed") !== "true";
+        loupeItalicBtn.setAttribute("aria-pressed", String(next));
+        root.style.setProperty("--loupe-style", next ? "italic" : "normal");
+      });
+
+      /* -------------------------------------------------------------------
+         05. Prose Weight & Size Toggles
+         ------------------------------------------------------------------- */
+      const proseWeightBtns = Array.from(document.querySelectorAll("[data-prose-w]"));
+      const proseSizeBtns = Array.from(document.querySelectorAll("[data-prose-s]"));
+
+      proseWeightBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          root.style.setProperty("--prose-weight", btn.getAttribute("data-prose-w"));
+          proseWeightBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+        });
+      });
+
+      proseSizeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          root.style.setProperty("--prose-size", `${btn.getAttribute("data-prose-s")}px`);
+          proseSizeBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         07. Code Tabs (Keyboard Accessible) & Controls
+         ------------------------------------------------------------------- */
+      const tabBtns = Array.from(document.querySelectorAll('[role="tab"]'));
+      const codePanels = Array.from(document.querySelectorAll(".code-panel"));
+      const codeSize = document.getElementById("codeSize");
+      const codeSizeVal = document.getElementById("codeSizeVal");
+      const codeItalicCmt = document.getElementById("codeItalicCmt");
+
+      function activateTab(targetBtn, moveFocus) {
+        tabBtns.forEach((btn) => {
+          const selected = btn === targetBtn;
+          btn.setAttribute("aria-selected", String(selected));
+          btn.setAttribute("tabindex", selected ? "0" : "-1");
+          const panel = document.getElementById(btn.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !selected;
+        });
+        if (moveFocus) targetBtn.focus();
+      }
+
+      tabBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => activateTab(btn, false));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            activateTab(tabBtns[(idx + 1) % tabBtns.length], true);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            activateTab(tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length], true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            activateTab(tabBtns[0], true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            activateTab(tabBtns[tabBtns.length - 1], true);
+          }
+        });
+      });
+
+      codeSize.addEventListener("input", () => {
+        const px = `${codeSize.value}px`;
+        root.style.setProperty("--code-size", px);
+        codeSizeVal.textContent = px;
+      });
+
+      codeItalicCmt.addEventListener("click", () => {
+        const next = codeItalicCmt.getAttribute("aria-pressed") !== "true";
+        codeItalicCmt.setAttribute("aria-pressed", String(next));
+        codeItalicCmt.classList.toggle("is-active", next);
+        codePanels.forEach((p) => p.setAttribute("data-italic-comments", String(next)));
+      });
+    })();
+  </script>
+</body>
+</html>
