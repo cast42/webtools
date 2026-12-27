@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eindejaarscorrida Leuven 12K: toegestane hartslag</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#17233a;--paper:white;--line:#dce2eb;--muted:#52647a;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,93%);margin:32px auto 50px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,4vw,40px);line-height:1.13;letter-spacing:-.04em}
+#stats{margin-top:10px;font-weight:600}
+#warning{color:#b45309}
+section{margin-top:26px;border-radius:16px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
+[role=tablist]{display:flex;padding:5px;gap:5px}
+[role=tab]{flex:1;background:transparent;color:inherit;border:0;border-radius:11px;padding:12px 2px;font:700 clamp(14px,4vw,18px)/1.35 system-ui;cursor:pointer;touch-action:manipulation}
+[role=tab] small{display:block;font-weight:500;margin-top:3px}
+[role=tab][aria-selected=true]{background:#1d4ed8;color:white}
+[role=tab][aria-selected=true] small{color:white}
+[role=tab]:focus-visible{outline:3px solid #f97316}
+.maps{display:grid}
+.maps .map{grid-area:1/1;min-width:0}
+.map[inert]{visibility:hidden}
+h2{font-size:18px;letter-spacing:-.02em}
+small,footer{font-size:14px;color:var(--muted)}
+.map{height:64vh;min-height:360px;background:#e6ebef;color:#17233a;border-top:1px solid var(--line)}
+.map svg.static{width:100%;height:100%}
+.pill{display:block;width:94px;height:44px;background:white;color:#162338;border:2px solid;border-radius:24px;box-shadow:0 2px 6px #14253c29;text-align:center;padding:4px 0;font:700 14px/17px system-ui}
+.pill small{display:block;font:12px/15px system-ui;color:#465469}
+.leaflet-tooltip{font-weight:bold}
+/* Houd het advies binnen de vaste kaart, ook bij labels aan de rand. */
+.map .leaflet-popup-pane{width:100%;height:100%;pointer-events:none}
+.map .leaflet-popup{top:50%;left:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;pointer-events:auto;margin:0}
+.map .leaflet-popup-tip-container{display:none}
+.leaflet-popup-content{font:14px/1.5 system-ui}
+#plan h2{padding:16px 18px}
+.row{display:grid;grid-template-columns:125px 1fr;gap:6px 12px;border-top:1px solid var(--line);padding:15px 18px;font-size:15px}
+.row b{display:flex;align-items:center;gap:8px}
+.row i{width:12px;height:12px;border-radius:50%}
+.row p{grid-column:1/-1}
+footer{margin:18px 4px}
+@media(min-width:740px){.row{grid-template-columns:140px 150px 1fr;align-items:baseline}.row p{grid-column:auto}}
+@media(prefers-color-scheme:dark){
+body{background:#101622;color:#eef3fb;--paper:#192231;--line:#344053;--muted:#b7c5d9}
+#warning{color:#ffca81}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(1.35)}
+.map{background:#273445}
+}
+#location:not([hidden]){display:flex;align-items:center;gap:12px;margin-top:12px}
+#gps{background:#1d4ed8;color:white;border:0;border-radius:12px;font:700 15px system-ui;min-height:44px;padding:0 16px;white-space:nowrap}
+#gps[aria-pressed=true]{background:var(--paper);color:inherit;border:1px solid var(--line)}
+.position{background:#9333ea;border:3px solid white;border-radius:50%;box-shadow:0 0 0 2px #50138a,0 0 0 9px #a855f755;pointer-events:none}
+#location+section{margin-top:12px}
+#current{margin:6px 12px 14px;padding:4px 12px;border-left:6px solid var(--accent,var(--line))}
+#current strong{display:block;font-size:clamp(24px,7vw,34px);line-height:1.2;letter-spacing:-.03em}
+#current p{font-size:15px;margin-top:4px}
+#current small{font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<h1>Eindejaarscorrida Leuven 12K: toegestane hartslag</h1>
+<p id="stats"></p>
+<p id="warning" role="status"></p>
+<div id="location" hidden>
+  <button id="gps" aria-pressed="false">Start gps</button>
+  <small id="signal" role="status">Toon je positie op de kaart.</small>
+</div>
+<section aria-label="Bondgenotenlaan">
+<div role="tablist" aria-label="Passage op de Bondgenotenlaan">
+  <button role="tab" id="first-tab" aria-controls="first" aria-selected="true">Eerste passage<small></small></button>
+  <button role="tab" id="second-tab" aria-controls="second" aria-selected="false" tabindex="-1">Tweede passage<small></small></button>
+</div>
+<div id="current">
+  <small id="progress">Wedstrijdplan · kies je passage</small>
+  <strong id="target" aria-live="polite">Start gps voor je doel</strong>
+  <p id="advice">Kies bij de tweede doorkomst de tweede tab.</p>
+</div>
+<div class="maps">
+  <div id="first" class="map" role="tabpanel" aria-labelledby="first-tab"></div>
+  <div id="second" class="map" role="tabpanel" aria-labelledby="second-tab" inert></div>
+</div>
+</section>
+<section id="plan"><h2>Hartslag en tempo per traject</h2></section>
+<footer>Je hartslag loopt 30–60 seconden achter. Loop in km 1–2 en op de afdaling op gevoel. De kilometerafstanden volgen de GPX en kunnen ±0,2 km afwijken van de bordjes. Voor de kaarttegels en de interactieve kaart is internet nodig.</footer>
+</main>
+<script type="application/json" id="gpx">[[50.8797,4.70576,32.4],[50.8797,4.70576,32.4],[50.879944,4.707243,31.2],[50.880187,4.708726,30.8],[50.880431,4.710208,32.2],[50.880675,4.711691,33.8],[50.880919,4.713174,33.0],[50.881162,4.714657,29.0],[50.88093,4.71475,30.1],[50.88093,4.71475,30.1],[50.88059,4.71488,31.1],[50.8804,4.71457,32.1],[50.87973,4.7137,33.6],[50.87907,4.71284,35.7],[50.87937,4.71214,35.6],[50.87937,4.71214,35.6],[50.8798,4.71116,34.3],[50.88022,4.71018,33.1],[50.88024,4.71006,32.9],[50.8802,4.70993,32.9],[50.8798,4.70938,33.2],[50.8794,4.70884,33.8],[50.8794,4.70884,33.8],[50.87883,4.70807,36.2],[50.87916,4.70742,34.0],[50.87949,4.70677,32.8],[50.87929,4.70651,33.4],[50.87929,4.70651,33.4],[50.87916,4.70634,33.6],[50.87911,4.70631,33.8],[50.87881,4.70685,35.4],[50.878585,4.706973,36.4],[50.878335,4.706906,37.3],[50.878,4.70653,37.8],[50.878,4.70653,37.8],[50.876932,4.705405,39.3],[50.876859,4.705671,39.2],[50.87685,4.70567,39.2],[50.87677,4.70593,39.2],[50.87674,4.7059,39.2],[50.87672,4.70589,39.1],[50.87665,4.70582,39.0],[50.87665,4.70582,39.0],[50.87644,4.70562,39.3],[50.87612,4.70503,39.7],[50.87587,4.70452,40.5],[50.87555,4.70372,40.7],[50.87555,4.70372,40.7],[50.87536,4.70327,40.6],[50.87548,4.70314,41.1],[50.87576,4.7029,42.0],[50.87583,4.70286,42.1],[50.87584,4.70282,42.2],[50.87586,4.70278,42.2],[50.8759,4.70277,42.1],[50.87593,4.70256,42.4],[50.87593,4.70256,42.4],[50.8759,4.70238,42.8],[50.8758,4.70219,43.4],[50.87582,4.70214,43.4],[50.87579,4.70208,43.5],[50.8758,4.70179,43.9],[50.87578,4.70168,44.0],[50.87572,4.70151,43.6],[50.87557,4.70147,43.6],[50.87557,4.70147,43.6],[50.87552,4.70146,43.6],[50.875087,4.701786,44.6],[50.874987,4.702127,43.7],[50.87499,4.70213,43.7],[50.87501,4.70218,43.6],[50.87501,4.7022,43.5],[50.87499,4.70226,43.4],[50.87496,4.70232,43.2],[50.87496,4.70236,43.1],[50.87496,4.70245,42.9],[50.8749,4.70245,42.7],[50.8749,4.70251,42.5],[50.87491,4.70273,42.0],[50.8751,4.70319,40.6],[50.87516,4.70326,40.4],[50.875132,4.703375,40.2],[50.875088,4.703412,40.1],[50.87535,4.70414,40.4],[50.87535,4.70414,40.4],[50.87539,4.70425,40.4],[50.8754,4.70438,40.2],[50.87493,4.70466,39.3],[50.87493,4.70466,39.3],[50.87493,4.70466,39.3],[50.87447,4.70492,38.5],[50.87433,4.70422,39.1],[50.87419,4.70351,39.0],[50.87405,4.70302,39.4],[50.87431,4.7028,40.6],[50.87431,4.7028,40.6],[50.87473,4.70247,42.4],[50.87443,4.70169,42.9],[50.87414,4.70092,40.1],[50.87414,4.70092,40.1],[50.874,4.70059,39.1],[50.87416,4.70019,38.5],[50.87421,4.69997,37.8],[50.87396,4.69991,37.4],[50.87318,4.69987,37.0],[50.87318,4.69987,37.0],[50.87311,4.69987,37.0],[50.87282,4.6998,36.2],[50.87284,4.69906,31.8],[50.87286,4.69831,27.9],[50.87287,4.69811,27.2],[50.87288,4.69751,25.1],[50.87289,4.69719,24.2],[50.8729,4.69709,23.9],[50.8729,4.69646,22.6],[50.87289,4.69641,22.5],[50.87289,4.6963,22.3],[50.87289,4.6961,21.9],[50.87292,4.69593,21.5],[50.87292,4.69593,21.5],[50.87315,4.69604,20.7],[50.87328,4.69609,20.5],[50.87403,4.69617,19.7],[50.87435,4.69628,19.7],[50.87442,4.69628,19.8],[50.87456,4.69624,20.0],[50.8746,4.69623,20.0],[50.87477,4.69618,20.3],[50.87478,4.69599,20.5],[50.87477,4.69618,20.3],[50.87477,4.69618,22.8],[50.87477,4.69618,22.8],[50.87477,4.69618,22.8],[50.87477,4.69618,22.8],[50.87479,4.69577,22.4],[50.87483,4.69461,21.2],[50.87474,4.69451,21.1],[50.87428,4.69434,20.2],[50.87422,4.69425,20.1],[50.87419,4.69414,20.1],[50.87419,4.69368,20.1],[50.87416,4.69361,20.0],[50.87405,4.69353,19.9],[50.87403,4.69347,19.8],[50.87403,4.6929,21.0],[50.87421,4.69289,21.1],[50.8747,4.69294,21.6],[50.87535,4.69317,21.7],[50.87539,4.69323,21.6],[50.87551,4.69325,21.4],[50.87551,4.69325,21.4],[50.87601,4.69337,20.4],[50.87603,4.69319,20.5],[50.87603,4.69319,20.5],[50.87603,4.69319,20.5],[50.87615,4.69213,21.4],[50.87619,4.69202,21.4],[50.87622,4.692,21.4],[50.87622,4.692,21.4],[50.87646,4.69204,20.9],[50.87668,4.69203,20.6],[50.87668,4.69203,20.6],[50.87673,4.69204,20.7],[50.87677,4.69208,20.8],[50.8768,4.69221,20.7],[50.87673,4.69278,19.5],[50.87673,4.69278,19.5],[50.8767,4.69319,18.5],[50.87709,4.69329,19.6],[50.87717,4.69334,19.8],[50.8774,4.69339,20.6],[50.8774,4.69339,20.6],[50.87752,4.69341,21.0],[50.87748,4.6939,21.0],[50.87748,4.69398,21.0],[50.87752,4.69426,21.1],[50.87752,4.69426,21.1],[50.87751,4.69423,21.1],[50.8778,4.69413,21.4],[50.87866,4.69399,23.0],[50.87868,4.69383,23.2],[50.87869,4.6937,23.3],[50.87867,4.69353,23.5],[50.87874,4.6932,24.0],[50.87874,4.6932,24.0],[50.87898,4.69211,24.7],[50.87908,4.69218,24.8],[50.87911,4.6922,24.9],[50.87911,4.6922,24.9],[50.87951,4.69253,25.4],[50.88024,4.6933,24.8],[50.88057,4.69359,23.9],[50.88057,4.69359,23.9],[50.88065,4.69359,23.7],[50.88064,4.69377,23.4],[50.88069,4.69379,23.3],[50.88064,4.69426,22.5],[50.88063,4.69429,22.5],[50.8806,4.6946,21.9],[50.8806,4.6946,21.9],[50.88059,4.69474,21.7],[50.88081,4.69486,20.4],[50.88142,4.69549,20.2],[50.88168,4.6959,20.1],[50.88186,4.69624,20.6],[50.88186,4.69624,20.6],[50.88186,4.69624,20.6],[50.88222,4.69693,21.0],[50.88225,4.69699,21.0],[50.88227,4.69702,21.0],[50.8823,4.69715,21.0],[50.88237,4.69725,21.0],[50.88262,4.69788,21.1],[50.88296,4.69827,21.0],[50.88295,4.69828,21.0],[50.88295,4.69828,21.0],[50.88293,4.69829,21.0],[50.88287,4.69834,21.0],[50.8823,4.69871,21.0],[50.88231,4.69875,21.0],[50.88229,4.69877,21.0],[50.88189,4.69911,21.0],[50.88148,4.69945,21.4],[50.88138,4.69944,21.6],[50.88138,4.69944,21.6],[50.88137,4.69943,21.6],[50.88137,4.69923,21.4],[50.88141,4.69927,21.4],[50.88141,4.69923,21.4],[50.88157,4.69886,21.1],[50.88157,4.69886,21.1],[50.88191,4.6981,21.0],[50.88188,4.69806,21.0],[50.88195,4.6979,21.0],[50.88197,4.69731,21.0],[50.88193,4.6973,21.0],[50.88193,4.6973,21.0],[50.88173,4.69725,21.0],[50.88161,4.69719,21.1],[50.88149,4.69718,21.2],[50.88136,4.69725,21.4],[50.88126,4.69737,21.5],[50.88126,4.69737,21.5],[50.8811,4.69769,21.5],[50.88114,4.69772,21.5],[50.88087,4.69833,21.0],[50.88083,4.69839,21.1],[50.8808,4.69845,21.2],[50.88079,4.69841,21.2],[50.88043,4.69919,22.5],[50.88043,4.69919,22.5],[50.88013,4.69987,23.8],[50.87983,4.70054,27.5],[50.87987,4.70059,27.5],[50.87987,4.70059,27.5],[50.87993,4.70073,27.9],[50.88,4.70093,28.5],[50.88014,4.70103,28.2],[50.88045,4.70148,27.7],[50.88068,4.70193,26.5],[50.8808,4.70232,26.0],[50.88084,4.7023,25.7],[50.88096,4.70253,25.4],[50.88096,4.70253,25.4],[50.88133,4.70327,24.5],[50.8813,4.7033,24.7],[50.88168,4.70406,25.6],[50.88205,4.70483,26.6],[50.88242,4.70559,26.0],[50.88245,4.70568,26.0],[50.88245,4.7058,26.1],[50.88227,4.7066,27.9],[50.88229,4.70671,27.9],[50.88238,4.70692,27.1],[50.88238,4.70692,27.1],[50.88241,4.70698,26.9],[50.88237,4.70704,26.7],[50.88241,4.70713,26.4],[50.882,4.7076,25.3],[50.88158,4.70808,25.0],[50.88158,4.70808,25.0],[50.88115,4.70857,26.8],[50.88113,4.7085,26.8],[50.88088,4.70781,28.4],[50.88063,4.70712,29.5],[50.88058,4.70683,29.6],[50.88058,4.70683,29.6],[50.88051,4.70644,30.0],[50.88037,4.70535,31.4],[50.88036,4.70518,31.6],[50.88032,4.70456,31.1],[50.88028,4.7042,30.7],[50.88018,4.7038,31.0],[50.88006,4.70342,31.6],[50.88006,4.70342,31.6],[50.88,4.70323,32.0],[50.87997,4.70332,32.0],[50.87942,4.70407,32.0],[50.87954,4.70481,32.8],[50.87954,4.70481,32.8],[50.87969,4.70574,32.4],[50.87985,4.70667,31.5],[50.88,4.70761,31.0],[50.88,4.70761,31.0],[50.88021,4.70892,30.9],[50.88043,4.71024,32.2],[50.88065,4.71155,33.6],[50.88087,4.71286,33.5],[50.88108,4.71417,30.8],[50.881159,4.71466,29.0],[50.881053,4.714697,29.5],[50.88105,4.7147,29.5],[50.88059,4.71488,31.1],[50.88045,4.71465,31.8],[50.88045,4.71465,31.8],[50.88018,4.71429,32.7],[50.88018,4.71429,32.7],[50.87963,4.71356,33.9],[50.87907,4.71284,35.7],[50.87936,4.71216,35.6],[50.87965,4.71148,34.7],[50.87965,4.71148,34.7],[50.87994,4.71083,34.1],[50.88022,4.71018,33.1],[50.88024,4.71006,32.9],[50.8802,4.70993,32.9],[50.87969,4.70923,33.2],[50.87918,4.70854,34.2],[50.87918,4.70854,34.2],[50.87883,4.70807,36.2],[50.87916,4.70742,34.0],[50.87949,4.70677,32.8],[50.87918,4.70638,33.6],[50.87911,4.70631,33.8],[50.87881,4.70685,35.4],[50.878582,4.706973,36.4],[50.878333,4.706906,37.3],[50.878,4.70653,37.8],[50.878,4.70653,37.8],[50.876934,4.705409,39.3],[50.876854,4.705663,39.2],[50.87685,4.70566,39.2],[50.87677,4.70593,39.2],[50.87674,4.7059,39.2],[50.87672,4.70589,39.1],[50.87665,4.70582,39.0],[50.87665,4.70582,39.0],[50.87644,4.70562,39.3],[50.87618,4.70514,39.6],[50.87618,4.70514,39.6],[50.87587,4.70452,40.5],[50.87562,4.70389,40.7],[50.87536,4.70327,40.6],[50.87544,4.70317,41.0],[50.87576,4.7029,42.0],[50.87583,4.70286,42.1],[50.87584,4.70282,42.2],[50.87586,4.70278,42.2],[50.8759,4.70277,42.1],[50.87593,4.70254,42.4],[50.8759,4.70238,42.8],[50.87588,4.70234,43.0],[50.87588,4.70234,43.0],[50.8758,4.70219,43.4],[50.87582,4.70214,43.4],[50.87579,4.70208,43.5],[50.8758,4.70179,43.9],[50.87578,4.70168,44.0],[50.87573,4.70154,43.7],[50.87572,4.70151,43.6],[50.87564,4.70148,43.6],[50.87552,4.70146,43.6],[50.87529,4.701636,44.5],[50.875084,4.701775,44.7],[50.874989,4.702124,43.8],[50.87499,4.70213,43.8],[50.87501,4.70218,43.6],[50.87501,4.7022,43.6],[50.875,4.70224,43.5],[50.87497,4.7023,43.3],[50.87496,4.70232,43.2],[50.87496,4.70236,43.1],[50.87496,4.70245,42.9],[50.8749,4.70245,42.7],[50.87491,4.70273,42.0],[50.87494,4.70281,41.8],[50.87494,4.70281,41.8],[50.8751,4.70319,40.6],[50.87516,4.70326,40.4],[50.875145,4.703324,40.2],[50.87513,4.70337,40.2],[50.87513,4.70337,40.2],[50.87511,4.70339,40.1],[50.87509,4.70341,40.1],[50.87539,4.70425,40.4],[50.8754,4.70438,40.2],[50.87493,4.70465,39.3],[50.87447,4.70492,38.5],[50.87437,4.70446,38.9],[50.87437,4.70446,38.9],[50.87437,4.70446,38.9],[50.87419,4.70351,39.0],[50.87405,4.70302,39.4],[50.8742,4.7029,40.1],[50.87473,4.70247,42.4],[50.87442,4.70165,42.9],[50.87411,4.70084,39.9],[50.87411,4.70084,39.9],[50.874,4.70059,39.1],[50.87416,4.70019,38.5],[50.87421,4.69997,37.8],[50.87478,4.7001,39.1],[50.87478,4.7001,39.1],[50.87514,4.7002,39.7],[50.87602,4.70037,39.0],[50.87602,4.70037,39.0],[50.87632,4.70042,37.7],[50.87633,4.70054,37.9],[50.87647,4.70097,38.3],[50.87655,4.70112,38.3],[50.87692,4.70151,38.0],[50.87708,4.70172,38.0],[50.87708,4.70172,38.0],[50.87711,4.70177,37.9],[50.87755,4.7023,36.9],[50.87776,4.70188,36.4],[50.87779,4.70191,36.3],[50.87781,4.70186,36.3],[50.87797,4.7011,34.2],[50.87797,4.7011,34.2],[50.87797,4.7011,34.2],[50.87803,4.70075,33.2],[50.87803,4.70075,33.2],[50.87803,4.70074,33.1],[50.87805,4.70075,33.1],[50.8782,4.70078,33.0],[50.87902,4.70086,32.3],[50.87917,4.70091,32.4],[50.87918,4.70079,31.8],[50.87918,4.70079,31.8],[50.87918,4.70079,31.8],[50.87923,4.7004,30.1],[50.87934,4.7004,29.5],[50.87942,4.70044,29.2],[50.8795,4.70043,28.8],[50.8795,4.70043,28.8],[50.87964,4.70044,28.0],[50.87976,4.70048,27.6],[50.87988,4.70061,27.5],[50.88,4.70093,28.5],[50.87999,4.70096,28.7],[50.87999,4.70096,28.7],[50.87982,4.70134,31.3],[50.87982,4.70134,31.3],[50.87963,4.70171,33.7],[50.87952,4.70186,34.0],[50.87924,4.70218,34.5],[50.87919,4.70231,34.4],[50.87919,4.70231,34.4],[50.87916,4.70245,34.1],[50.87916,4.70253,33.9],[50.87931,4.70346,32.0],[50.87942,4.70407,32.0],[50.87922,4.70436,32.2],[50.87886,4.70498,34.1],[50.87886,4.70498,34.1],[50.87855,4.70553,35.2],[50.87821,4.70614,36.9],[50.87821,4.70614,36.9],[50.878448,4.706551,36.4]]</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const track = JSON.parse(document.querySelector('#gpx').textContent);
+const rad = Math.PI/180;
+function haversine([a,b],[c,d]) {
+  const h = Math.sin((c-a)*rad/2)**2 + Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((d-b)*rad/2)**2;
+  return 12742*Math.asin(Math.sqrt(h));
+}
+const distance = [0];
+const smooth = track.map((point,i)=>{
+  if(i) distance.push(distance[i-1]+haversine(track[i-1],point));
+  const windowPoints = track.slice(Math.max(0,i-2),i+3);
+  return windowPoints.reduce((sum,p)=>sum+p[2],0)/windowPoints.length;
+});
+let gain=0, loss=0;
+for(let i=1;i<smooth.length;i++){
+  const delta=smooth[i]-smooth[i-1];
+  gain+=Math.max(delta,0);
+  loss+=Math.max(-delta,0);
+}
+const splitIndex=300;
+const total=distance.at(-1), split=distance[splitIndex]; // Terug aan het begin van de Bondgenotenlaan
+const km=(n,digits=1)=>n.toFixed(digits).replace('.',',');
+document.querySelector('#stats').textContent=km(total,2)+' km · +'+Math.round(gain)+' m stijgen · −'+Math.round(loss)+' m dalen';
+const stages=[
+  [0,145,'#2563eb','Km 1–3 aan 6:05–6:15/km. In km 4 daal je 21 m. Loop 5:35–5:45/km en negeer je hartslag.'],
+  [4,150,'#06b6d4','Vlak. Houd ongeveer 5:50/km aan.'],
+  [6,155,'#22c55e','Licht bergop (+13 m). Loop 5:50–5:55/km.'],
+  [9,158,'#eab308','Langste klim (+10 m). Loop 5:55–6:00/km.'],
+  [10,165,'#f97316','Bergaf (−10 m). Loop 5:30–5:40/km. Versnel als de benen goed voelen.'],
+  [total-1,'vrij','#dc2626','Boven 165 bpm mag. De laatste 200 m lopen licht omhoog. Zet je sprint niet te vroeg in.']
+];
+const cap=hr=>hr==='vrij'?'Vrij (>165 bpm)':'≤'+hr+' bpm';
+const end=i=>stages[i+1]?.[0]??total;
+stages.forEach(([start,hr,color,tip],i)=>{
+  document.querySelector('#plan').insertAdjacentHTML('beforeend',
+    `<div class="row"><b><i style="background:${color}"></i>${cap(hr)}</b><span>km ${km(start)}–${km(end(i))}</span><p>${tip}</p></div>`);
+});
+// Interpoleer grenspunten zodat de lijnen exact aansluiten.
+function at(k){
+  if(k===0) return track[0].slice(0,2);
+  const i=distance.findIndex(d=>d>=k);
+  const fraction=(k-distance[i-1])/(distance[i]-distance[i-1]);
+  return [0,1].map(j=>track[i-1][j]+fraction*(track[i][j]-track[i-1][j]));
+}
+function staticRoute(el,lines){
+  document.querySelector('#warning').textContent='De interactieve kaart is niet geladen. Je ziet alleen het parcours.';
+  const xy=([a,b])=>[b*70000,-a*111200];
+  const points=lines.flatMap(l=>l.path.map(xy));
+  const bounds=[0,1].map(j=>points.map(p=>p[j]));
+  const view=[...bounds.map(v=>Math.min(...v)-50),...bounds.map(v=>Math.max(...v)-Math.min(...v)+100)];
+  el.innerHTML=`<svg class="static" viewBox="${view.join(' ')}" fill="none" stroke-linecap="round" stroke-linejoin="round">${[10,6].map(w=>lines.map(l=>`<polyline vector-effect="non-scaling-stroke" stroke="${w===10?'white':l.color}" stroke-width="${w}" points="${l.path.map(xy).join(' ')}"/>`).join('')).join('')}</svg>`;
+}
+const maps = [];
+function passage(id,from,to){
+  const el=document.getElementById(id);
+  document.querySelector('#'+id+'-tab small').textContent='km '+km(from,2)+'–'+km(to,2);
+  const lines=[];
+  stages.forEach(([start,hr,color,tip],i)=>{
+    const a=Math.max(start,from), b=Math.min(end(i),to);
+    if(a>=b) return;
+    const middle=track.filter((_,j)=>distance[j]>a && distance[j]<b).map(p=>p.slice(0,2));
+    lines.push({path:[at(a),...middle,at(b)],color,i,hr,tip,start});
+  });
+  if(!window.L) return staticRoute(el,lines);
+  const map=L.map(el,{
+    zoomSnap:0.1, fadeAnimation:false, attributionControl:false, zoomControl:false,
+    dragging:false, keyboard:false, boxZoom:false, doubleClickZoom:false,
+    scrollWheelZoom:false, touchZoom:false
+  });
+  const pane = map.createPane('position');
+  pane.style.zIndex = 675;
+  pane.style.pointerEvents = 'none';
+  const dot = L.marker([0,0],{
+    pane:'position',interactive:false,keyboard:false,
+    icon:L.divIcon({className:'position',iconSize:[20,20]})
+  });
+  maps.push({map,dot});
+  map.on('moveend',updateSignal);
+  el.appendChild(map.getPane("popupPane"));
+  L.control.attribution({prefix:false}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxNativeZoom:19,maxZoom:20,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bijdragers</a>'
+  }).on('tileerror',()=>{
+    document.querySelector('#warning').textContent='Niet alle kaarttegels zijn geladen. Het parcours blijft zichtbaar.';
+  }).addTo(map);
+  const bounds=L.latLngBounds(lines.flatMap(l=>l.path));
+  function fit(){
+    map.invalidateSize();
+    map.fitBounds(bounds,{padding:[Math.min(64,el.clientWidth*.17),72],animate:false});
+  }
+  fit();
+  new ResizeObserver(fit).observe(el);
+  for(const weight of [10,6]){
+    for(const {path,color} of lines){
+      L.polyline(path,{weight,color:weight===10?'white':color,interactive:false,smoothFactor:0}).addTo(map);
+    }
+  }
+  for(const {path,color,i,hr,tip,start} of lines){
+    if(start<=from) continue;
+    const label=stages[i-1][1]+' → '+hr;
+    L.circleMarker(path[0],{radius:6,color,weight:3,fillColor:'white',fillOpacity:1,interactive:false}).addTo(map);
+    const icon=L.divIcon({className:'',iconSize:[94,44],iconAnchor:[47,i===1||i===4?-10:54],
+      html:`<span class="pill" style="border-color:${color}">${label}<small>km ${km(start)}</small></span>`});
+    L.marker(path[0],{icon,autoPanOnFocus:false,title:label+' op km '+km(start)}).addTo(map)
+      .bindPopup(`<strong>${cap(hr)} · km ${km(start)}</strong><br>${tip}`,{maxWidth:220,autoPan:false});
+  }
+  const first=from===0;
+  L.circleMarker(at(first?0:total),{radius:7,color:'white',weight:3,fillColor:'#132238',fillOpacity:1})
+    .addTo(map).bindTooltip(first?'Start':'Finish',{permanent:true,direction:first?'bottom':'right',offset:[first?0:8,first?8:5]});
+}
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function selectTab(selected){
+  for(const tab of tabs){
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).inert = !active;
+  }
+  try { sessionStorage.setItem('corrida-tab',selected.id); } catch {}
+  updateSignal();
+}
+tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>selectTab(tab));
+  tab.addEventListener('keydown',event=>{
+    const next = {ArrowLeft:1-i,ArrowRight:1-i,Home:0,End:1}[event.key];
+    if(next === undefined) return;
+    event.preventDefault();
+    selectTab(tabs[next]);
+    tabs[next].focus({preventScroll:true});
+  });
+});
+const gps = document.querySelector('#gps');
+const signal = document.querySelector('#signal');
+let watch = null, fix = null, expiry;
+const current = document.querySelector('#current');
+const progress = document.querySelector('#progress');
+const target = document.querySelector('#target');
+const advice = document.querySelector('#advice');
+const previous = [null,null];
+
+// Projecteer de gps-positie op elk lijnstuk van de gekozen passage (lokale meters).
+function locate([lat,lon],pass){
+  const east = 6371000*rad*Math.cos(lat*rad), north = 6371000*rad;
+  const candidates = [];
+  const last = pass ? track.length-1 : splitIndex;
+  for(let i=pass ? splitIndex : 0;i<last;i++){
+    const [a,b] = track[i], [c,d] = track[i+1];
+    const x=(b-lon)*east, y=(a-lat)*north;
+    const dx=(d-b)*east, dy=(c-a)*north;
+    const length2=dx*dx+dy*dy;
+    if(!length2) continue;
+    const t=Math.max(0,Math.min(1,-(x*dx+y*dy)/length2));
+    candidates.push({offset:Math.hypot(x+t*dx,y+t*dy),
+      km:distance[i]+t*(distance[i+1]-distance[i])});
+  }
+  candidates.sort((a,b)=>a.offset-b.offset);
+  const nearest = candidates[0];
+  // Bij kruisingen helpt de vorige positie om op hetzelfde traject te blijven.
+  const prior = previous[pass];
+  const nearby = candidates.filter(c=>c.offset<=nearest.offset+10);
+  if(prior && Date.now()-prior.time<60000){
+    const same = nearby.find(c=>Math.abs(c.km-prior.km)<0.2);
+    if(same) return same;
+  }
+  if(!pass && nearby.some(c=>c.km<0.05) && nearest.km>split-0.05)
+    return nearby.find(c=>c.km<0.05);
+  return nearest;
+}
+function noTarget(title,detail){
+  current.style.removeProperty('--accent');
+  progress.textContent='Wedstrijdplan';
+  target.textContent=title;
+  advice.textContent=detail;
+}
+function showPlan(){
+  if(fix.accuracy>50) return noTarget('Gps te onnauwkeurig','Wacht op een beter signaal.');
+  const pass=Number(tabs[1].getAttribute('aria-selected')==='true');
+  const match=locate(fix.point,pass);
+  if(match.offset>Math.max(30,fix.accuracy))
+    return noTarget('Buiten dit traject','Controleer of je de juiste passage hebt gekozen.');
+  const k=match.km;
+  previous[pass]={km:k,time:Date.now()};
+  const [start,hr,color,tip]=stages.filter(([start])=>start<=k).at(-1);
+  const descent=k>=3 && k<4;
+  current.style.setProperty('--accent',color);
+  progress.textContent='Km '+km(k,2)+' · Hartslagdoel';
+  const label=descent?'Op gevoel':cap(hr);
+  if(target.textContent!==label) target.textContent=label;
+  advice.textContent=descent?'5:35–5:45/km · Afdaling (−21 m). Negeer je hartslag.':
+    start===0?'6:05–6:15/km · '+(k<2?'Loop op gevoel. Je hartslag loopt achter.':'Houd dit tempo aan tot km 3.'):tip;
+}
+function updateSignal(){
+  if(!fix) return;
+  showPlan();
+  const {map} = maps.find(({map})=>!map.getContainer().inert);
+  const message = map.getBounds().contains(fix.point) ? 'Paarse stip' : 'Buiten deze kaart';
+  signal.textContent = message+' · ±'+Math.round(fix.accuracy)+' m';
+}
+function clearFix(message){
+  clearTimeout(expiry);
+  fix = null;
+  noTarget(watch===null?'Start gps voor je doel':'Locatie zoeken…','Kies de juiste passage op de Bondgenotenlaan.');
+  for(const {dot} of maps) dot.remove();
+  signal.textContent = message;
+}
+function stopGps(message){
+  if(watch !== null) navigator.geolocation.clearWatch(watch);
+  watch = null;
+  gps.textContent = 'Start gps';
+  gps.setAttribute('aria-pressed','false');
+  clearFix(message);
+}
+gps.addEventListener('click',()=>{
+  try { sessionStorage.setItem('corrida-gps',watch===null?'on':'off'); } catch {}
+  if(watch !== null) return stopGps('Gps uit.');
+  if(!window.isSecureContext || !navigator.geolocation){
+    signal.textContent = 'Open de pagina via HTTPS in een browser met locatietoegang.';
+    return;
+  }
+  gps.textContent = 'Stop gps';
+  gps.setAttribute('aria-pressed','true');
+  clearFix('Locatie zoeken…');
+  const id = navigator.geolocation.watchPosition(({coords})=>{
+    if(watch !== id) return;
+    fix = {point:[coords.latitude,coords.longitude],accuracy:coords.accuracy};
+    for(const {map,dot} of maps) dot.setLatLng(fix.point).addTo(map);
+    updateSignal();
+    clearTimeout(expiry);
+    expiry = setTimeout(()=>clearFix('Geen recente positie. Gps zoekt verder…'),30000);
+  },error=>{
+    if(watch !== id) return;
+    if(error.code === 1) try { sessionStorage.removeItem('corrida-gps'); } catch {}
+    if(error.code === 1) stopGps('Geef je browser toegang tot je locatie en probeer opnieuw.');
+    else clearFix('Geen positie gevonden. Gps zoekt verder…');
+  },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+  watch = id;
+});
+window.addEventListener('pagehide',()=>stopGps('Gps uit.'));
+passage('first',0,split);
+passage('second',split,total);
+document.querySelector('#location').hidden = !maps.length;
+current.hidden = !maps.length;
+window.addEventListener('pageshow',async()=>{
+  if(!maps.length) return;
+  try {
+    if(sessionStorage.getItem('corrida-tab')==='second-tab') selectTab(tabs[1]);
+    const mode=sessionStorage.getItem('corrida-gps');
+    const resume=mode==='on' || (!mode && (await navigator.permissions.query({name:'geolocation'})).state==='granted');
+    if(resume && watch===null) gps.click();
+  } catch {} // Zonder opgeslagen toestemming blijft de startknop beschikbaar.
+});
+</script>
+</body>
+</html>
